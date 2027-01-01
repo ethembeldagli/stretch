@@ -163,6 +163,9 @@
 @keyframes st-rise{from{opacity:0;transform:translateY(1.5rem)}}
 .st-in>*{animation:st-rise .6s var(--out) backwards;animation-delay:calc(var(--i,0)*var(--step))}
 
+/* ---------- big lines that widen while scrolling, with scroll.js ---------- */
+.st-lines{margin-block:clamp(4rem,22vh,14rem)!important;font-weight:800;line-height:1.02;letter-spacing:-.035em;font-size:clamp(3rem,12vw,10rem)}.st-lines>span{display:block;white-space:nowrap}
+
 /* ---------- watches and other tiny screens ---------- */
 @media (max-width:15rem){:root{--display:2rem;--heading:1.375rem;--title:1.0625rem;--control:2.75rem;--r-card:1.25rem;--s5:1rem;--s6:1.25rem}.st-row,.st-row.is-wrap{min-height:4rem;gap:var(--s2);padding-inline:var(--s2)}.st-hero{min-height:4rem;font-size:1.25rem;padding:0 1.25rem}}
 

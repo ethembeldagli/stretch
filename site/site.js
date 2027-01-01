@@ -1,10 +1,11 @@
 import { init, stretchy, toast, accent, contrast, light } from '../stretch.js';
 import { controls } from '../controls.js';
+import { scroll } from '../scroll.js';
 const $ = (q) => document.querySelector(q), root = document.documentElement;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, still = () => calm() || light();
 const store = (k, v) => { try { localStorage[k] = v; } catch {} };
 const copy = (text, said) => navigator.clipboard.writeText(text).then(() => toast(said), () => toast('Copying is blocked here. Select the text and copy it by hand.'));
-init(); stretchy($('#name')); controls();
+init(); stretchy($('#name')); controls(); scroll();
 
 /* ---------- sound: a soft tick, only when switched on ---------- */
 let audio; const wantSound = $('#sound');
@@ -152,6 +153,11 @@ fetch('GUIDES.md').then((r) => r.ok ? r.text() : Promise.reject()).then((md) => 
     $('#more').hidden = hits.length <= many; $('#none').innerHTML = hits.length ? '' : 'No guide with that name. The prompt still works: it has <a href="https://github.com/ethembeldagli/stretch/blob/main/anything.md">a guide for anything else</a>.'; };
   $('#q').oninput = () => { many = 12; list(); }; $('#more').onclick = () => { const at = many; many += 24; list(); $('#list').children[at]?.focus(); }; list();
 }).catch(() => { $('#none').innerHTML = 'The list didn\'t load. <a href="https://github.com/ethembeldagli/stretch/blob/main/GUIDES.md">Open it on GitHub</a>.'; });
+
+/* the bar at the top, and the buttons beside the tabs leave while reading on */
+let before = scrollY, due = false; const bar = $('.reading'), head = $('.top');
+const read = () => { due = false; const y = scrollY; bar.style.setProperty('--p', y / Math.max(1, root.scrollHeight - innerHeight)); if (Math.abs(y - before) > 6) { head.classList.toggle('is-down', y > before && y > 160); before = y; } };
+addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(read); } }, { passive: true });
 
 /* the section on screen is the chosen one at the top */
 const nav = $('.top .st-tabs'), seen = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) for (const a of nav.querySelectorAll('a')) a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }, { rootMargin: '-45% 0px -50%' });

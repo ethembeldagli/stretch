@@ -15,7 +15,7 @@ These files are the source. Change something here, and every guide follows, beca
 | [platforms.md](platforms.md) | Phone, desktop, TV and native apps |
 | [always.md](always.md), [never.md](never.md) | The rules |
 
-The working code is in [stretch.css](../stretch.css), [stretch.js](../stretch.js) and [controls.js](../controls.js).
+The working code is in [stretch.css](../stretch.css), [stretch.js](../stretch.js), [controls.js](../controls.js) and [scroll.js](../scroll.js).
 
 ## To change or add something
 1. Edit the file here, for example add an animation to `motion.md`. A new file is picked up by itself.

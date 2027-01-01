@@ -2,7 +2,9 @@
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 .wrap{max-width:clamp(70rem,80vw,104rem);margin:auto;padding:0 clamp(1rem,4vw,3rem)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:var(--s4)}.top .line{flex-wrap:nowrap;gap:var(--s2)}.top .st-tabs{min-width:0}
+html{scroll-padding-top:5.5rem}
+.reading{position:fixed;inset:0 0 auto;z-index:12;height:.25rem;border-radius:0;background:none}.reading i{transition:none}
+.top{position:sticky;top:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:var(--s4)}.top .line{flex-wrap:nowrap;gap:var(--s2)}.top .st-tabs{min-width:0;box-shadow:0 0 0 .25rem var(--bg)}.top>*{pointer-events:auto}.top .line{transition:translate var(--move) var(--spring),opacity var(--fast)}.top.is-down .line:not(:focus-within){translate:0 -5rem;opacity:0}
 .hero{padding-block:clamp(3rem,10vh,7rem) var(--s8)}
 .hero .st-display{font-size:min(21vw,46vh,17rem);margin-left:-.02em;cursor:default}
 .hero p{max-width:36rem;margin:var(--s5) 0 var(--s6);font-size:1.25rem}

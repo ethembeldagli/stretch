@@ -48,7 +48,7 @@ An unchanged copy of its main skill is in [ponytail/](ponytail/README.md), under
 
 ## Use it in code
 
-Copy `stretch.css`, `stretch.js`, `fonts/` and, for keyboard and controller, `controls.js` into your project. There is nothing to build.
+Copy `stretch.css`, `stretch.js`, `fonts/` and, if you want them, `controls.js` and `scroll.js` into your project. There is nothing to build.
 
 ```html
 <link rel="stylesheet" href="stretch.css">
@@ -92,6 +92,15 @@ controls({ page: true });
 ```
 
 Arrow keys and a controller then move across the whole screen, change values, press and go back. Leave out `page: true` on pages people read, so the arrow keys still scroll there. [controls.md](controls.md) has all keys and buttons, and how to do it in other languages.
+
+## Scrolling
+
+```js
+import { scroll } from './scroll.js';
+scroll();
+```
+
+Put `data-scroll="parts"` on a box whose children should spring in, `data-scroll="words"` on a heading, and `data-scroll="lines"` with the class `st-lines` on a few big lines. It never changes the scrolling itself.
 
 ## Weak devices
 

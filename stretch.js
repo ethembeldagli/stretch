@@ -11,7 +11,7 @@ const page = document.documentElement;
 export const light = () => page.dataset.motion === 'light';
 if (!page.dataset.motion && (navigator.deviceMemory <= 2 || navigator.connection?.saveData)) page.dataset.motion = 'light';
 let slow = 0, watching = false;
-function watch() { // looks at half a second of frames while something moves, and stops
+export function watch() { // looks at half a second of frames while something moves, and stops
   if (watching || page.dataset.motion || document.hidden) return; watching = true; let last = performance.now(), n = 0, late = 0;
   const look = (t) => { if (n++ > 2 && t - last > 42) late++; last = t; if (n < 30) return requestAnimationFrame(look); watching = false; slow = late > 9 ? slow + 1 : 0; if (slow > 1) page.dataset.motion = 'light'; };
   requestAnimationFrame(look);
@@ -124,7 +124,7 @@ export function stretchy(el) {
   const read = document.createElement('span'); read.className = 'st-hide'; read.textContent = word;
   const all = [...word].map((c) => { const b = document.createElement('span'); b.style.cssText = 'display:inline-block;white-space:pre'; b.textContent = c; box.append(b); return { b, pull: 0, v: 0 }; });
   el.replaceChildren(read, box);
-  let x = -1e4, y = -1e4, last = 0, on = false, seen = false, size = 16, wave = null, left = 0, timer;
+  let x = -1e4, y = -1e4, last = 0, on = false, seen = false, size = 16, wave = null, left = 0, timer, at0 = scrollY, fast = 0;
   const touch = matchMedia('(hover: none)');
   const send = (from) => { wave = { from, t: performance.now() }; wake(); };
   // a few waves with pauses, then it rests until it is touched or seen again
@@ -134,8 +134,9 @@ export function stretchy(el) {
     const dt = Math.min(.032, (t - last) / 1000); last = t; let busy = false;
     const at = all.map((l) => l.b.getBoundingClientRect()), far = wave && (t - wave.t) / 1000 * size * 5.5, soft = touch.matches;
     if (wave && far > innerWidth + size * 2) wave = null;
+    const gone = scrollY - at0; at0 = scrollY; fast += (Math.min(1, Math.abs(gone) / 14) - fast) * .22; if (fast > .01) busy = true;
     all.forEach((l, i) => {
-      const dx = (at[i].left + at[i].width / 2 - x) / (size * 1.25), dy = (at[i].top + at[i].height / 2 - y) / (size * (soft ? 2 : 1)), d = wave ? (Math.abs(at[i].left + at[i].width / 2 - wave.from) - far) / (size * .6) : 9, want = Math.max(Math.exp(-dx * dx - dy * dy), Math.exp(-d * d));
+      const dx = (at[i].left + at[i].width / 2 - x) / (size * 1.25), dy = (at[i].top + at[i].height / 2 - y) / (size * (soft ? 2 : 1)), d = wave ? (Math.abs(at[i].left + at[i].width / 2 - wave.from) - far) / (size * .6) : 9, want = Math.max(Math.exp(-dx * dx - dy * dy), Math.exp(-d * d), fast * (.5 + .5 * Math.cos(i * 1.15 - scrollY / 42)));
       l.v += ((want - l.pull) * 190 - l.v * 19) * dt; l.pull += l.v * dt; if (Math.abs(l.v) > .002 || Math.abs(want - l.pull) > .002) busy = true;
     });
     const mean = all.reduce((s, l) => s + l.pull, 0) / all.length, W = soft ? 92 : 62, B = soft ? 420 : 300, fit = (n, a, b) => Math.min(b, Math.max(a, n));
@@ -145,6 +146,7 @@ export function stretchy(el) {
   const wake = () => { if (!on && seen && !light()) { watch(); on = true; last = performance.now(); size = parseFloat(getComputedStyle(el).fontSize); requestAnimationFrame(tick); } };
   const move = (e) => { if (!el.isConnected) return removeEventListener('pointermove', move); x = e.clientX; y = e.clientY; wake(); };
   addEventListener('pointermove', move); document.documentElement.addEventListener('pointerleave', () => { x = y = -1e4; wake(); });
+  addEventListener('scroll', () => wake(), { passive: true }); // while the page moves, the letters roll with it
   // a finger: sideways follows it, up and down still scrolls the page
   let down = 0; el.style.touchAction = 'pan-y';
   el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; down = e.timeStamp; clearTimeout(timer); move(e); });

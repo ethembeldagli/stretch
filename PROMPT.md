@@ -154,7 +154,9 @@ Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load 
 - Pressed: scale to 0.965 in 120 ms, then spring back.
 - One moving highlight, not many. The chosen pill slides to the next choice, and one row highlight follows the pointer or the focus.
 - A value that steps slides out in the direction of the change while the new one slides in.
-- On first load, the main parts rise 24 px and fade in, 55 ms apart. Once, not on every scroll.
+- On first load, the main parts rise 24 px and fade in, 55 ms apart.
+- Scrolling, on pages people browse: the name rolls with the movement, headings grow from narrow to full width as they come up, parts spring in from below and pull apart a little while the page moves fast, and one big sentence may widen line by line in the middle of the screen. Tabs stay at the top; the rest of the bar leaves on the way down and returns on the way up. On the web, `scroll.js` does this.
+- The scrolling itself always stays the system's own: never slow it, catch it or move it sideways. Nothing people need is hidden until they scroll past it, and nothing around a moving part shifts. Working screens, such as forms, tables, chats and editors, keep still.
 - With reduced motion on, all of this happens at once without movement.
 - On a weak device, or when frames come late, use the light version by itself: keep the pill, the highlight and the fades, drop the moving font widths and the gliding layout. It looks the same when it stands still.
 
