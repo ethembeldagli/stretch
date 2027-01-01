@@ -1,5 +1,7 @@
 # The Stretch look for macOS
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -22,7 +24,7 @@ No system-wide theme, system font or animation change. Never turn off System Int
 | Accent and highlight | Appearance. Fixed choices; Blue is closest |
 | Icon, widget and folder style | Appearance, macOS 26 and later |
 | Liquid Glass | Appearance slider on macOS 27. Accessibility has Reduce Transparency |
-| Wallpaper | A plain image in `#111214` or `#f3f4f6` |
+| Wallpaper | A plain image in `bg` |
 | Dock | Desktop & Dock settings |
 | One app or folder icon | Get Info, paste an image onto the icon. Updates may reset it |
 | Widgets | Our own with WidgetKit |
@@ -37,7 +39,7 @@ No system-wide theme, system font or animation change. Never turn off System Int
 5. Check VoiceOver, keyboard navigation and contrast.
 
 ## Mapping
-Exact accent `#2f62f5` only in our apps and editor themes. Corners 26 pt cards, 18 pt controls in what we build. Spring: `.spring(response: 0.26, dampingFraction: 0.56)`.
+Exact `accent` only in our apps and editor themes. Corners 26 pt cards, 18 pt controls in what we build. Spring: `.spring(response: 0.26, dampingFraction: 0.56)`.
 
 ## Undo
 Restore the noted settings. In Get Info, select the icon and press Delete. Remove added widgets and apps.

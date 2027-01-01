@@ -2,8 +2,8 @@
 // import { init } from './stretch.js'; init();  Call init(element) again for anything you add later.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kept = {}; const css = (name) => kept[name] ??= getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const done = new WeakSet();
-const each = (root, q, fn) => { for (const e of [...(root.matches?.(q) ? [root] : []), ...root.querySelectorAll(q)]) if (!done.has(e)) { done.add(e); fn(e); } };
+const done = {}; // what each kind of part has already set up
+const each = (root, q, fn) => { const did = done[q] ??= new WeakSet(); for (const e of [...(root.matches?.(q) ? [root] : []), ...root.querySelectorAll(q)]) if (!did.has(e)) { did.add(e); fn(e); } };
 
 // Weak devices get a light version: same look, without the moving letter widths and the gliding layout.
 // It starts on little memory or data saving, or when real frames come too slowly. Set data-motion="full" or "light" on <html> to decide yourself.

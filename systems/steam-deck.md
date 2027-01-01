@@ -1,5 +1,7 @@
 # The Stretch look for Steam Deck
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -31,7 +33,7 @@ Gaming Mode has no built-in full theming. Games keep their own look. SteamOS upd
 5. Test with controller only, on the handheld screen and docked.
 
 ## Mapping
-`bg` `#111214`, cards `#1b1d20`, accent `#3d6fff`. Focus must be very clear: 3 px text-colour outline. Text and targets large, as on TV. Corners 26 and 18 px. Spring with CSS `linear()` from PROMPT.md, if it works in your version.
+`bg`, cards `raise`, `accent`. Focus must be very clear: 3 px text-colour outline. Text and targets large, as on TV. Corners 26 and 18 px. Spring with CSS `linear()` from PROMPT.md, if it works in your version.
 
 Steam's class names change, so a theme may need fixes after updates.
 

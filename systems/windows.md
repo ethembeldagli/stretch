@@ -1,5 +1,7 @@
 # The Stretch look for Windows
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -18,7 +20,7 @@ Windows has no supported way to replace the system font, control shapes or anima
 
 | Part | Use |
 |---|---|
-| Dark or light, accent | Settings, Personalization, Colors. Custom accent `#2F62F5` |
+| Dark or light, accent | Settings, Personalization, Colors. Custom `accent` |
 | Theme | Save in Personalization, Themes. Files in `%LocalAppData%\Microsoft\Windows\Themes\` |
 | Wallpaper, lock screen | Personalization |
 | Transparency, animation | Turn transparency off. Animation effects under Accessibility, my choice |
@@ -35,7 +37,7 @@ Windows has no supported way to replace the system font, control shapes or anima
 5. Check contrast themes, Narrator and keyboard focus still work.
 
 ## Mapping
-Accent as above. Background `#111214` or `#f3f4f6`. Corners 26 and 18 px only in our own widgets or a styler that allows it. Spring only in what we build: CSS `linear()` or a spring with damping ratio 0.56.
+Accent as above. Background `bg`. Corners 26 and 18 px only in our own widgets or a styler that allows it. Spring only in what we build: CSS `linear()` or a spring with damping ratio 0.56.
 
 ## Undo
 Apply the saved theme, import the registry export, uninstall added tools, or use the restore point.

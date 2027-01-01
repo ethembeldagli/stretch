@@ -1,5 +1,7 @@
 # Events and tickets
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For finding an event, choosing seats or tickets and getting them later.
 
 - **Start with** the event name, the date and the place, with the next step to get tickets beside them.

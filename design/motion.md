@@ -1,0 +1,11 @@
+# Motion
+- The same motion on every device the app is made for: Android, Windows, Linux and the web just as much as iPhone and Mac. If a platform has no such spring, build it from the formula below. Never leave it out because it isn't built in.
+- Spring: 500 ms, for anything that moves or changes size. In CSS use `linear()` sampled from `1 - e^(-7.5t) * (cos 11t + 0.68 sin 11t)` for t from 0 to 0.9, with `cubic-bezier(.22,1,.36,1)` as the fallback. In SwiftUI, Compose or Flutter use a spring that overshoots by about 12% once.
+- Ease out: `cubic-bezier(.22,1,.36,1)`, 600 ms, for things that appear. 200 ms for colour.
+- On hover or focus the label of the big action goes from width 100 to 130 and a row's title goes from 100 to 116. The container never changes size, so leave room for the wider word.
+- Pressed: scale to 0.965 in 120 ms, then spring back.
+- One moving highlight, not many. The chosen pill slides to the next choice, and one row highlight follows the pointer or the focus.
+- A value that steps slides out in the direction of the change while the new one slides in.
+- On first load, the main parts rise 24 px and fade in, 55 ms apart. Once, not on every scroll.
+- With reduced motion on, all of this happens at once without movement.
+- On a weak device, or when frames come late, use the light version by itself: keep the pill, the highlight and the fades, drop the moving font widths and the gliding layout. It looks the same when it stands still.

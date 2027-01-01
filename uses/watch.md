@@ -1,5 +1,7 @@
 # A watch app
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Screens from about 160 to 250 points wide, square or round. Seen for two seconds, with one hand busy.
 
 - **One thing per screen**: a number, a state or a choice. Title size for it, Small for the label. No Display type and no long text.

@@ -1,5 +1,7 @@
 # Podcast
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For listening to shows and episodes, often for a long time, with the app in the background.
 
 - **Start with** what the person was listening to, with the episode name and a play button.

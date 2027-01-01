@@ -1,5 +1,7 @@
 # A Stretch keyboard for Android
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md) and [languages/compose.md](../languages/compose.md).
 
 ## Rules

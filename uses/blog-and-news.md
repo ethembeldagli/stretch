@@ -1,5 +1,7 @@
 # Blog and news
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For reading articles, posts and news in order of time.
 
 - **Start with** the newest story at the top, with its title and one short line under it.

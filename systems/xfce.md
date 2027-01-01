@@ -1,5 +1,7 @@
 # The Stretch look for Xfce, Cinnamon and MATE
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -36,7 +38,7 @@ Colours, corners, panels and fonts can change. The Stretch spring cannot be set.
 4. Check dialogs, menus, focus outline and large text.
 
 ## Mapping
-Accent `#3566f6` behind text, panel `bg`, menus `raise`, fields `well`. Corners 26 px windows, 18 px controls where the window manager allows. Panel 52 px. No gradients or shadows. Use `cubic-bezier(.22,1,.36,1)` in CSS.
+`accent-small` behind text, panel `bg`, menus `raise`, fields `well`. Corners 26 px windows, 18 px controls where the window manager allows. Panel 52 px. No gradients or shadows. Use `cubic-bezier(.22,1,.36,1)` in CSS.
 
 ## Undo
 Set the recorded values and restore the copied files.

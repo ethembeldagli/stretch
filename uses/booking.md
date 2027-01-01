@@ -1,5 +1,7 @@
 # Booking and appointments
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For picking a time with a person, a room or a service.
 
 - **Start with** the choice of service, then the date, then the time. Each step is one screen on a phone.

@@ -1,5 +1,7 @@
 # Stretch in React Native
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For Android and iPhone, with or without Expo. Read [PROMPT.md](../PROMPT.md) first; it has the design.
 
 ## Start

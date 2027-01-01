@@ -1,5 +1,7 @@
 # Pets
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For keeping a pet's care records, feeding, vet visits and reminders.
 
 - **Start with** the pet's name and photo, then what is due today, such as a meal or a dose, in words.

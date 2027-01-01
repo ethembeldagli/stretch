@@ -1,5 +1,7 @@
 # A web browser, or a new look for Firefox
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 A full browser is a very big project. Build the interface around an engine that exists, and never write your own engine.
 
 ## Pick the way

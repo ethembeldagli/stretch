@@ -1,5 +1,7 @@
 # Government and forms
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For filling in official forms, paying a fee to an office or checking a case.
 
 - **Start with** what the form is for, in one plain sentence, and the steps shown as a short list.

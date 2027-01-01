@@ -2,122 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stretch design system</title>
-<meta name="description" content="A design system where the type moves, not the decoration.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stretch, a design system for anything with a screen</title>
+<meta name="description" content="Paste one page into your AI chat, and it designs websites, apps and whole systems with Stretch. Play with everything it can do.">
+<meta property="og:title" content="Stretch"><meta property="og:description" content="A design system you paste into an AI chat.">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme:light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d6fff'/%3E%3Cpath d='M7 16h18M11 11l-5 5 5 5M21 11l5 5-5 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/GoogleSansFlex-Latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stretch.css">
-<style>
-/* layout of this page only; everything you can press comes from stretch.css */
-.wrap{max-width:clamp(70rem,80vw,104rem);margin:auto;padding:0 clamp(1rem,4vw,3rem)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-block:var(--s4)}
-.hero{padding-block:clamp(3rem,10vh,7rem) var(--s8)}
-.hero .st-display{font-size:min(21vw,46vh,17rem);margin-left:-.02em}
-.hero p{max-width:34rem;margin:var(--s5) 0 var(--s6);font-size:1.25rem}
-.acts{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:stretch}
-section{padding-block:var(--s8);scroll-margin-top:0}
-section>.st-heading{margin-bottom:var(--s2)}section>.st-heading+p{max-width:38rem;margin-bottom:var(--s6)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--s4)}
-.stack{display:grid;gap:var(--s4);align-content:start}
-.phone,.desk,.stack{grid-template-columns:minmax(0,1fr)}
-.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
-.slide{width:min(100%,20rem);display:flex;align-items:center;gap:var(--s4)}.slide .st-slider{min-width:0}.slide output{min-width:3rem;text-align:end;font-weight:650}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:var(--s3)}
-.swatches div{border-radius:var(--r-control);overflow:hidden;background:var(--raise);font-size:var(--small)}
-.swatches i{display:block;height:4.5rem}.swatches span{display:block;padding:var(--s3)}
-.pick{width:3.25rem;height:3.25rem;padding:0;border:0;border-radius:var(--r-control);background:none;cursor:pointer}
-.pick::-webkit-color-swatch-wrapper{padding:0}.pick::-webkit-color-swatch{border:0;border-radius:var(--r-control)}.pick::-moz-color-swatch{border:0;border-radius:var(--r-control)}
-.dot{width:3.25rem;height:3.25rem;border:0;border-radius:var(--r-control);background:var(--c);cursor:pointer}
-.uses{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:var(--s5);align-items:start}
-.phone,.desk{border-radius:2rem;background:var(--bg);box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.phone{padding:var(--s5) var(--s4) var(--s4);display:grid;gap:var(--s4)}.phone .st-tabs{display:flex}
-.desk{padding:var(--s5);display:grid;gap:var(--s4)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--s3)}
-.stats b{display:block;font-size:2.25rem;line-height:1.1;letter-spacing:-.02em;font-weight:680}
-.song{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)}
-footer{padding-block:var(--s7);color:var(--soft)}
-/* short and wide, such as a phone on its side: the name beside the text */
-@media (min-aspect-ratio:8/5) and (max-height:38rem){.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s6);align-items:center;padding-block:var(--s5) var(--s6)}.hero .st-display{font-size:min(13vw,46vh,17rem)}.hero p{margin:0 0 var(--s4);font-size:1rem}}
-/* plenty of width: the list beside the cards */
-@media (min-width:100rem){.parts{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s6);align-items:start}.parts .two{margin:0!important;grid-template-columns:minmax(0,1fr)}}
-@media (max-width:52rem){.uses{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="stretch.css"><link rel="stylesheet" href="site/site.css">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body class="st">
-<a class="st-btn st-skip" href="#parts">Skip to content</a>
+<a class="st-btn st-skip" href="#play">Skip to the playground</a>
 <header class="wrap top">
-  <nav class="st-tabs" aria-label="Sections"><a href="#parts" aria-current="true">Parts</a><a href="#colour">Colour</a><a href="#uses">Uses</a><a href="#ai">AI</a></nav>
-  <button class="st-btn is-icon" id="theme" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+  <nav class="st-tabs" aria-label="Sections"><a href="#play" aria-current="true">Play</a><a href="#guides">Guides</a><a href="#use">Use it</a></nav>
+  <div class="line"><a class="st-btn is-quiet" href="https://github.com/ethembeldagli/stretch">GitHub</a><button class="st-btn is-icon" id="theme" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button></div>
 </header>
 <main class="wrap">
   <div class="hero st-flow">
     <h1 class="st-display" id="name">Stretch</h1>
-    <div class="st-in"><p class="st-soft">A design system where the type does the moving. Flat surfaces, one accent colour, one spring. For websites, phone apps, desktop apps and dashboards.</p>
-    <div class="acts st-flow"><a class="st-hero" href="#parts"><span>See it</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><a class="st-card is-press" href="PROMPT.md" style="display:grid;align-content:center;padding-block:0;min-height:5.5rem"><span class="st-small st-soft">For any AI chat</span><strong>Get the prompt</strong></a></div></div>
+    <div class="st-in"><p class="st-soft">A design system for anything with a screen. Paste one page into your AI chat, and it designs with it: a new app, a website, or the one you already have.</p>
+    <div class="line st-flow"><a class="st-hero" href="#play"><span>Play</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><button class="st-card is-press copy" data-prompt><span class="st-small st-soft">For any AI chat</span><strong>Copy the prompt</strong></button></div></div>
   </div>
 
-  <section id="parts">
-    <h2 class="st-heading">Parts</h2><p class="st-soft">Move down the list: one highlight follows you, and the label you are on gets wider. It works with a mouse, a finger, a keyboard or a controller.</p>
-    <div class="parts st-flow"><div class="st-rows">
-      <div class="st-row is-wrap"><div><h3 class="st-title">Density</h3><p>A few choices, all visible</p></div>
-        <fieldset class="st-seg"><legend class="st-hide">Density</legend><label><input type="radio" name="d">Compact</label><label><input type="radio" name="d" checked>Normal</label><label><input type="radio" name="d">Roomy</label></fieldset></div>
-      <div class="st-row is-wrap"><div><h3 class="st-title">Quality</h3><p>Many choices, in order</p></div>
-        <div class="st-step" role="group" aria-label="Quality" data-options="Low|Medium|High|Very high|Original" data-value="High"></div></div>
-      <div class="st-row is-wrap"><div><h3 class="st-title"><label for="vol">Volume</label></h3><p>A range</p></div>
-        <div class="slide"><input class="st-slider" id="vol" type="range" value="60"><output class="st-num" for="vol">60%</output></div></div>
-      <div class="st-row"><div><h3 class="st-title"><label for="off">Work offline</label></h3><p>On or off</p></div><input class="st-switch" id="off" type="checkbox" role="switch" checked></div>
+  <section id="play">
+    <h2 class="st-heading">Playground</h2><p class="st-soft">Everything here is the real thing. Drag it, type in it, use the arrow keys, or plug in a controller.</p>
+    <div class="line between"><div class="st-tabs" role="tablist" aria-label="Playground" id="toys"><button role="tab" id="t-type" aria-controls="type" aria-selected="true">Type</button><button role="tab" id="t-spring" aria-controls="spring" aria-selected="false">Spring</button><button role="tab" id="t-shape" aria-controls="shape" aria-selected="false">Shape</button><button role="tab" id="t-parts" aria-controls="parts" aria-selected="false">Parts</button><button role="tab" id="t-moves" aria-controls="moves" aria-selected="false">Moves</button><button role="tab" id="t-colour" aria-controls="colour" aria-selected="false">Colour</button><button role="tab" id="t-keys" aria-controls="keys" aria-selected="false">Controls</button></div>
+      <div class="line"><label class="toggle">Sound<input type="checkbox" class="st-switch" role="switch" id="sound"></label><label class="toggle">Light motion<input type="checkbox" class="st-switch" role="switch" id="light"></label></div></div>
+
+    <div class="toy" id="type" role="tabpanel" aria-labelledby="t-type">
+      <div class="stage" id="pad"><b id="big" aria-hidden="true">Stretch</b><p class="st-small st-soft hint">Drag across the word. Sideways changes the width, up and down the weight.</p></div>
+      <div class="side"><label class="st-field">Your word<input id="word" value="Stretch" maxlength="14" autocomplete="off"></label>
+        <label class="knob">Width<output class="st-num" id="wd"></output><input class="st-slider" id="wdth" type="range" min="25" max="151" value="106"></label>
+        <label class="knob">Weight<output class="st-num" id="wg"></output><input class="st-slider" id="wght" type="range" min="100" max="1000" value="700"></label>
+        <button class="st-btn" id="typecopy">Copy the CSS</button></div>
     </div>
-    <div class="two st-flow" style="margin-top:var(--s6)">
-      <div class="st-card stack"><h3 class="st-title">Buttons</h3>
-        <div class="line"><button class="st-btn is-main" id="ask">Save changes</button><button class="st-btn" style="background:var(--raise-hi)" id="say">Copy link</button><button class="st-btn is-quiet">Skip</button></div>
-        <div class="line"><button class="st-btn is-main" disabled>Not ready</button><button class="st-btn is-bad" style="background:var(--raise-hi)">Delete</button></div>
-        <div><p class="st-small st-soft" style="margin-bottom:var(--s2)">Copying, 64%</p><div class="st-progress" role="progressbar" aria-label="Copying" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--p:.64"><i></i></div></div></div>
-      <form class="st-card stack" onsubmit="return false"><h3 class="st-title">Text fields</h3>
-        <label class="st-field">Name<input autocomplete="off" placeholder="What should we call you?"></label>
-        <label class="st-field">Email<input type="email" autocomplete="off" value="sam@example" aria-invalid="true" aria-describedby="em"><small id="em">Add the ending, such as .com</small></label></form>
-    </div></div>
-  </section>
 
-  <section id="colour">
-    <h2 class="st-heading">Colour</h2><p class="st-soft">Greys carry the page and one accent marks what matters. Pick any accent; the rest adjusts so text stays readable.</p>
-    <div class="line" style="margin-bottom:var(--s5)" id="accents"><button class="dot" style="--c:#3d6fff" aria-label="Blue"></button><button class="dot" style="--c:#0f9d6b" aria-label="Green"></button><button class="dot" style="--c:#e5484d" aria-label="Red"></button><button class="dot" style="--c:#ffc53d" aria-label="Yellow"></button><label><span class="st-hide">Your own colour</span><input class="pick" type="color" value="#8e5cf0"></label></div>
-    <div class="swatches st-flow" id="sw"></div>
-  </section>
+    <div class="toy" id="spring" role="tabpanel" aria-labelledby="t-spring" hidden>
+      <div class="stage" id="field"><svg id="curve" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path class="goal" d="M0 20H100"/><path id="path"/></svg><button id="puck" aria-label="Pull me. Arrow keys push it."><span>Pull me</span></button><p class="st-small st-soft hint">Pull it and let go. The line shows how it gets there.</p></div>
+      <div class="side"><label class="knob">Speed<output class="st-num" id="sv"></output><input class="st-slider" id="resp" type="range" min="120" max="900" value="262"></label>
+        <label class="knob">Bounce<output class="st-num" id="bv"></output><input class="st-slider" id="bounce" type="range" min="0" max="85" value="44"></label>
+        <div class="line"><button class="st-btn is-main" id="fling">Let it go</button><button class="st-btn is-quiet" id="reset">Stretch's own</button></div><button class="st-btn" id="springcopy">Copy as CSS</button></div>
+    </div>
 
-  <section id="uses">
-    <h2 class="st-heading">Uses</h2><p class="st-soft">The same parts on a phone and on a wide screen.</p>
-    <div class="uses st-flow">
-      <div class="phone"><h3 class="st-heading">Packing</h3><div class="st-tabs" role="tablist" aria-label="Packing"><button role="tab" aria-selected="true">To pack</button><button role="tab" aria-selected="false">Packed</button></div>
-        <div class="stack" style="gap:var(--s2)"><label class="st-card song">Sleeping bag<input type="checkbox" class="st-switch" checked></label><label class="st-card song">Torch<input type="checkbox" class="st-switch"></label><label class="st-card song">Water bottle<input type="checkbox" class="st-switch"></label></div><button class="st-btn is-main">Add item</button></div>
-      <div class="desk"><h3 class="st-heading">Workshop orders</h3>
-        <div class="stats st-flow"><div class="st-card"><b>38</b><span class="st-soft">Open</span></div><div class="st-card"><b>12</b><span class="st-soft">Due this week</span></div><div class="st-card"><b style="color:var(--bad)">3</b><span class="st-soft">Late</span></div></div>
-        <div class="st-rows"><a class="st-row" href="#uses"><div><h4 class="st-title">Oak shelf</h4><p>Cutting, due Tuesday</p></div><span class="st-num">$240</span></a><a class="st-row" href="#uses"><div><h4 class="st-title">Dining table</h4><p>Waiting for wood, due Friday</p></div><span class="st-num">$1,150</span></a><a class="st-row" href="#uses"><div><h4 class="st-title">Two stools</h4><p>Ready to collect</p></div><span class="st-num">$180</span></a></div></div>
+    <div class="toy tall" id="shape" role="tabpanel" aria-labelledby="t-shape" hidden>
+      <fieldset class="st-seg" id="sizes"><legend class="st-hide">Screen</legend><label><input type="radio" name="sz" value="198,242">Watch</label><label><input type="radio" name="sz" value="390,780" checked>Phone</label><label><input type="radio" name="sz" value="720,720">Square</label><label><input type="radio" name="sz" value="1180,720">Laptop</label><label><input type="radio" name="sz" value="1760,620">Ultrawide</label></fieldset>
+      <div class="stage" id="room"><div id="skin"></div><div id="frame"><div class="mini st-flow"><div class="mhead"><h3>Packing</h3><p class="st-soft"><span class="st-num" id="left">3</span> to go</p></div><button class="st-btn is-main" id="all">Pack it all</button><div class="items st-flow"></div></div></div><button id="grip" aria-label="Resize. Arrow keys work too."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8v12H8"/></svg></button><output class="st-small st-soft st-num hint" id="dims"></output></div>
+    </div>
+
+    <div class="toy wide" id="parts" role="tabpanel" aria-labelledby="t-parts" hidden>
+      <div class="st-rows">
+        <div class="st-row is-wrap"><div><h3 class="st-title">Segmented control</h3><p>A few choices, all visible</p></div><fieldset class="st-seg"><legend class="st-hide">Density</legend><label><input type="radio" name="d">Compact</label><label><input type="radio" name="d" checked>Normal</label><label><input type="radio" name="d">Roomy</label></fieldset></div>
+        <div class="st-row is-wrap"><div><h3 class="st-title">Stepper</h3><p>Many choices, in order</p></div><div class="st-step" role="group" aria-label="Quality" data-options="Low|Medium|High|Very high|Original" data-value="High"></div></div>
+        <div class="st-row is-wrap"><div><h3 class="st-title"><label for="vol">Slider</label></h3><p>A range</p></div><div class="slide"><input class="st-slider" id="vol" type="range" value="60"><output class="st-num" for="vol">60%</output></div></div>
+        <div class="st-row"><div><h3 class="st-title"><label for="off">Switch</label></h3><p>On or off, at once</p></div><input class="st-switch" id="off" type="checkbox" role="switch" checked></div>
+      </div>
+      <div class="stack">
+        <div class="st-card stack"><h3 class="st-title">Buttons</h3><div class="line"><button class="st-btn is-main" id="ask">Save changes</button><button class="st-btn hi" id="say">Copy link</button><button class="st-btn is-quiet">Skip</button></div><div class="line"><button class="st-btn is-main" disabled>Not ready</button><button class="st-btn is-bad hi" id="del">Delete</button></div></div>
+        <form class="st-card stack" id="form" novalidate><h3 class="st-title">Fields</h3><label class="st-field">Email<input type="email" id="mail" autocomplete="off" placeholder="you@example.com" aria-describedby="em"><small id="em">Only checked here, never sent</small></label><button class="st-btn hi">Check it</button></form>
+        <div class="st-card stack"><h3 class="st-title">Progress</h3><div class="st-progress" id="prog" role="progressbar" aria-label="Copying" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="line"><button class="st-btn hi" id="run">Start copying</button><span class="st-soft st-num" id="pct">0%</span></div></div>
+      </div>
+    </div>
+
+    <div class="toy wide" id="moves" role="tabpanel" aria-labelledby="t-moves" hidden>
+      <div class="st-rows" id="movelist"></div><div class="stage" id="show"><div id="actor"></div><p class="st-small st-soft hint" id="what"></p></div>
+    </div>
+
+    <div class="toy wide" id="colour" role="tabpanel" aria-labelledby="t-colour" hidden>
+      <div class="stack"><p class="st-soft">Pick any accent. The whole page follows, and the shades for text adjust so it stays readable.</p><div class="line" id="accents"><button class="dot" style="--c:#3d6fff" aria-label="Blue"></button><button class="dot" style="--c:#0f9d6b" aria-label="Green"></button><button class="dot" style="--c:#e5484d" aria-label="Red"></button><button class="dot" style="--c:#ffc53d" aria-label="Yellow"></button><label><span class="st-hide">Your own colour</span><input class="pick" type="color" value="#8e5cf0"></label></div>
+        <div class="st-card stack"><p class="st-title">This is your accent</p><p>Links look <a href="#use">like this</a>.</p><div class="line"><button class="st-btn is-main" id="colcopy">Copy the variables</button></div><p class="st-small st-soft" id="ratio"></p></div></div>
+      <div class="swatches st-flow" id="sw"></div>
+    </div>
+
+    <div class="toy wide" id="keys" role="tabpanel" aria-labelledby="t-keys" hidden>
+      <div class="stack"><p class="st-soft">Move with the arrow keys, a stick or the D-pad. Press a tile to light it and the ones beside it. Turn them all on.</p><div class="tiles" id="tiles"></div><div class="line"><span class="st-num" id="count"></span><button class="st-btn is-quiet" id="again">Start again</button></div></div>
+      <div class="stack"><h3 class="st-title">Keyboard</h3><div class="caps" id="kcaps"></div><h3 class="st-title">Controller</h3><div class="caps" id="pcaps"></div><p class="st-small st-soft" id="padname">Connect one and press any button.</p></div>
     </div>
   </section>
 
-  <section id="ai">
-    <h2 class="st-heading">Use it with AI</h2><p class="st-soft">Paste the whole of <a href="PROMPT.md">PROMPT.md</a> into any AI chat, then say what you want.</p>
-    <div class="two st-flow"><div class="st-card stack"><h3 class="st-title">Make something new</h3><p class="st-soft">Use the design system above. Build me a recipe app for my phone.</p></div><div class="st-card stack"><h3 class="st-title">Replace a design you have</h3><p class="st-soft">Use the design system above. Replace the design of this app and keep everything it does.</p></div></div>
-    <p class="st-soft" style="max-width:38rem;margin-top:var(--s5)">It can also keep the code small with <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a>, made by <a href="https://github.com/DietrichGebert">Dietrich Gebert</a>. All credit for that part goes to Dietrich and the Ponytail contributors.</p>
+  <section id="guides">
+    <h2 class="st-heading">A guide for what you make</h2><p class="st-soft"><span id="total">Hundreds of</span> short guides tell the AI what matters for each thing. It opens only the ones it needs.</p>
+    <label class="st-field find">What are you making?<input type="search" id="q" placeholder="Try watch, KDE, chess or bakery" autocomplete="off"></label>
+    <div class="st-rows cols" id="list"></div><p class="st-soft" id="none" aria-live="polite"></p><button class="st-btn" id="more" hidden>Show more</button>
+  </section>
+
+  <section id="use">
+    <h2 class="st-heading">Use it</h2><p class="st-soft">Copy the prompt, paste it into any AI chat, and say what you want. Two ways to start:</p>
+    <div class="st-rows"><button class="st-row say" data-say="Use the design system above. Build me a recipe app for my phone."><span><b class="st-title">Make something new</b><span class="st-soft">“Use the design system above. Build me a recipe app for my phone.”</span></span><span class="st-soft">Copy</span></button><button class="st-row say" data-say="Use the design system above. Replace the design of this app and keep everything it does."><span><b class="st-title">Replace a design you have</b><span class="st-soft">“Use the design system above. Replace the design of this app and keep everything it does.”</span></span><span class="st-soft">Copy</span></button></div>
+    <p class="st-soft note">It asks two things first: which language to use, and whether you want <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a>, which keeps the code small. Ponytail is made by <a href="https://github.com/DietrichGebert">Dietrich Gebert</a>, and all credit for it goes to Dietrich and the Ponytail contributors. If you like it, give it a star.</p>
+    <div class="line"><button class="st-btn is-main" data-prompt>Copy the prompt</button><a class="st-btn" href="https://github.com/ethembeldagli/stretch">See it on GitHub</a></div>
   </section>
 </main>
-<footer class="wrap"><p class="st-hints is-keys"><span><kbd>Tab</kbd>Next</span><span><kbd>Arrows</kbd>Move in a list</span><span><kbd>Enter</kbd>Press</span></p><p class="st-hints is-pad"><span><kbd>A</kbd>Press</span><span><kbd>B</kbd>Back</span><span><kbd>LB RB</kbd>Tabs</span></p>MIT licence. Google Sans Flex is under the SIL Open Font License. Ponytail is by Dietrich Gebert, MIT licence.</footer>
+<footer class="wrap"><p class="st-hints is-keys"><span><kbd>Tab</kbd>Next</span><span><kbd>Arrows</kbd>Move in a list</span><span><kbd>Enter</kbd>Press</span></p><p class="st-hints is-pad"><span><kbd>A</kbd>Press</span><span><kbd>B</kbd>Back</span><span><kbd>LB RB</kbd>Tabs</span></p>Free to use under the MIT licence. Google Sans Flex is under the SIL Open Font License. Ponytail is by Dietrich Gebert, MIT licence.</footer>
 <dialog class="st-dialog" id="dlg" aria-labelledby="dt"><h2 class="st-title" id="dt">Save changes?</h2><p class="st-soft">The old version will be replaced.</p><form method="dialog" class="st-acts"><button class="st-btn is-quiet">Cancel</button><button class="st-btn is-main" value="ok">Save</button></form></dialog>
-<script type="module">
-import { init, stretchy, toast, accent } from './stretch.js';
-import { controls } from './controls.js';
-const $ = (q) => document.querySelector(q), root = document.documentElement; init(); stretchy($('#name')); controls();
-const theme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-let colour = null;
-const TOKENS = ['bg', 'raise', 'raise-hi', 'well', 'line', 'edge', 'text', 'soft', 'accent', 'accent-small', 'accent-text', 'bad'];
-const paint = () => { $('#sw').innerHTML = TOKENS.map((t) => `<div><i style="background:var(--${t})"></i><span>${t}<br><span class="st-soft" style="padding:0">${getComputedStyle(root).getPropertyValue('--' + t).trim()}</span></span></div>`).join(''); };
-const use = (c) => { colour = c; accent(c, theme()); paint(); };
-$('#theme').onclick = () => { root.dataset.theme = theme() === 'dark' ? 'light' : 'dark'; colour ? use(colour) : paint(); };
-$('#accents').onclick = (e) => { const b = e.target.closest('.dot'); if (b) use(b.style.getPropertyValue('--c')); }; $('.pick').oninput = (e) => use(e.target.value);
-$('#vol').oninput = (e) => { e.target.nextElementSibling.textContent = e.target.value + '%'; };
-$('#ask').onclick = () => $('#dlg').showModal(); $('#dlg').onclose = () => $('#dlg').returnValue === 'ok' && toast('Changes saved'); $('#say').onclick = () => toast('Link copied');
-document.addEventListener('click', (e) => { const t = e.target.closest('.st-tabs a,.st-tabs button'); if (!t) return; for (const o of t.parentElement.querySelectorAll('a,button')) { if (o.matches('a')) o === t ? o.setAttribute('aria-current', 'true') : o.removeAttribute('aria-current'); else o.setAttribute('aria-selected', o === t); } });
-paint();
-</script>
+<noscript><p class="wrap">The playground needs JavaScript. <a href="PROMPT.md">The prompt</a> doesn't.</p></noscript>
+<script type="module" src="site/site.js"></script>
 </body>
 </html>

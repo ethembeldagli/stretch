@@ -1,5 +1,7 @@
 # Social network
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For reading posts from people you know, replying and sharing.
 
 - **Start with** the feed of posts, newest first, with the person's name on each post.

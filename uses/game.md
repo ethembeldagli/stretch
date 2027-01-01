@@ -1,5 +1,7 @@
 # A game menu or launcher
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 - **Start with** the name in Display type and one big action: Play or Continue. Settings and quit are quiet.
 - **Settings**: groups, then rows. Segmented for two to four choices, stepper for quality and resolution, slider for volume. Changes show at once, and there is a way back to the defaults.
 - **Controls**: made for a controller first, with hints for the one in use. [controls.md](../controls.md) has the buttons. The keyboard does all of it too.

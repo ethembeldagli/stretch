@@ -1,5 +1,7 @@
 # The Stretch look for car and TV systems
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md), [uses/tv.md](../uses/tv.md) and [uses/kiosk.md](../uses/kiosk.md).
 
 ## Rules
@@ -33,7 +35,7 @@ Never work on a car screen while driving. Do not flash car or TV firmware. Keep 
 3. Test by remote or knobs only, from the sofa or driver seat while parked.
 
 ## Mapping
-Everything 25% larger or more. Dark by default, with high contrast. Accent `#3d6fff` on one thing; the focus outline in the text colour. Corners 26 and 18 dp. Spring (0.56, 574) for focus movement. Car screens: few words, little motion.
+Everything 25% larger or more. Dark by default, with high contrast. `accent` on one thing; the focus outline in the text colour. Corners 26 and 18 dp. Spring (0.56, 574) for focus movement. Car screens: few words, little motion.
 
 ## Undo
 Choose the old launcher and wallpaper, uninstall ours.

@@ -1,5 +1,7 @@
 # Property search
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For looking at homes or rooms to rent or buy, and saving the ones that fit.
 
 - **Start with** the search line and the count of results in words, then the first listing.

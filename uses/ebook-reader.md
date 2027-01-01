@@ -1,5 +1,7 @@
 # Ebook reader
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For reading books, with page turns, text size and a place to keep the bookmark.
 
 - **Start with** the book's title and the page or chapter where the person stopped.

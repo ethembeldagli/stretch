@@ -1,5 +1,7 @@
 # The Stretch look for iPhone and iPad
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md). No jailbreak.
 
 ## Rules
@@ -18,8 +20,8 @@ System font, system animations, Settings, Messages and other apps, notification 
 
 | Part | Use |
 |---|---|
-| Wallpaper | Plain `#111214` or `#f3f4f6` image, set in Settings, Wallpaper |
-| Icons and widgets | Edit the Home Screen, Customize: Dark, Clear or Tinted. Tint toward `#3d6fff`. It applies to all icons |
+| Wallpaper | Plain `bg` image, set in Settings, Wallpaper |
+| Icons and widgets | Edit the Home Screen, Customize: Dark, Clear or Tinted. Tint toward `accent`. It applies to all icons |
 | Own icons | Shortcuts: an "Open App" shortcut added to the Home Screen with my image. It is a shortcut, not the app, and shows no badges |
 | Widgets | Our own with WidgetKit and SwiftUI, or an app I approve |
 | Lock screen | Clock colour and widgets |

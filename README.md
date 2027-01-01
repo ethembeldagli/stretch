@@ -32,7 +32,7 @@ The AI first asks two things: whether to keep the language your frontend is in o
 | [javafx](languages/javafx.md) | Java |
 | [blood](languages/blood.md) | Blood, the young language built for AI |
 
-There is also a guide for what you are making: [website](uses/website.md), [dashboard](uses/dashboard.md), [phone app](uses/phone-app.md), [desktop app](uses/desktop-app.md), [watch](uses/watch.md), [TV](uses/tv.md), [game](uses/game.md), [media](uses/media.md), [chat](uses/chat.md), [editor](uses/editor.md), [web browser](uses/browser.md), and [cars and kiosks](uses/kiosk.md). [GUIDES.md](GUIDES.md) lists all of them, also for whole systems such as Android, KDE or Windows. [anything.md](anything.md) covers the rest.
+[GUIDES.md](GUIDES.md) has many more, such as Vue, Svelte, Angular, WinUI, GTK and terminal apps. There is also a guide for what you are making: [website](uses/website.md), [dashboard](uses/dashboard.md), [phone app](uses/phone-app.md), [desktop app](uses/desktop-app.md), [watch](uses/watch.md), [TV](uses/tv.md), [game](uses/game.md), [media](uses/media.md), [chat](uses/chat.md), [editor](uses/editor.md), [web browser](uses/browser.md), and [cars and kiosks](uses/kiosk.md). [GUIDES.md](GUIDES.md) lists all of them, also for whole systems such as Android, KDE or Windows. [anything.md](anything.md) covers the rest.
 
 Most guides were written by AI from this design and checked for mistakes, not tried on every device. If one is wrong, open an issue.
 
@@ -78,7 +78,7 @@ Copy `stretch.css`, `stretch.js`, `fonts/` and, for keyboard and controller, `co
 | Messages | `st-dialog`, `st-progress`, `toast('Saved')` |
 | Type | `st-display`, `st-heading`, `st-title`, `st-soft`, `st-small`, `st-num` |
 
-[index.html](index.html) shows all of them. To open it on your computer, run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
+The website in [index.html](index.html) has a playground with all of them. To open it on your computer, run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
 
 ## Any shape
 
@@ -98,6 +98,8 @@ Arrow keys and a controller then move across the whole screen, change values, pr
 Stretch is small: under 10 KB of code when compressed, and a 104 KB font. When frames come too slowly, or the device has very little memory, it switches itself to a light version that looks the same with less movement. Force it with `data-motion="light"` on `<html>`, or turn the switching off with `data-motion="full"`.
 
 ## Change it
+
+The design lives in one place, [design/](design/README.md). Every guide links there, so a new colour or animation only needs changing once. Then run `python3 tools/build.py`, which writes `PROMPT.md` and `GUIDES.md` again.
 
 - **Theme**: follows the system. Force one with `data-theme="dark"` or `data-theme="light"` on `<html>`.
 - **Accent**: `accent('#0f9d6b', 'dark')` from `stretch.js` works out the matching shades and keeps the text readable. Call it again with `'light'` when the theme changes.

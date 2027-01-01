@@ -1,5 +1,7 @@
 # Fitness and workouts
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For planning workouts, following a session and logging what was done.
 
 - **Start with** today's session: the exercise name, its sets and a big action to begin.

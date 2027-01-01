@@ -1,5 +1,7 @@
 # Clock, alarm and timer
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For the time, alarms, timers and stopwatches.
 
 - **Start with** the time now, large, with the next alarm or timer in words below it.

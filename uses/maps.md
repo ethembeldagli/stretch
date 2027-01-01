@@ -1,5 +1,7 @@
 # Maps and places
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For finding a place, seeing where it is and getting directions.
 
 - **Start with** the search field over the map, and the results as rows beside it.

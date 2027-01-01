@@ -1,5 +1,7 @@
 # Calculator
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For adding, dividing and working out sums, with a view of the steps.
 
 - **Start with** the display, large and right aligned, with the sum being typed above it in small text.

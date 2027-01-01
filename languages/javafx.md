@@ -1,5 +1,7 @@
 # Stretch in Java with JavaFX
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For native Windows, Mac and Linux apps. Kotlin on desktop is better served by [compose.md](compose.md). Read [PROMPT.md](../PROMPT.md) first; it has the design.
 
 ## Start

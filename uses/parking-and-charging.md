@@ -1,5 +1,7 @@
 # Parking and charging
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For finding a parking space or a charger, starting a session and paying for it.
 
 - **Start with** the nearest free spaces or chargers, with the distance in words and the state of each one in words, such as "In use".

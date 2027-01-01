@@ -1,5 +1,7 @@
 # Shop and checkout
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For browsing goods, filling a basket and paying.
 
 - **Start with** the products. Search and categories sit at the top, and each price is shown next to its name.

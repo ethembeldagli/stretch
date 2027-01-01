@@ -1,5 +1,7 @@
 # Documentation
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For reading guides, references and help pages, and looking things up quickly.
 
 - **Start with** the search field at the top and the list of sections under it. People often arrive from a search, so the page must make sense on its own.

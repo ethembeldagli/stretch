@@ -1,5 +1,7 @@
 # A dashboard or work tool
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For numbers, orders, bookings, admin and anything people keep open all day.
 
 - **Start with** what needs attention now, in words: "3 orders are late". Numbers after that, each with what it is compared to.

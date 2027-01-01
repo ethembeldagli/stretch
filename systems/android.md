@@ -1,5 +1,7 @@
 # The Stretch look for Android
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md) first.
 
 ## Rules
@@ -32,7 +34,7 @@ Unlocking the bootloader wipes the phone. It can stop bank and payment apps. On 
 
 ## Order
 1. Screenshot and note the current wallpaper, launcher, keyboard and icons.
-2. Wallpaper in `#111214` or `#f3f4f6`, then system colour from accent `#3d6fff`. The shade may shift.
+2. Wallpaper in `bg`, then system colour from `accent`. The shade may shift.
 3. [Launcher](android-launcher.md), icons, [keyboard](android-keyboard.md), widgets.
 
 ## Mapping

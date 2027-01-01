@@ -1,5 +1,7 @@
 # Banking
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For checking balances, reading statements and making payments.
 
 - **Start with** the accounts and their balances, each with the name the bank gave it and the last four digits in small text.

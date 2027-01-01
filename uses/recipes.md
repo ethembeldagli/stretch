@@ -1,5 +1,7 @@
 # Recipes
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For finding a dish, following its steps and buying what it needs.
 
 - **Start with** the recipe name, the time it takes and the number of servings, with a stepper to change the servings.

@@ -1,5 +1,7 @@
 # Stretch in Blood
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 [Blood](https://github.com/anomalyco/blood) is a young language from Anomaly, the makers of OpenCode, built for writing code with AI. Read [PROMPT.md](../PROMPT.md) first; it has the design. This page was written for Blood 0.0.30.
 
 **Blood changes almost daily.** Before you write code, check the installed version and run `blood guide ui` and `blood guide upgrading`. If they differ from this page, they win. Run `blood check` after every step.

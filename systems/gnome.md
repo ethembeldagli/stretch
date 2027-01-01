@@ -1,5 +1,7 @@
 # The Stretch look for GNOME
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -39,7 +41,7 @@ Read current values with `gsettings get` and save them first.
 5. Check high contrast, large text and keyboard focus.
 
 ## Mapping
-Accent `#3566f6` behind text. Colours from PROMPT.md into libadwaita variables. Corners 26 px cards, 18 px controls. Where GTK CSS rejects `linear()`, use `cubic-bezier(.22,1,.36,1)`. No shadows or gradients.
+`accent-small` behind text. Colours from PROMPT.md into libadwaita variables. Corners 26 px cards, 18 px controls. Where GTK CSS rejects `linear()`, use `cubic-bezier(.22,1,.36,1)`. No shadows or gradients.
 
 ## Undo
 `gsettings reset` the changed keys or set the saved values. Restore the CSS files, turn off User Themes, log in again.

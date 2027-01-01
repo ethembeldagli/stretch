@@ -1,5 +1,7 @@
 # Wishlist and collections
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For keeping things to buy or to remember, and grouping them into collections.
 
 - **Start with** the list of saved items, each with its picture, name and price in words.

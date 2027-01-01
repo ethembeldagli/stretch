@@ -1,5 +1,7 @@
 # A TV app
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Seen from three metres, with a remote or a controller.
 
 - **Layout**: 5% free at every edge. Rows of things from left to right, and up and down between rows. Text at least 24 px on a 1080p screen.

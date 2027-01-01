@@ -1,5 +1,7 @@
 # Habit tracker
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For building a habit, marking each day and seeing how it goes over time.
 
 - **Start with** today's habits, each with a tick and its name in words.

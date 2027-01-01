@@ -1,5 +1,7 @@
 # The Stretch look for COSMIC
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -38,7 +40,7 @@ Do not write theme files by guessing the format. Export one and edit the copy.
 5. Check a COSMIC app, a GTK app and keyboard focus.
 
 ## Mapping
-Background `#111214` or `#f3f4f6`, containers `#1b1d20` or `#ffffff`, accent `#3d6fff` or `#2f62f5`. Roundest corner choice. Comfortable spacing, panel large enough for 44 px targets. No frosted effects if your version has them. The spring cannot be set.
+Background `bg`, containers `raise`, accent `accent`. Roundest corner choice. Comfortable spacing, panel large enough for 44 px targets. No frosted effects if your version has them. The spring cannot be set.
 
 ## Undo
 Import the exported themes, or restore the copied folder and log in again.

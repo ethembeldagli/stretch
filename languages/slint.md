@@ -1,5 +1,7 @@
 # Stretch in Rust with Slint
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For native Windows, Mac and Linux apps and small devices. Slint also works from C++, JavaScript and Python. Read [PROMPT.md](../PROMPT.md) first; it has the design. Want a web page in a window with Rust behind it? Use [desktop-web.md](desktop-web.md).
 
 ## Start

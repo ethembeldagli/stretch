@@ -1,5 +1,7 @@
 # To-do list
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For keeping tasks, ticking them off and deciding what comes next.
 
 - **Start with** the list of tasks for today, with a field at the top to add one.

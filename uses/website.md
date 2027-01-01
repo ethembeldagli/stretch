@@ -1,5 +1,7 @@
 # A website
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For a person, a shop, a product, a school or a club.
 
 - **Start with** the name in Display type, one sentence that says what it is, and one big action. Show the real thing at once: the product, the work, the menu.

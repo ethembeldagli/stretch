@@ -1,5 +1,7 @@
 # Travel planner
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For planning trips, keeping the itinerary and finding a place to stay.
 
 - **Start with** the trip: its name, its dates and the next thing on the plan.

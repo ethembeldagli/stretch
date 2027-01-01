@@ -1,5 +1,7 @@
 # Landing page
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For a single page that explains one product, service or event and asks for one action.
 
 - **Start with** what it is, in one Display line, and the one action beside it. Write the plain sentence a visitor needs before any picture.

@@ -1,5 +1,7 @@
 # An editor or creative tool
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For text, code, pictures, sound, video, maps and design.
 
 - **Layout**: the work fills the window. Tools on one edge, details of the selected thing on the other, and both can be hidden. On a phone, tools at the bottom.

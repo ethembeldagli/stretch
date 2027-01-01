@@ -1,5 +1,7 @@
 # The Stretch look for Hyprland, Sway, Niri and bars
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -36,14 +38,14 @@ spring damping-ratio=0.56 stiffness=574 epsilon=0.0001
 
 ## Order
 1. Copy the config folders.
-2. Colours and borders. Accent `#3d6fff` only on the focused window.
+2. Colours and borders. `accent` only on the focused window.
 3. Gaps 8 or 12 px, corners 26 px where supported, no shadow or blur.
 4. Motion. Keep it off if I turned it off.
 5. Bar: height 52 px, pill highlight, Google Sans Flex.
 6. Reload and test every keybind I use. Keep a terminal open and know how to reach a TTY.
 
 ## Mapping
-Panel `bg`, modules `raise`, text `#f5f6f7`. Waybar uses GTK CSS, so use `cubic-bezier(.22,1,.36,1)`.
+Panel `bg`, modules `raise`, `text`. Waybar uses GTK CSS, so use `cubic-bezier(.22,1,.36,1)`.
 
 ## Undo
 Restore the copied folders and reload.

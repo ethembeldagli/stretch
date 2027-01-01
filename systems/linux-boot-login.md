@@ -1,5 +1,7 @@
 # The Stretch look for Linux boot and login
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -31,7 +33,7 @@ These are system files and need root, as there is no user setting. A mistake can
 4. Keep the password prompt, disk unlock prompt and boot menu entries visible.
 
 ## Mapping
-Background `#111214`, text `#f5f6f7`, accent `#3d6fff` on the selected entry or progress. Flat, large type. GRUB needs converted fonts (`grub-mkfont`) and has no spring. SDDM can use a QML spring: tune until it overshoots about 12% once. Plymouth: simple fade.
+`bg` behind, `text`, `accent` on the selected entry or progress. Flat, large type. GRUB needs converted fonts (`grub-mkfont`) and has no spring. SDDM can use a QML spring: tune until it overshoots about 12% once. Plymouth: simple fade.
 
 ## Undo
 Restore the copies, rebuild GRUB config and initramfs. From a live USB if it will not start.

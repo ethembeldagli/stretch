@@ -29,8 +29,9 @@ Then read the one guide for that choice:
 
 | Frontend | Guide |
 |---|---|
-| HTML, CSS, JavaScript, Node, PHP, Ruby, Go, Java on a server | `languages/web.md` |
-| React, Next.js, Vue, Svelte, Angular, Astro | `languages/react.md` |
+| HTML, CSS, JavaScript, and pages made by a server in any language | `languages/web.md` |
+| React | `languages/react.md`, and `languages/nextjs.md` with Next.js |
+| Vue, Svelte, Angular, Solid, Astro | `languages/vue.md`, `svelte.md`, `angular.md`, `solid.md`, `astro.md` in the same folder |
 | Tauri, pywebview, any web page in a window | `languages/desktop-web.md` |
 | Swift | `languages/swiftui.md` |
 | Kotlin, Android | `languages/compose.md` |
@@ -40,6 +41,8 @@ Then read the one guide for that choice:
 | Python, C++, C | `languages/qt.md`, or `languages/desktop-web.md` |
 | Java on a computer | `languages/javafx.md` |
 | Blood | `languages/blood.md` |
+| Windows only, in C# or C++ | `languages/winui.md`, `wpf.md`, `avalonia.md` in the same folder |
+| Any other, such as GTK, Laravel, egui or a terminal app | The list in `GUIDES.md` |
 
 Then read the one that fits what I am making, if there is one:
 

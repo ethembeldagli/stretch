@@ -1,5 +1,7 @@
 # Weather
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For checking what the weather is now and what it will be later.
 
 - **Start with** the place name and the current temperature, with the words for the sky beside it, such as "Light rain".

@@ -1,5 +1,7 @@
 # Religion and prayer
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For prayer times, reading scripture, and following a religious calendar.
 
 - **Start with** the next prayer or service, with its time and the place beside it in words.

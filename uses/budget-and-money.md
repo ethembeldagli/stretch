@@ -1,5 +1,7 @@
 # Budget and personal money
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For tracking spending, planning a budget and seeing where money goes.
 
 - **Start with** what is left this month, in words, then the categories below it.

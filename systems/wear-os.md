@@ -1,5 +1,7 @@
 # The Stretch look for Wear OS
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md) and [uses/watch.md](../uses/watch.md).
 
 ## Rules
@@ -32,7 +34,7 @@ Developer options and adb on the watch are only needed to install our own builds
 3. Check round and square shapes, ambient mode and large text.
 
 ## Mapping
-Pure black background. Accent `#3d6fff` on one thing. Big time in Google Sans Flex if the font can be bundled, else the system font. Tiles may use the system font. Spring in Compose: `spring(dampingRatio = 0.56f, stiffness = 574f)`. Watch faces and tiles offer limited animation, so keep it still where the spring is not possible. Nothing moves on the always-on screen.
+Pure black background. `accent` on one thing. Big time in Google Sans Flex if the font can be bundled, else the system font. Tiles may use the system font. Spring in Compose: `spring(dampingRatio = 0.56f, stiffness = 574f)`. Watch faces and tiles offer limited animation, so keep it still where the spring is not possible. Nothing moves on the always-on screen.
 
 ## Undo
 Pick the old face, remove our tiles and complications, uninstall, turn off debugging.

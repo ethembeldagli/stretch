@@ -1,5 +1,7 @@
 # Dating
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 For meeting people, looking at profiles and talking with a match.
 
 - **Start with** the profile in front of the person, with the photo first and the name and age in words beside it.

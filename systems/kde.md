@@ -1,5 +1,7 @@
 # The Stretch look for KDE Plasma 6
 
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+
 Read [PROMPT.md](../PROMPT.md).
 
 ## Rules
@@ -40,7 +42,7 @@ Colours, shapes, fonts and panels can change. Spring curves are mostly fixed in 
 5. Log out and in, then check a Qt, a GTK and a Flatpak app.
 
 ## Mapping
-Accent `#3d6fff` dark, `#2f62f5` light. Corners 26 px windows and popups, 18 px controls, where the theme allows. Panel 52 px. Font Google Sans Flex. No blur, shadows or gradients. Speed near 500 ms feel; the spring itself needs a custom KWin effect.
+Accent `accent`. Corners 26 px windows and popups, 18 px controls, where the theme allows. Panel 52 px. Font Google Sans Flex. No blur, shadows or gradients. Speed near 500 ms feel; the spring itself needs a custom KWin effect.
 
 ## Undo
 Apply Breeze, restore the copied files, log in again.
