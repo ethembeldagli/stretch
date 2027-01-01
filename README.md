@@ -78,7 +78,7 @@ Copy `stretch.css`, `stretch.js`, `fonts/` and, for keyboard and controller, `co
 | Messages | `st-dialog`, `st-progress`, `toast('Saved')` |
 | Type | `st-display`, `st-heading`, `st-title`, `st-soft`, `st-small`, `st-num` |
 
-The website in [index.html](index.html) has a playground with all of them. To open it on your computer, run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
+The website at [getstretch.ethembeldagli.dev](https://getstretch.ethembeldagli.dev) has a playground with all of them. To open it on your computer, run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
 
 ## Any shape
 
