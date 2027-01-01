@@ -13,7 +13,7 @@ if (!page.dataset.motion && (navigator.deviceMemory <= 2 || navigator.connection
 let slow = 0, watching = false;
 function watch() { // looks at half a second of frames while something moves, and stops
   if (watching || page.dataset.motion || document.hidden) return; watching = true; let last = performance.now(), n = 0, late = 0;
-  const look = (t) => { if (n++ > 2 && t - last > 34) late++; last = t; if (n < 30) return requestAnimationFrame(look); watching = false; slow = late > 9 ? slow + 1 : 0; if (slow > 1) page.dataset.motion = 'light'; };
+  const look = (t) => { if (n++ > 2 && t - last > 42) late++; last = t; if (n < 30) return requestAnimationFrame(look); watching = false; slow = late > 9 ? slow + 1 : 0; if (slow > 1) page.dataset.motion = 'light'; };
   requestAnimationFrame(look);
 }
 
@@ -116,6 +116,7 @@ function slider(input) {
 }
 
 // Letters near the pointer get wider and bolder while the rest make room, so the line never changes length.
+// Without a mouse a wave runs through the word when it appears, letters follow the finger, and a tap sends a wave out from it.
 // Needs the variable font. Give it one single-line heading per screen.
 export function stretchy(el) {
   if (calm()) return;
@@ -123,22 +124,32 @@ export function stretchy(el) {
   const read = document.createElement('span'); read.className = 'st-hide'; read.textContent = word;
   const all = [...word].map((c) => { const b = document.createElement('span'); b.style.cssText = 'display:inline-block;white-space:pre'; b.textContent = c; box.append(b); return { b, pull: 0, v: 0 }; });
   el.replaceChildren(read, box);
-  let x = -1e4, y = -1e4, last = 0, on = false, seen = true, size = 16;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
+  let x = -1e4, y = -1e4, last = 0, on = false, seen = false, size = 16, wave = null, left = 0, timer;
+  const touch = matchMedia('(hover: none)');
+  const send = (from) => { wave = { from, t: performance.now() }; wake(); };
+  // a few waves with pauses, then it rests until it is touched or seen again
+  const again = (wait) => { clearTimeout(timer); if (touch.matches && seen && left > 0) timer = setTimeout(() => { left--; send(el.getBoundingClientRect().left - size); again(3800); }, wait); };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting === seen) return; seen = e.isIntersecting; left = 4; again(settled ? 250 : 900); }, { threshold: .4 }).observe(el);
   const tick = (t) => {
     const dt = Math.min(.032, (t - last) / 1000); last = t; let busy = false;
-    const at = all.map((l) => l.b.getBoundingClientRect());
+    const at = all.map((l) => l.b.getBoundingClientRect()), far = wave && (t - wave.t) / 1000 * size * 5.5, soft = touch.matches;
+    if (wave && far > innerWidth + size * 2) wave = null;
     all.forEach((l, i) => {
-      const dx = (at[i].left + at[i].width / 2 - x) / (size * 1.25), dy = (at[i].top + at[i].height / 2 - y) / size, want = Math.exp(-dx * dx - dy * dy);
+      const dx = (at[i].left + at[i].width / 2 - x) / (size * 1.25), dy = (at[i].top + at[i].height / 2 - y) / (size * (soft ? 2 : 1)), d = wave ? (Math.abs(at[i].left + at[i].width / 2 - wave.from) - far) / (size * .6) : 9, want = Math.max(Math.exp(-dx * dx - dy * dy), Math.exp(-d * d));
       l.v += ((want - l.pull) * 190 - l.v * 19) * dt; l.pull += l.v * dt; if (Math.abs(l.v) > .002 || Math.abs(want - l.pull) > .002) busy = true;
     });
-    const mean = all.reduce((s, l) => s + l.pull, 0) / all.length;
-    for (const l of all) l.b.style.fontVariationSettings = `"wdth" ${(106 + (l.pull - mean) * 62).toFixed(1)},"wght" ${(690 + (l.pull - mean) * 300).toFixed(0)}`;
-    if (busy && el.isConnected && !light()) requestAnimationFrame(tick); else on = false;
+    const mean = all.reduce((s, l) => s + l.pull, 0) / all.length, W = soft ? 92 : 62, B = soft ? 420 : 300, fit = (n, a, b) => Math.min(b, Math.max(a, n));
+    for (const l of all) l.b.style.fontVariationSettings = `"wdth" ${fit(106 + (l.pull - mean) * W, 40, 151).toFixed(1)},"wght" ${fit(690 + (l.pull - mean) * B, 300, 1000).toFixed(0)}`;
+    if ((busy || wave) && el.isConnected && !light()) requestAnimationFrame(tick); else on = false;
   };
   const wake = () => { if (!on && seen && !light()) { watch(); on = true; last = performance.now(); size = parseFloat(getComputedStyle(el).fontSize); requestAnimationFrame(tick); } };
   const move = (e) => { if (!el.isConnected) return removeEventListener('pointermove', move); x = e.clientX; y = e.clientY; wake(); };
   addEventListener('pointermove', move); document.documentElement.addEventListener('pointerleave', () => { x = y = -1e4; wake(); });
+  // a finger: sideways follows it, up and down still scrolls the page
+  let down = 0; el.style.touchAction = 'pan-y';
+  el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; down = e.timeStamp; clearTimeout(timer); move(e); });
+  const up = (e) => { if (e.pointerType === 'mouse') return; x = y = -1e4; if (down && e.type === 'pointerup' && e.timeStamp - down < 250) send(e.clientX); else wake(); if (down) { down = 0; left = 2; again(3800); } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
 }
 
 export function toast(text, ms = 5000) {

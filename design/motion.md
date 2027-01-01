@@ -3,6 +3,7 @@
 - Spring: 500 ms, for anything that moves or changes size. In CSS use `linear()` sampled from `1 - e^(-7.5t) * (cos 11t + 0.68 sin 11t)` for t from 0 to 0.9, with `cubic-bezier(.22,1,.36,1)` as the fallback. In SwiftUI, Compose or Flutter use a spring that overshoots by about 12% once.
 - Ease out: `cubic-bezier(.22,1,.36,1)`, 600 ms, for things that appear. 200 ms for colour.
 - On hover or focus the label of the big action goes from width 100 to 130 and a row's title goes from 100 to 116. The container never changes size, so leave room for the wider word.
+- The name in Display type is alive: letters near the pointer get wider and bolder while the others make room. Without a mouse, a wave runs through the word when it appears, letters follow a finger, and a tap sends a wave out from it. After a few waves it rests.
 - Pressed: scale to 0.965 in 120 ms, then spring back.
 - One moving highlight, not many. The chosen pill slides to the next choice, and one row highlight follows the pointer or the focus.
 - A value that steps slides out in the direction of the change while the new one slides in.
