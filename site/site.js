@@ -132,6 +132,18 @@ function open(id) { for (const t of $('#toys').querySelectorAll('button')) { con
 $('#toys').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const id = t.getAttribute('aria-controls'); open(id); history.replaceState(null, '', '#' + id); });
 const start = location.hash.slice(1); open(Object.hasOwn(toys, start) ? start : 'type'); if (Object.hasOwn(toys, start)) $('#play').scrollIntoView();
 
+/* ---------- before and after: the line follows the finger, the buttons send it there on the spring ---------- */
+{ const box = $('#wipe'), cut = $('#cut'), sides = $('#sides'); let at = 50, from = null;
+  const put = ([n]) => { box.style.setProperty('--at', clamp(n, 0, 100) + '%'); box.style.setProperty('--n', clamp(n, 0, 100).toFixed(2)); }; let go = springy([50], put);
+  const to = (n) => { at = clamp(n, 0, 100); box.classList.toggle('is-start', at === 0); box.classList.toggle('is-end', at === 100); cut.setAttribute('aria-valuenow', Math.round(at)); cut.setAttribute('aria-valuetext', `${Math.round(at)}% before`); const r = sides.querySelector(`[value="${Math.round(at)}"]`), was = sides.querySelector(':checked'); if (r !== was) { if (r) r.checked = true; else if (was) was.checked = false; sides.dispatchEvent(new Event('change')); } go(at); };
+  sides.addEventListener('change', (e) => { if (e.target.value) to(+e.target.value); });
+  cut.onpointerdown = (e) => { cut.setPointerCapture(e.pointerId); from = e.clientX - at / 100 * box.clientWidth; box.classList.add('is-drag'); };
+  cut.onpointermove = (e) => { if (from !== null) to((e.clientX - from) / box.clientWidth * 100); };
+  cut.onpointerup = cut.onpointercancel = () => { from = null; box.classList.remove('is-drag'); if (at < 6) to(0); if (at > 94) to(100); };
+  cut.onkeydown = (e) => { const d = { ArrowLeft: at - 10, ArrowRight: at + 10, Home: 0, End: 100 }[e.key]; if (d === undefined) return; e.preventDefault(); e.stopPropagation(); to(d); };
+  new IntersectionObserver(([e], me) => { if (!e.isIntersecting) return; me.disconnect(); if (!still()) { go = springy([100], put); go(at); } }, { threshold: .45 }).observe(box); // it opens by itself, once
+}
+
 /* ---------- theme and accent ---------- */
 const theme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 const use = (c) => { own = c; accent(c, theme()); paint(); };

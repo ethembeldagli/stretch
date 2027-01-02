@@ -93,6 +93,10 @@ controls({ page: true });
 
 Arrow keys and a controller then move across the whole screen, change values, press and go back. Leave out `page: true` on pages people read, so the arrow keys still scroll there. [controls.md](controls.md) has all keys and buttons, and how to do it in other languages.
 
+## Example
+
+[example/](example) has one small app twice: plain in `before.html`, and redesigned with the prompt in `after.html`. Both load the same `bills.js`. [Compare them on the website](https://getstretch.ethembeldagli.dev/#example).
+
 ## Scrolling
 
 ```js

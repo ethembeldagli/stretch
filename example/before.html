@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Shared bills, before</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#222;background:#fff;margin:0;padding:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:22px 0 8px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+table{width:100%;font-size:14px;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px 5px;text-align:left}th{background:#f2f2f2}td{overflow-wrap:break-word}td button{white-space:nowrap}
+input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222}input[type=checkbox]{width:16px;height:16px}
+button{background:#eee;cursor:pointer}.add{background:#0d6efd;border-color:#0d6efd;color:#fff}
+form{display:grid;gap:8px;max-width:320px}form label{display:grid;gap:3px}form input,form select{width:100%;box-sizing:border-box}.add{justify-self:start}
+#error{color:#c00;margin:0}
+</style>
+</head>
+<body>
+<h1>Shared Bills</h1>
+<div>Left to pay: <b id="left"></b></div>
+<div class="bar"><label>Show: <select id="show"><option value="all">All</option><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></label></div>
+<table><thead><tr><th>Bill</th><th>Amount</th><th>Who</th><th>Paid</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<h2>Add Bill</h2>
+<form id="form" novalidate><label>Name<input id="name" maxlength="40" autocomplete="off"></label><label>Amount<input id="amount" type="number" min="0" step="0.01" inputmode="decimal"></label><label>Who pays<select id="who"></select></label><p id="error" role="alert"></p><button class="add">Submit</button></form>
+<script type="module">
+import { PEOPLE, money, list, left, pay, remove, add, changed } from './bills.js';
+const $ = (id) => document.getElementById(id);
+$('who').innerHTML = PEOPLE.map((p) => `<option>${p}</option>`).join('');
+const draw = () => {
+  $('left').textContent = money(left());
+  const rows = list($('show').value).map((b) => {
+    const tr = document.createElement('tr'), cell = (x) => { const td = document.createElement('td'); td.append(x); tr.append(td); };
+    const paid = Object.assign(document.createElement('input'), { type: 'checkbox', checked: b.paid, ariaLabel: 'Paid: ' + b.name, onchange: (e) => pay(b.id, e.target.checked) });
+    const del = Object.assign(document.createElement('button'), { textContent: 'Delete', ariaLabel: 'Delete ' + b.name, onclick: () => confirm('Delete this bill?') && remove(b.id) });
+    [b.name, money(b.amount), b.who, paid, del].forEach(cell); return tr;
+  });
+  if (!rows.length) { const tr = document.createElement('tr'); tr.innerHTML = '<td colspan="5">No bills.</td>'; rows.push(tr); }
+  $('list').replaceChildren(...rows);
+};
+$('show').onchange = draw; changed(draw);
+$('form').onsubmit = (e) => { e.preventDefault(); const wrong = add($('name').value, $('amount').value, $('who').value); $('error').textContent = wrong ? Object.values(wrong)[0] : ''; if (!wrong) e.target.reset(); };
+</script>
+</body>
+</html>

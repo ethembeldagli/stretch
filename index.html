@@ -28,6 +28,13 @@
 
   <p class="st-lines" data-scroll="lines"><span>Words</span> <span>get wider</span> <span>when they</span> <span>matter.</span></p>
 
+  <section id="example">
+    <h2 class="st-heading" data-scroll="words">Same app, before and after</h2><p class="st-soft">A small app for shared bills. Claude redesigned the plain one by following the Stretch prompt. Drag the line to compare, and use both: pay a bill in one and it changes in the other.</p>
+    <fieldset class="st-seg" id="sides"><legend class="st-hide">Show</legend><label><input type="radio" name="side" value="100">Before</label><label><input type="radio" name="side" value="50" checked>Both</label><label><input type="radio" name="side" value="0">After</label></fieldset>
+    <div class="wipe" id="wipe"><iframe src="example/after.html" title="The app after, with Stretch" loading="lazy"></iframe><iframe class="old" src="example/before.html" title="The app before, plain" loading="lazy"></iframe><button id="cut" role="slider" aria-label="Line between before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+    <p class="st-small st-soft">Both versions were made for this page, and the bills are made up. Nothing you type leaves this device. Underneath they run <a href="https://github.com/ethembeldagli/stretch/tree/main/example">the same code</a>. Open <a href="example/before.html">before</a> or <a href="example/after.html">after</a> on its own.</p>
+  </section>
+
   <section id="play">
     <h2 class="st-heading" data-scroll="words">Playground</h2><p class="st-soft">Everything here is the real thing. Drag it, type in it, use the arrow keys, or plug in a controller.</p>
     <div class="line between" data-scroll="parts"><div class="st-tabs" role="tablist" aria-label="Playground" id="toys"><button role="tab" id="t-type" aria-controls="type" aria-selected="true">Type</button><button role="tab" id="t-spring" aria-controls="spring" aria-selected="false">Spring</button><button role="tab" id="t-shape" aria-controls="shape" aria-selected="false">Shape</button><button role="tab" id="t-parts" aria-controls="parts" aria-selected="false">Parts</button><button role="tab" id="t-moves" aria-controls="moves" aria-selected="false">Moves</button><button role="tab" id="t-colour" aria-controls="colour" aria-selected="false">Colour</button><button role="tab" id="t-keys" aria-controls="keys" aria-selected="false">Controls</button></div>

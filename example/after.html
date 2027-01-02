@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Shared bills, after</title>
+<link rel="preload" href="../fonts/GoogleSansFlex-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../stretch.css">
+<script>const look=()=>{try{for(const k of ['theme','motion'])if(localStorage[k])document.documentElement.dataset[k]=localStorage[k]}catch{}};look();addEventListener('storage',look)</script>
+<style>
+/* only the layout; every part comes from stretch.css */
+body{min-height:100dvh}
+main{container-type:inline-size;max-width:64rem;margin:auto;padding:var(--s5) var(--s4)}
+.app{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+.app .st-seg{display:flex}.app .st-seg label{flex:1 0 auto;padding-inline:var(--s3)}
+.st-rows{margin-inline:calc(var(--s4)*-1)}.app .st-row{min-height:4.75rem;gap:var(--s3)}.st-row .st-title{overflow-wrap:anywhere}
+.end{display:flex;align-items:center;gap:var(--s2);flex:none}.end .st-btn{background:none;color:var(--soft)}
+.is-paid .st-title{color:var(--soft)}
+.app .st-hero{width:100%}
+.form{display:grid;gap:var(--s4);margin-top:var(--s4)}.form legend{font-weight:600;margin-bottom:var(--s2)}.form .st-seg{display:flex}.form .st-acts{margin-top:0}
+@container (min-width:44rem){.app{grid-template-columns:18rem minmax(0,1fr);column-gap:var(--s7);align-items:start}.side{position:sticky;top:var(--s5)}}
+.side{display:grid;gap:var(--s4);align-content:start}
+</style>
+</head>
+<body class="st">
+<main><div class="app">
+  <div class="side">
+    <div><h1 class="st-heading">Shared bills</h1><p class="st-soft"><span class="st-num" id="left"></span> left to pay</p></div>
+    <fieldset class="st-seg" id="show"><legend class="st-hide">Show</legend><label><input type="radio" name="show" value="all" checked>All</label><label><input type="radio" name="show" value="unpaid">Unpaid</label><label><input type="radio" name="show" value="paid">Paid</label></fieldset>
+    <button class="st-hero" id="open"><span>Add a bill</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div><div class="st-rows" id="list"></div><p class="st-soft" id="none" aria-live="polite"></p></div>
+</div></main>
+<dialog class="st-dialog" id="new" aria-labelledby="nt"><h2 class="st-title" id="nt">Add a bill</h2>
+  <form class="form" id="form" novalidate>
+    <label class="st-field">Name<input id="name" maxlength="40" autocomplete="off" aria-describedby="ne"><small id="ne" role="alert"></small></label>
+    <label class="st-field">Amount in dollars<input id="amount" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="ae"><small id="ae" role="alert"></small></label>
+    <fieldset><legend>Who pays</legend><div class="st-seg" id="who"></div></fieldset>
+    <div class="st-acts"><button type="button" class="st-btn is-quiet" id="close">Cancel</button><button class="st-btn is-main">Add bill</button></div>
+  </form></dialog>
+<dialog class="st-dialog" id="sure" aria-labelledby="st"><h2 class="st-title" id="st"></h2><p class="st-soft">This can't be undone.</p><form method="dialog" class="st-acts"><button class="st-btn is-quiet">Keep it</button><button class="st-btn is-bad" value="yes">Delete</button></form></dialog>
+<script type="module">
+import { init, toast } from '../stretch.js';
+import { controls } from '../controls.js';
+import { PEOPLE, money, list, left, pay, remove, add, changed } from './bills.js';
+const $ = (id) => document.getElementById(id), rows = new Map();
+$('who').innerHTML = PEOPLE.map((p, i) => `<label><input type="radio" name="who" value="${p}"${i ? '' : ' checked'}>${p}</label>`).join('');
+init(); controls();
+const make = (b) => {
+  const e = document.createElement('div'); e.className = 'st-row';
+  e.innerHTML = '<div><h2 class="st-title"></h2><p class="st-num"></p></div><div class="end"><button class="st-btn is-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><input class="st-switch" type="checkbox" role="switch"></div>';
+  e.querySelector('.st-title').textContent = b.name; e.querySelector('p').textContent = `${money(b.amount)}, ${b.who} pays`;
+  const on = e.querySelector('input'), del = e.querySelector('button'); on.ariaLabel = 'Paid: ' + b.name; del.ariaLabel = 'Delete ' + b.name;
+  on.onchange = () => pay(b.id, on.checked);
+  del.onclick = () => { $('st').textContent = `Delete ${b.name}?`; $('sure').returnValue = ''; $('sure').onclose = () => { if ($('sure').returnValue === 'yes') { remove(b.id); toast(b.name + ' deleted'); } }; $('sure').showModal(); };
+  return e;
+};
+// Keeps the rows that stay, so switches slide and the others glide to their new place.
+const draw = () => {
+  const show = document.querySelector('[name=show]:checked').value, now = list(show), ids = new Set(now.map((b) => b.id));
+  $('left').textContent = money(left());
+  for (const [id, e] of rows) if (!ids.has(id)) { e.remove(); rows.delete(id); }
+  now.forEach((b, i) => { let e = rows.get(b.id); if (!e) { e = make(b); rows.set(b.id, e); } const at = $('list').querySelectorAll('.st-row')[i]; if (at !== e) at ? at.before(e) : $('list').append(e); e.classList.toggle('is-paid', b.paid); e.querySelector('input').checked = b.paid; });
+  init($('list')); $('none').textContent = now.length ? '' : show === 'unpaid' ? 'Nothing left to pay.' : show === 'paid' ? 'Nothing is paid yet.' : 'No bills yet. Add the first one.';
+};
+$('show').onchange = draw; changed(draw);
+$('open').onclick = () => $('new').showModal(); $('close').onclick = () => $('new').close();
+$('form').onsubmit = (e) => {
+  e.preventDefault(); const name = $('name').value.trim(), wrong = add(name, $('amount').value, document.querySelector('[name=who]:checked').value) || {};
+  for (const [k, small] of [['name', 'ne'], ['amount', 'ae']]) { $(small).textContent = wrong[k] || ''; $(k).setAttribute('aria-invalid', !!wrong[k]); }
+  const bad = Object.keys(wrong)[0]; if (bad) return $(bad).focus(); e.target.reset(); $('new').close(); toast(name + ' added');
+};
+</script>
+</body>
+</html>
