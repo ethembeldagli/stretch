@@ -1,6 +1,6 @@
 # Garage
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: mechanics, service advisers and customers. Mechanics work with oily or gloved hands.
 - **Main screens**: the job card, the parts list and the estimate for approval.

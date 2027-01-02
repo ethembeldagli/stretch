@@ -1,6 +1,6 @@
 # Old device
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people run the app on an old phone, an old laptop or a low-end tablet.
 - **Motion**: use the light version. Keep the pill, the highlight and the fades, and drop the moving font widths and the gliding layout.
 - **Frames**: each frame's work must stay under 8 ms. If frames arrive late, switch to the light version by itself.

@@ -1,6 +1,6 @@
 # Number field
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: the person needs an exact number, such as a quantity, an age or a size.
 - **Don't use when**: a rough value is enough (use a slider), or the choices are few and ordered (use a stepper).

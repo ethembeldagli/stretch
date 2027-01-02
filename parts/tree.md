@@ -1,6 +1,6 @@
 # Tree
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: items sit inside other items, such as folders, categories or comment threads, and people open and close branches.
 - **Don't use when**: the items are flat, or the tree goes many levels deep. Use breadcrumbs or search instead.

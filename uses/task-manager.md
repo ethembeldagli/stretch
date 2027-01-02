@@ -1,6 +1,6 @@
 # Task manager
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a table of processes with columns for name, use and memory. On a phone, show a row per process with the key numbers.
 - **Sorting**: tap a column heading to sort it. The chosen heading has the line colour and an arrow.

@@ -1,6 +1,6 @@
 # Printer and scanner
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of printers as rows, with the chosen one's status and its settings beside it on a wide screen.
 - **Status**: use words such as "Ready", "Out of paper" or "Low ink". The warning uses the bad colour with the words too.

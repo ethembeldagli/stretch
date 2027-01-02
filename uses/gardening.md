@@ -1,6 +1,6 @@
 # Gardening
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: beds or plants on the left, the chosen plant's care on the right. On a phone, one column with the plant list first.
 - **Parts**: a row for each plant with its next task, such as watering or feeding. A switch marks a task done.
 - **Seasons**: a segmented control for the month or season, with all choices visible.

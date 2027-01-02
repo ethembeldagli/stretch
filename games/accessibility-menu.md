@@ -1,6 +1,6 @@
 # Accessibility menu
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Purpose**: let the player choose what they need. Never hide these options behind a tip or a deep menu.
 - **Parts**: Switches for high contrast, reduced motion, subtitles and colour-blind modes. A Slider for text size, up to 200%.

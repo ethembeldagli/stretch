@@ -1,6 +1,6 @@
 # Low battery
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people use the app on a nearly empty phone, or on a device that must run for days.
 - **Motion**: use the light version. Keep the pill and the fades, and drop moving font widths and gliding layout.
 - **Timers**: stop any timer, poll or animation that runs when nothing is happening. These drain the battery most.

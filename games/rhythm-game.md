@@ -1,6 +1,6 @@
 # Rhythm game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the lanes fill the screen height. The score and combo sit to one side, outside the lanes.
 - **Timing**: notes move along a fixed line. Nothing else in the interface moves with the beat.

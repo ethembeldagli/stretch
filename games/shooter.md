@@ -1,6 +1,6 @@
 # Shooter
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a clear centre, with health and ammo along the bottom edge and the crosshair in the middle.
 - **HUD**: ammo uses fixed-width digits, and health is a bar in accent. A hit shows a brief edge flash with a word.

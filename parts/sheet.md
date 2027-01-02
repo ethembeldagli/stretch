@@ -1,6 +1,6 @@
 # Sheet
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a phone or narrow window needs a panel for one task, such as choosing filters. It rises from the bottom or comes in from the side.
 - **Don't use when**: a second column would fit beside the page. Never open a sheet from another sheet.

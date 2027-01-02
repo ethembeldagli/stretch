@@ -1,6 +1,6 @@
 # Chess and board games
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: the board centred, with the move list in a column beside it on a wide screen and below it on a phone.
 - **Parts**: each square is a real button. The chosen square uses accent-small, and the legal moves show as small marks.
 - **Turns**: a toast names whose turn it is and the last move, in one short line.

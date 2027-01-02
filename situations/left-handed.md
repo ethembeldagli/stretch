@@ -1,6 +1,6 @@
 # Left-handed
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people hold the phone or use the mouse and keys with the left hand.
 - **Phone**: don't put a control only on the right edge. Keep the main action in the middle bottom, where both thumbs reach.
 - **Button order**: keep the order of buttons the same everywhere, so people learn it once.

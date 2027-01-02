@@ -1,6 +1,6 @@
 # Archive tool
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of files inside the archive as rows, with folders you can open. The size and date sit in columns on a wide screen.
 - **Extracting**: a main button extracts to a new folder. Ask before putting files into a folder that already has things in it.

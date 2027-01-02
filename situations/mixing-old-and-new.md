@@ -1,6 +1,6 @@
 # Mixing old and new
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when part of the app is redesigned and part still has the old look, and both must live side by side for a while.
 - **Scope**: keep the new look inside its own container or route, so the old screens are not touched.
 - **Tokens**: use the Stretch colours and type in the new part only. Don't change old styles to match.

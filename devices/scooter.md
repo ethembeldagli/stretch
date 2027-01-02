@@ -1,6 +1,6 @@
 # Scooter screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Safety first**: the rider needs full attention. The official traffic and e-scooter rules come first, and an expert must check any change.
 - **Distance**: riders glance down for a moment. Make speed the largest text, battery beside it.

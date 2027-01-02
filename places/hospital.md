@@ -1,6 +1,6 @@
 # Hospital
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: nurses, doctors, porters and managers, on ward tablets, bedside screens and wall boards.
 - **Main screens**: the ward board, the medicine chart and the observations with alerts.

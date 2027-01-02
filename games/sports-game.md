@@ -1,6 +1,6 @@
 # Sports game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the pitch or court fills the screen, with the score and clock along the top.
 - **Parts**: the score is a Heading, and the clock uses fixed-width digits. Substitutions are a Select or a list of Rows.

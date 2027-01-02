@@ -1,6 +1,6 @@
 # Automation builder
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the trigger at the top, the steps below it in a column, and the settings for the chosen step on the side on a wide screen.
 - **Steps**: rows with an icon-free label such as "When a file arrives". Each row opens its settings in a card beside it.

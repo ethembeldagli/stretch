@@ -1,6 +1,6 @@
 # Code block
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: the app shows code people read or copy, such as an API example, a snippet or a log.
 - **Surface**: the block sits on well, with text in text colour. Its corner is 18 px, like a control.

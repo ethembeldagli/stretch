@@ -1,6 +1,6 @@
 # VPN
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: one big switch at the top shows whether the connection is on. Below it, rows for the server and the options.
 - **Status**: the words matter more than the colour. "Connected" or "Not connected", with the server name under it in soft text.

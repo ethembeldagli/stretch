@@ -1,6 +1,6 @@
 # Firewall
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of rules as rows. Each row has the app name on the left and a switch for allow or block on the right.
 - **Status**: one line at the top says whether the firewall is on. Use the words "On" or "Off", with the accent only on the main switch.

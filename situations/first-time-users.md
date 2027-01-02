@@ -1,6 +1,6 @@
 # First-time users
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people open the app for the first time and don't know what to do.
 - **Start**: the first screen says what the app does in one line, then shows the one next step.
 - **Empty lists**: an empty list says what it will hold and has one button to add the first item.

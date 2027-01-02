@@ -1,6 +1,6 @@
 # Guest mode
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people can use the app without an account, such as a guest at a shop, a library or a demo.
 - **Start**: the main task works without sign-in, with a clear way to sign in later if it is needed.
 - **Saving**: tell guests where their data is kept, and what happens to it when they leave.

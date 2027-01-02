@@ -1,6 +1,6 @@
 # Game map
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the map fills the screen. The player's place sits near the centre, and the legend sits at one edge in a Card.
 - **Parts**: place names are Titles. The Big action is Set waypoint, or Fast travel if the game has it.

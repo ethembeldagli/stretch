@@ -1,6 +1,6 @@
 # Select
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: there are five or more choices with no set order, such as a country or a folder.
 - **Don't use when**: there are two to four short choices (use a segmented control), or people need to type to find one (use a search box).

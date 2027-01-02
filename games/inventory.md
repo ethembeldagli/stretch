@@ -1,6 +1,6 @@
 # Inventory
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a grid of items on the left and the details of the chosen item on the right. On a phone, the details sit below the grid.
 - **Parts**: each slot is a Card at the smallest size, at least 44 px. The item name is a Heading, and stats are Rows.

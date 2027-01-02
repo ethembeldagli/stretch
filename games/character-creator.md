@@ -1,6 +1,6 @@
 # Character creator
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the character on the left and the choices on the right. On a phone, the character is small at the top and the choices scroll below.
 - **Parts**: each feature is a Row with a Stepper or a Segmented control. The name is a Field with its label above it.

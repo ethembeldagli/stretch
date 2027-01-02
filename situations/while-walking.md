@@ -1,6 +1,6 @@
 # While walking
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people look at the app on the move, such as on a street, a train platform or with a bag in one hand.
 - **Text**: use the Body size or larger, with short lines. Keep each line to a few words.
 - **Glance**: the one thing people need must be readable at a glance. Put the answer first and the details below.

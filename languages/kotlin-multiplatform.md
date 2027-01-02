@@ -1,6 +1,6 @@
 # Stretch in Kotlin Multiplatform
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 For apps that share Kotlin between Android, iPhone, desktop and web. Read [PROMPT.md](../PROMPT.md) first; it has the design. With a shared interface in Compose Multiplatform, also read [compose.md](compose.md). With native interfaces, use [compose.md](compose.md) for Android and [swiftui.md](swiftui.md) for Apple.
 

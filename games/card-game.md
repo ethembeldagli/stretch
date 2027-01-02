@@ -1,6 +1,6 @@
 # Card game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the table in the centre. Your hand sits at the bottom, and opponents sit at the top.
 - **Cards**: each card is a Card with its name as a Title and its cost in fixed-width digits. Focus lifts the card a little.

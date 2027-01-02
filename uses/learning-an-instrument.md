@@ -1,6 +1,6 @@
 # Learning an instrument
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: today's practice in the main part, with the pieces list below. On a wide screen, the lesson sits beside the progress.
 - **Parts**: a row for each exercise, with a switch when done. A card for the piece being learned.
 - **Progress**: a table for weekly practice minutes, with totals in fixed-width digits. Use a slider only for one number, such as a goal.

@@ -1,6 +1,6 @@
 # Redesign without breaking
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when an app that works needs a new look, and people must not lose anything they use.
 - **Inventory**: list every screen, button and state, such as empty, loading and error, before you change anything.
 - **Keep**: features, text, links, data, saved files and the names other code depends on stay exactly as they are.

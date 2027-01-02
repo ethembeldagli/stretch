@@ -1,6 +1,6 @@
 # Pregnancy
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: the current week as the heading, with the week's notes in a card and appointments in a list below.
 - **Parts**: a row for each appointment with a switch for done. A card lists questions to ask the doctor.
 - **Safety**: a card says to contact my midwife or doctor about any worry, and to call the emergency number if something is urgent. Ask me for the number and never guess it.

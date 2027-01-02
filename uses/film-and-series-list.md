@@ -1,6 +1,6 @@
 # Film and series list
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a poster grid or list in the main part, with details in a card on the side.
 - **Parts**: a segmented control for films and series, and a row for each title with its status.
 - **Progress**: a select for season or episode when there are five or more. A switch marks a title as watched.

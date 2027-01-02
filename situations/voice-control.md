@@ -1,6 +1,6 @@
 # Voice control
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people speak commands to the app, such as with Voice Control or a voice assistant.
 - **Names**: every button shows a clear name on screen. Voice control uses the words on screen, so "Save changes" works and an icon alone does not.
 - **Unique names**: don't give two buttons the same name on one screen.

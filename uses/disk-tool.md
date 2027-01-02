@@ -1,6 +1,6 @@
 # Disk tool
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of drives as rows with a slim bar that shows how full each one is. The chosen drive's details sit beside it on a wide screen.
 - **Usage**: the bar uses the accent for used space and the well colour for free space. Add the number in words, such as "220 GB free" in plain text.

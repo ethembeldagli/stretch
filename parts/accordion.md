@@ -1,6 +1,6 @@
 # Accordion
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a page has groups of text people read only when needed, such as questions, settings or long form sections.
 - **Don't use when**: the hidden part holds something people must see to decide, such as a price, a fee or a term.

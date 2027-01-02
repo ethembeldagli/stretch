@@ -1,6 +1,6 @@
 # E-reader screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Distance**: read at arm's length. Make the text the main thing and keep the page calm.
 - **Hands**: read one-handed in bed. Big tap areas, at least 52 px, on each side to turn pages.

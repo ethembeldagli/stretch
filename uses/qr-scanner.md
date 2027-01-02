@@ -1,6 +1,6 @@
 # QR scanner
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a camera view fills the screen, with a frame in the accent colour to show where to aim. A thin bar at the bottom holds the main actions.
 - **Result**: a card shows what was read, with the full text or the web address on it. The card appears above the camera.

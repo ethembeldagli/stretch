@@ -1,6 +1,6 @@
 # Email client
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of messages on the left and the chosen message on the right. On a phone, the list and the message are separate screens.
 - **Rows**: each row shows the sender and the subject, with one line of the text. Unread messages use the bold weight.

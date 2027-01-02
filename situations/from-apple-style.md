@@ -1,6 +1,6 @@
 # From Apple style
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app follows Apple's look, such as a SwiftUI app with standard iOS or macOS controls.
 - **Keep the platform**: keep the system's own controls and behaviour underneath, and give them Stretch colours, corners and type.
 - **Colours**: replace the system colours with the Stretch roles, and check both themes.

@@ -1,6 +1,6 @@
 # Long words
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when words are long, such as in German or Finnish, or when people type names and codes.
 - **Width**: a long word must never push a control off screen. Let it wrap, or break it with a soft hyphen where the language allows.
 - **Space**: design for labels that may be much longer than the English ones.

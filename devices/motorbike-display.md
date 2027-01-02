@@ -1,6 +1,6 @@
 # Motorbike display screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Safety first**: the rider keeps eyes on the road. The official traffic and vehicle rules come first, and an expert must check the setup.
 - **Distance**: read in a glance, often through a visor. Make speed and gear the largest text.

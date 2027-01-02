@@ -1,6 +1,6 @@
 # Split screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the screen divides into two or four views. Each player has one view, and that player's display sits inside it.
 - **Parts**: shared status, such as a timer or score, stays in one small strip. Don't repeat it in every view.

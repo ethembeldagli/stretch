@@ -1,6 +1,6 @@
 # Contacts
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of people as rows, grouped by their first letter on a wide screen. The chosen person's details sit beside the list.
 - **Rows**: each row shows the name and one short line, such as a phone number or a company, in soft text.

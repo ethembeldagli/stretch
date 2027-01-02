@@ -1,6 +1,6 @@
 # App store
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a search field at the top, featured apps as rows, and a category select when there are five or more categories.
 - **App page**: the name, a short line and the main button for install. The button says "Install" or "Open", in words.

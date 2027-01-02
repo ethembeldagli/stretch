@@ -1,6 +1,6 @@
 # Electrician and plumber
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: tradespeople on phones and tablets, and customers who sign off the work.
 - **Main screens**: the job sheet, the quote and the safety certificate.

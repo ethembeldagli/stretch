@@ -1,6 +1,6 @@
 # Text field
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: the answer is one line, such as a name, a title, an email address or a short answer.
 - **Don't use when**: the answer is long (use a text area), secret (use a password field), a number (use a number field), or a search (use a search box).

@@ -1,6 +1,6 @@
 # System monitor
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a few cards in a grid: processor, memory, disk and network. On a narrow screen they stack in one column.
 - **Numbers**: use fixed-width digits so the numbers do not jump when they change. Each card has one title and one main number.

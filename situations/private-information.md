@@ -1,6 +1,6 @@
 # Private information
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app holds personal data, such as health, money, location, messages or ID numbers.
 - **Collect less**: ask only for what the task needs, and explain why in one line under the field.
 - **Hide by default**: show sensitive values masked until the person chooses to reveal them.

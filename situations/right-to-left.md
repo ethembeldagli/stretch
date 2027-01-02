@@ -1,6 +1,6 @@
 # Right to left
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is used in Arabic, Hebrew, Persian or Urdu, or when people read right to left.
 - **Direction**: set the page direction to right to left, and mirror the layout: text, rows and the back arrow.
 - **Mirroring**: mirror arrows, progress bars and swipes. Don't mirror photos, logos or clocks.

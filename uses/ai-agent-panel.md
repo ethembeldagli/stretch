@@ -1,6 +1,6 @@
 # AI agent panel
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a panel on the side of the work, with the chat on top and the agent's steps below. On a phone, it opens as a full screen.
 - **Steps**: a list of rows for each step the agent takes. Each row shows the action in words and its state.

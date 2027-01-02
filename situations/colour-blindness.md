@@ -1,6 +1,6 @@
 # Colour blindness
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people cannot tell some colours apart, such as red and green.
 - **Words**: every colour change also has a word, a label or an icon. Never rely on "red means error".
 - **Accent**: keep one accent. Its difference from `bad` must also show in words and shape.

@@ -1,6 +1,6 @@
 # Rating
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: people give a score to a product, a place or a service, and I have real ratings to show.
 - **Never invent**: do not show a score, a count or a star rating that I have not collected. Made-up reviews are never allowed.

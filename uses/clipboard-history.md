@@ -1,6 +1,6 @@
 # Clipboard history
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of copied items as rows, newest first. Text shows a short line, and pictures show a small preview.
 - **Choosing**: a row press pastes or copies the item back. The focused row is highlighted with the line colour.

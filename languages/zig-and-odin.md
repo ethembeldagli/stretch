@@ -1,6 +1,6 @@
 # Stretch in Zig and Odin
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 For native apps and game menus in these two languages. Read [PROMPT.md](../PROMPT.md) first; it has the design. Neither brings its own interface toolkit here, so ask me what draws the screen: raylib, SDL, Dear ImGui through bindings, or something else. Then also read [raylib-and-sdl.md](raylib-and-sdl.md) or [dear-imgui.md](dear-imgui.md).
 

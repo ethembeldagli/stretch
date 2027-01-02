@@ -1,6 +1,6 @@
 # Photo mode
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Purpose**: the player frames a shot, hides the interface and saves a picture.
 - **Layout**: the interface hides when the shot starts. A small strip at the bottom holds the few controls.

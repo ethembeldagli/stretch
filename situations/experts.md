@@ -1,6 +1,6 @@
 # Experts
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is for people who use it all day, such as editors or power users.
 - **Density**: show more on screen with fewer words, not smaller controls. Keep targets at 44 px or more.
 - **Keyboard**: show each shortcut next to its label, and never let a shortcut clash with the system.

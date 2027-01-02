@@ -1,6 +1,6 @@
 # Slow internet
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people use the app on a weak mobile signal, in a rural area or on a train.
 - **First screen**: show the layout at once, with `raise` blocks where content is still loading. A web page should be usable within 2.5 seconds on a slow phone connection.
 - **Waiting**: use a short `soft` line that says what is happening, not an endless spinner.

@@ -1,6 +1,6 @@
 # Weighing scale screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Money**: a weight can set a price, so confirm before a sale. Trade scales may need an official check, and the official rules come first.
 - **Distance**: read from two sides. Make the weight the largest number, with fixed-width digits.

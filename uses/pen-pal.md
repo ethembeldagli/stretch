@@ -1,6 +1,6 @@
 # Pen pal
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a list of letters in rows, with the chosen letter open in the main part. On a wide screen, the list sits beside it.
 - **Parts**: a field for the letter that grows as I type. A row for each pen pal with the date of the last letter.
 - **Privacy**: never show my full address or phone number in a letter or a profile. Ask me before sharing any detail.

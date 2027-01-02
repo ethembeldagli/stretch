@@ -21,5 +21,5 @@ Use these roles and never a raw colour in a component.
 - Support dark and light and follow the system setting, unless I ask for one.
 - If my brand has a colour, replace the accent group only. Keep text on accent-small and accent-text at 4.5:1 or better, and text on accent at 3:1 or better.
 - Hover on accent-small: the same colour with 12% black mixed in.
-- One accent per screen. Charts may use tints of it, plus soft and line: bars have 8 px corners at the top, the value above and the label below.
+- One accent per screen. Charts may use tints of it, plus soft and line: bars have 8 px corners at the top, the value above and the label below. Lying down, for narrow screens, the corners are at the end.
 - When the same control repeats in every row, its chosen part is line with text on it, not accent. A list full of blue has no main thing.

@@ -1,6 +1,6 @@
 # Hotel
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: front desk staff, housekeeping, managers and guests. Guests may use a kiosk or their own phone.
 - **Main screens**: the booking calendar, check-in and the room status board.

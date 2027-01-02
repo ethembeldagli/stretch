@@ -1,6 +1,6 @@
 # Tutorial
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Purpose**: teach one thing at a time, on the screen where the player needs it, not in a long list at the start.
 - **Parts**: a Toast-sized hint with one short line and one Big action to go on. Use a Card for a longer lesson.

@@ -1,6 +1,6 @@
 # Tabs
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a screen has two to five sections of the same kind, such as Overview, Activity and Settings, and they fit on one line.
 - **Don't use when**: the sections are steps in order (use a stepper), or the choice sets a value (use a segmented control).

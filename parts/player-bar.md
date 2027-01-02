@@ -1,6 +1,6 @@
 # Player bar
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: an app plays music, video or audio and people want to pause, skip or see progress while using other screens.
 - **Place**: a bar at the bottom on a phone, above the bottom bar. On a desktop, a bar along the bottom of the window.

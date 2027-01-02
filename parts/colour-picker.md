@@ -1,6 +1,6 @@
 # Colour picker
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: the person picks a colour for their own content, such as a label or a theme shade in my app.
 - **Don't use when**: a few named colours are enough (use a select with names). Colour alone must never show a state.

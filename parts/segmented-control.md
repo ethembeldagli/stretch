@@ -1,6 +1,6 @@
 # Segmented control
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: there are two to four short choices, all visible, and exactly one is chosen, such as Day, Week or Month.
 - **Don't use when**: there are five or more choices (use a stepper or select), or the choice needs Save and the screen doesn't say so.

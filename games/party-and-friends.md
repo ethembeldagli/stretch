@@ -1,6 +1,6 @@
 # Party and friends
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: friends as Rows on the left and the chosen friend's card on the right. On a phone, the list takes the full width.
 - **Status**: online, in a game and away appear as short words beside each name, not as a dot alone.

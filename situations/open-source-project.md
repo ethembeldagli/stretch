@@ -1,6 +1,6 @@
 # Open source project
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is shared publicly, and other people read, change and run the code.
 - **Licence**: keep the licence file with the code. Don't copy code or fonts whose licence you have not checked.
 - **Files**: keep stretch.css and stretch.js in one folder, so contributors find them.

@@ -1,6 +1,6 @@
 # Reading list
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: books as rows in one list, with the chosen book's details in a card beside it on a wide screen.
 - **Parts**: a segmented control for to read, reading and done. A row for each book, with its cover at the size it appears.
 - **Progress**: a slider for the page I am on, with the number in fixed-width digits.

@@ -1,6 +1,6 @@
 # VR game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: interface sits in the world at a comfortable distance and height, never right in front of the face.
 - **Parts**: menus are Cards with Rows. The Big action sits at the front and centre of the menu.

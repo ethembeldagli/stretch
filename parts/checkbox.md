@@ -1,6 +1,6 @@
 # Checkbox
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: people pick any number of items from a list, or confirm something that is saved later with a Save button.
 - **Don't use when**: the change takes effect at once (use a switch), or only one option can be chosen (use a segmented control).

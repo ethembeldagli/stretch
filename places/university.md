@@ -1,6 +1,6 @@
 # University
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: students, lecturers and admin staff, mostly on laptops and phones.
 - **Main screens**: the module list, the timetable and grades with feedback. Grades matter most, so keep them one tap away.

@@ -1,6 +1,6 @@
 # Stretch in Tauri
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 Also for other light apps that show a web page in the system's own web view: Wails, pywebview, and the web views of Swift, Kotlin, Java, C and C++. Read [PROMPT.md](../PROMPT.md) first, then [web.md](web.md) or [react.md](react.md) for the interface itself.
 

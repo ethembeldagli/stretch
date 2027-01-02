@@ -2,7 +2,7 @@
 - **Big action**: 88 px, accent, label left and icon right. At most one per screen, and only if the screen has one obvious thing to do.
 - **Main button**: accent-small. At most one per group. Other buttons use raise, or only text when they matter least. Destructive ones use bad as the text colour and ask first if it can't be undone.
 - **Buttons side by side**: the same height and width, 8 px apart, each on its own surface. Never pair a filled button with bare text. The main one comes last.
-- **Segmented control**: 2 to 4 short choices, all visible. **Stepper**: 5 or more choices in an order. **Select**: 5 or more choices without an order. **Slider**: a range where the exact number matters less. **Switch**: on or off, takes effect at once.
+- **Segmented control**: 2 to 4 short choices, all visible. The chosen one has text colour or on-accent and weight 650, the others soft, so it never depends on the fill alone. Where they don't fit on one line: two by two, then a select. Inside a list that can filter a row away, arrow keys move and Enter or Space chooses. **Stepper**: 5 or more choices in an order. **Select**: 5 or more choices without an order. **Slider**: a range where the exact number matters less. **Switch**: on or off, takes effect at once.
 - **Row**: title and one short line on the left, one control or value on the right. Rows have no dividers and no boxes; the highlight shows where you are. Use rows for settings, files and lists. Use a table when people compare columns.
 - **List of products**: rows too, with the name, then price and stock, then one line about it, and the button on the right, also on a phone when it fits. In a cart, the row has a stepper that turns minus off at 1, and Remove.
 - If the main action ends up far below a list on a phone, keep a bar at the bottom that says what is waiting and goes there.
@@ -10,6 +10,6 @@
 - **Field**: the label is above it and always visible. Help or the error goes below it.
 - **Dialog**: only for a decision that must be made now. **Toast**: one short line to confirm something that happened.
 - **Sizes**: buttons have 22 px at the sides. Switch 56 by 34 px with a 22 px knob. Slider track 14 px, 22 px when used, well with an accent fill and no knob, its number beside it. Cards have 24 px inside, rows 24 px at the sides and 16 px on a phone. Something turned off is at 38% opacity.
-- **Table**: headings are small, soft and 600. A pressed heading sorts and shows an arrow. Numbers line up at the end. Too narrow for its columns: each row becomes a block with its labels, and sorting stays possible.
+- **Table**: headings are small, soft and 600. A pressed heading sorts and shows an arrow. Numbers line up at the end. Too narrow for its columns: each row becomes a short block, at most three lines and its control. The thing it is about is the title with the main number across from it, the rest is one small line, and a value gets a label only when it doesn't explain itself. Sorting becomes one select with a direction button.
 - **Toast**: text colour behind, bg colour for its words, bottom centre, 4 seconds, never over the main action. **Dialog**: raise, with black at 60% behind it, and the safe answer focused first.
 - Also design the empty, loading, error and long text states.

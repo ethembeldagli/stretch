@@ -1,6 +1,6 @@
 # Newsroom
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: reporters, editors, photo desk staff and producers, mostly on desktops and in the field on phones.
 - **Main screens**: the story editor, the live feed and the publishing queue.

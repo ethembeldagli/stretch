@@ -1,6 +1,6 @@
 # Banner
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a message affects the whole app for now, such as being offline, a payment failing or a trial ending.
 - **Don't use when**: the message is an advert or a promotion. Never use a banner to push a sale.

@@ -1,6 +1,6 @@
 # Yoga
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: the pose in the main part, with its name as the heading and the next pose in soft below.
 - **Parts**: the big action starts the flow, at 88 px. A row for each pose with a switch for done.
 - **Motion**: the pose changes with the spring, and a slow ring shows the hold. With reduced motion on, the ring stays still.

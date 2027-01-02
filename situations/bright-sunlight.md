@@ -1,6 +1,6 @@
 # Bright sunlight
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people read the screen outdoors, in a car park, on a beach or beside a window.
 - **Contrast**: use `text` for all words that matter. Sunlight washes out grey text first, so keep `soft` for small labels only.
 - **Surfaces**: `bg` and `raise` can blur together in sun. Separate cards and rows with a `line` divider or an `edge` outline, not a shadow.

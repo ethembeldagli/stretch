@@ -1,6 +1,6 @@
 # Several apps, one look
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when one team makes several apps that must look alike, such as a phone app, a desktop app and a website.
 - **Shared tokens**: keep colours, type, spacing and corners in one shared file, and use it in every app.
 - **Parts**: share the same parts where the platform allows, and match each one to its name in Stretch.

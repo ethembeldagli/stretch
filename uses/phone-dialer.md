@@ -1,6 +1,6 @@
 # Phone dialer
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a number display at the top, and a large keypad below it. On a phone, the keypad fills the lower half of the screen.
 - **Keypad**: each key is at least 52 px, and the digits use fixed-width numbers. Letters sit under the digits in soft text.

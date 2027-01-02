@@ -1,6 +1,6 @@
 # Text messages
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: conversations as rows on the left and the open one on the right. On a phone, one at a time. The field stays at the bottom and grows to about six lines.
 - **Bubbles**: my messages use raise and the others use bg, with no bubble around long text. The time sits in soft text below each group.

@@ -1,6 +1,6 @@
 # Stretch in GTK 4
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 For Linux desktop apps, from C, Python, Rust and other languages. Read [PROMPT.md](../PROMPT.md) first; it has the design.
 

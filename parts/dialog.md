@@ -1,6 +1,6 @@
 # Dialog
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a decision must be made now before anything else works, such as confirming a delete that can't be undone.
 - **Don't use when**: a short message will do (use a toast), or the task is long (give it a screen). Never stack dialogs.

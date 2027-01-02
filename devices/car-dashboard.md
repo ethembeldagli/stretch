@@ -1,6 +1,6 @@
 # Car dashboard screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Safety first**: the driver keeps eyes on the road. The official driving rules come first, and an expert must check any change. Use Android Auto or CarPlay for anything shown while driving.
 - **Distance**: read from the wheel in a glance. Make speed and the main warning the largest text.

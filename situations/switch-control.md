@@ -1,6 +1,6 @@
 # Switch control
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people move through the app with one or two switches, such as iPhone Switch Control or Android Switch Access.
 - **Focus order**: focus moves left to right and top to bottom. Check it after any layout change.
 - **Targets**: each target is at least 52 px, and they are not packed tightly.

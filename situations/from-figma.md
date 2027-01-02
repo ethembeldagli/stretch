@@ -1,6 +1,6 @@
 # From Figma
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when I give you a Figma file or a frame, and want the design built with Stretch.
 - **Read first**: list the frames, the parts on each, and every state shown. Ask me about any missing state.
 - **Tokens**: use the Figma colour and type styles only where they match the Stretch roles. Otherwise map each one to the nearest role and tell me.

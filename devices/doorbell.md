@@ -1,6 +1,6 @@
 # Doorbell screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Privacy**: a camera shows a person at the door. Show live video only after a ring or when the owner opens it.
 - **Distance**: read from a step away. Keep the visitor picture large.

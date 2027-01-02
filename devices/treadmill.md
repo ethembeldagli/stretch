@@ -1,6 +1,6 @@
 # Treadmill screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Safety first**: a moving belt can cause falls. The official safety rules and the maker's instructions come first, and the stop key must always work.
 - **Distance**: runners look down. Make speed the largest number, with time and distance beside it.

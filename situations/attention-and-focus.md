@@ -1,6 +1,6 @@
 # Attention and focus
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people get distracted easily, or need to finish one task at a time.
 - **One task**: show one question or one action per screen, and put the next step where the eye goes first.
 - **Big action**: at most one per screen, in `accent`. Everything else stays quiet.

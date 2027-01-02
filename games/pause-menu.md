@@ -1,6 +1,6 @@
 # Pause menu
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a Card over the frozen game, with the scene dimmed under the bg colour. The game stops behind it.
 - **Parts**: Resume is the Big action. Settings, Save, Load and Quit are quiet Rows. Quit uses bad as its text colour and asks first.

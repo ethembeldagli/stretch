@@ -1,6 +1,6 @@
 # Only dark or only light
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app must always be one theme, such as a dark media screen or a light page for printing.
 - **Choice**: ask me which theme the app needs, and don't switch it without a reason.
 - **Colours**: use only the roles for that theme, and add no second set of colours.

@@ -1,6 +1,6 @@
 # Avatar
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a person or a company needs a small picture to show who they are, in a list, a comment or a header.
 - **Fallback**: when there is no picture, show initials on raise-hi with the text in soft. Never a coloured tile or a decorative icon.

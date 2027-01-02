@@ -1,6 +1,6 @@
 # Slider
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: people pick a place in a range, and the exact number matters less, such as volume or brightness.
 - **Don't use when**: the exact value matters (use a number field), or the choice is on or off (use a switch).

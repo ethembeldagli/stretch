@@ -1,6 +1,6 @@
 # Game handheld screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Distance**: held close. Keep menu text readable, with the game as the main thing.
 - **Hands**: thumbs sit at the sides. The controller is the main input, with on-screen buttons at least 44 px.

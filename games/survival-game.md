@@ -1,6 +1,6 @@
 # Survival game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the world fills the screen. Health, food and water sit along the bottom edge as Rows with bars.
 - **Parts**: inventory and crafting open as a Card over the world. The Big action is the one needed now, such as Eat or Build.

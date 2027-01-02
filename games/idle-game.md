@@ -1,6 +1,6 @@
 # Idle game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the main number is a Display only when it is the one thing on the screen. Upgrades are Rows, in order of cost.
 - **Parts**: each upgrade is a Row with its cost and what it does. Buy the best one is the Big action.

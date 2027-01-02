@@ -1,6 +1,6 @@
 # Moving house
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a checklist in the main part, grouped by weeks before and after the move. On a wide screen, boxes sit in a table beside it.
 - **Parts**: a row for each task with a switch when done. A date field for the move day, with its label above.
 - **Dates**: a select for the week when there are five or more choices. A toast confirms each step.

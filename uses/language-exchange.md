@@ -1,6 +1,6 @@
 # Language exchange
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a partner list in rows, with a chat for the chosen partner beside it on a wide screen.
 - **Parts**: a row for each partner with their languages. A segmented control picks the language I am practising.
 - **Chat**: messages on raise, with the translation under each in soft text. A switch turns translation on.

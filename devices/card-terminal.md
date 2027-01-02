@@ -1,6 +1,6 @@
 # Card terminal screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Money**: show the amount in the largest text and ask for a clear confirm before the card is read.
 - **Distance**: cashier and customer read it from two sides. Use plain words, such as "Tap your card".

@@ -1,6 +1,6 @@
 # In-game shop
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Purpose**: show what the player can buy with the currency they have, and show any real-money price clearly.
 - **Layout**: items in a grid of Cards. The price sits in a Small line under each item.

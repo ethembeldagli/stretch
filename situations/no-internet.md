@@ -1,6 +1,6 @@
 # No internet
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app must work offline, such as on a plane, in a basement or where there is no signal.
 - **Start**: the app opens and shows its first screen without a connection. Never stop at a blank page.
 - **Saved data**: keep what people need on the device, and mark each item as saved or not yet sent.

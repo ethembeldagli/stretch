@@ -1,6 +1,6 @@
 # Skip link and focus
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Skip link**: the first thing people reach with Tab is a link that says "Skip to main content". It jumps past the navigation.
 - **Visible focus**: every focused control shows a 3 px outline in the text colour, with a 3 px gap. Never remove it for style.

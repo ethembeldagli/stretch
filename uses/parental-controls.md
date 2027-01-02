@@ -1,6 +1,6 @@
 # Parental controls
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of profiles as rows, and the chosen one's limits as rows beneath it. On a phone, each profile has its own screen.
 - **Limits**: a slider for time in whole steps, and switches for each kind of content. Each switch takes effect at once and says what it blocks.

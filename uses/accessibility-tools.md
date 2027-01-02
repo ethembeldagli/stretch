@@ -1,6 +1,6 @@
 # Accessibility tools
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: one list of settings as rows, grouped under a heading for each kind: seeing, moving, hearing and typing.
 - **Text size**: a slider for the size, with a live sample of the text beside it. The sample changes at once, and the layout must still fit.

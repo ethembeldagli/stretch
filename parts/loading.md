@@ -1,6 +1,6 @@
 # Loading
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Show the screen first**: draw the layout with placeholders, then fill in the data. The page should look finished before all data arrives.
 - **Placeholders**: use raise and raise-hi blocks in the shape of the real text. No shimmer or endless animation.

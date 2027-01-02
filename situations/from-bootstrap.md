@@ -1,6 +1,6 @@
 # From Bootstrap
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is built with Bootstrap classes, such as `btn`, `card` and `navbar`.
 - **Swap**: map each Bootstrap component to its Stretch part, such as `btn` to a button and `card` to a card.
 - **Keep the code**: keep the markup that the app's logic uses. Change classes and styles, not the structure the code relies on.

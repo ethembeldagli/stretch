@@ -1,6 +1,6 @@
 # Settings menu
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Groups**: settings sit in groups, each with a Heading, such as Display, Sound, Controls and Accessibility.
 - **Rows**: two to four choices use a Segmented control. Quality and resolution use a Stepper, volume uses a Slider, and on or off uses a Switch.

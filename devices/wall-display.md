@@ -1,6 +1,6 @@
 # Wall display screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Distance**: read from across a room or corridor. Keep the main line the largest text, with few words.
 - **Hands**: many people touch it. Keep buttons at least 52 px, with space between them.

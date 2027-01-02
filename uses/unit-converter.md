@@ -1,6 +1,6 @@
 # Unit converter
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: two fields side by side, one for each unit. On a phone they stack, with the result below.
 - **Fields**: each field has its unit name above it and its value below. Type in either field and the other updates.

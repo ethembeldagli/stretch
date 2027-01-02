@@ -1,6 +1,6 @@
 # Password manager
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of logins on the left on a wide screen, one at a time on a phone. Search sits at the top and gets focus first.
 - **Parts**: rows for each login with the site and user name. A card for the selected login. Fields for the user name, the password and the web address.

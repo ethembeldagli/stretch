@@ -1,6 +1,6 @@
 # Fighting game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the two fighters fill the lower screen. Each player's health bar sits at the top on their side, and the round count sits between them.
 - **HUD**: health uses accent for the player's own side, with the name in text. The round timer uses fixed-width digits.

@@ -1,6 +1,6 @@
 # Two screens
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Distance**: the two screens are seen from different places. Keep each screen's key text readable from its own distance.
 - **Hands**: people touch one screen and look at the other. Keep controls at least 52 px, each clear on its own.

@@ -1,6 +1,6 @@
 # Interior design
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a room plan in the main part and a list of items beside it. On a phone, the plan comes first and the list below.
 - **Parts**: a card for each piece of furniture, with its size in fixed-width digits. A segmented control for three colour ideas.
 - **Colours**: one accent only. Show each palette as swatches with a name in words, and never as a second accent.

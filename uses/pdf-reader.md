@@ -1,6 +1,6 @@
 # PDF reader
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the page fills the centre, with a thin toolbar at the top and the page list on the side on a wide screen.
 - **Reading**: continuous scrolling by default. A segmented control switches to one page at a time for small screens.

@@ -1,6 +1,6 @@
 # Low vision
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people have weak sight and need big text and strong contrast.
 - **Text size**: text must scale to 200%, and controls must grow with it. Never clip a label.
 - **Contrast**: body text stays at 4.5:1 or better. Use `text` for the words that matter most, not only `soft`.

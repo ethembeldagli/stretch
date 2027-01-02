@@ -1,6 +1,6 @@
 # Many languages
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is shown in many languages, such as five or more.
 - **Space**: design each screen for the longest language. Buttons and rows grow with the text.
 - **Strings**: keep every word in a language file, not in the code, so translators can change it.

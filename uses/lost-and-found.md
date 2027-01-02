@@ -1,6 +1,6 @@
 # Lost and found
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: lost and found as two lists in the main part, with a card for each item beside it on a wide screen.
 - **Parts**: a row for each item with its place, date and a switch for claimed. A field for a short description.
 - **Privacy**: do not show my full address. Show only the area or a nearby landmark, and ask me before any contact.

@@ -1,6 +1,6 @@
 # Text from pictures
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the picture on one side and the text it holds on the other. On a phone, they stack, with the picture above.
 - **Reading**: show the text as it is found. A slim accent bar shows progress while it reads a large picture.

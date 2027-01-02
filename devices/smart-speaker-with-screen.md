@@ -1,6 +1,6 @@
 # Smart speaker with screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Distance**: read across a kitchen. Keep the answer or time as the largest text.
 - **Hands**: voice is often the main input. Keep touch targets at least 52 px.

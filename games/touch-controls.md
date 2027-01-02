@@ -1,6 +1,6 @@
 # Touch controls
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Size**: every button is at least 44 px, and the Big action is 88 px. Leave space between buttons.
 - **Placement**: thumbs reach the lower corners. Keep the main controls there, and the display at the top.

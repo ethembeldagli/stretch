@@ -1,6 +1,6 @@
 # Badge and count
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: a small number shows things waiting, such as unread messages, items in a basket or new alerts.
 - **Don't use when**: the number is the only thing people need to act on. Put it in a row or a message instead.

@@ -1,6 +1,6 @@
 # Puzzles
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: the puzzle in the main part, with a small timer row above it. On a wide screen, hints sit beside it.
 - **Parts**: a grid of real buttons for the cells, and a segmented control for difficulty.
 - **Feedback**: a right answer uses accent-small text. A wrong one uses bad, with words such as "Not quite. Try again."

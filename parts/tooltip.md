@@ -1,6 +1,6 @@
 # Tooltip
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Use when**: an icon on its own needs a name, or a short word explains a control. It shows on hover and on keyboard focus.
 - **Don't use when**: the person needs the words to finish the task, such as an error or a price. Put them on screen. Touch has no hover.

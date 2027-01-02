@@ -1,6 +1,6 @@
 # Tag and filter
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Filters**: a filter changes which items show. It is a toggle with a pressed state, and it must say which filter it is.
 - **Choice of control**: use a segmented control for two to four filters. For five or more, use a select.

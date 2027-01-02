@@ -1,6 +1,6 @@
 # Colour tool
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a large swatch at the top with the chosen colour. Below it, rows for the formats: hex, RGB and HSL.
 - **Picking**: a slider for each channel with the value in fixed-width digits beside it. A field takes a typed value.

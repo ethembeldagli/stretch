@@ -1,6 +1,6 @@
 # Git client
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the list of changed files on the left and the diff on the right. On a phone, the list comes first and the diff opens on its own screen.
 - **Files**: rows with the file name and a small word for its state, such as "Added" or "Changed". Colour is never the only sign.

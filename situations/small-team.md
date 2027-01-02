@@ -1,6 +1,6 @@
 # Small team
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when a team of two to five people builds and keeps the app running with limited time.
 - **Start small**: build the few screens people need first, and add others only when asked.
 - **Parts**: use the ready-made parts in stretch.css as they are, and avoid new ones unless needed.

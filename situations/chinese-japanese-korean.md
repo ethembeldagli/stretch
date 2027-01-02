@@ -1,6 +1,6 @@
 # Chinese, Japanese and Korean
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when the app is written in Chinese, Japanese or Korean.
 - **Font**: Google Sans Flex does not cover these scripts, so use the system font for them. Ask me which one to load.
 - **Line breaks**: let text break between characters, not only at spaces, and stop punctuation from starting a line.

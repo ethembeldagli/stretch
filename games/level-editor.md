@@ -1,6 +1,6 @@
 # Level editor
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the canvas fills the centre. Tools sit in a column on one side, and properties sit in a Card on the other.
 - **Parts**: tools are a Segmented control or Rows. Layers are Rows, and a Dialog asks before anything is deleted.

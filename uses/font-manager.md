@@ -1,6 +1,6 @@
 # Font manager
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of fonts on the left and a large preview on the right. On a phone, the preview opens as its own screen.
 - **Preview**: a field lets me type my own words. The preview uses the chosen size and weight, and it updates as I type.

@@ -1,6 +1,6 @@
 # Leaderboard
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a table, because people compare scores by column. A Segmented control switches between Today, Week and All time.
 - **Rows**: each row has rank, name and score. The player's own row uses the one highlight and the word You.

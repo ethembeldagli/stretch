@@ -1,6 +1,6 @@
 # Stretch in raylib and SDL
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 For game menus and apps that draw everything themselves. Read [PROMPT.md](../PROMPT.md) first; it has the design. Read [uses/game.md](../uses/game.md) for menus.
 

@@ -1,6 +1,6 @@
 # Dyslexia
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 Use this when people find long text hard to read, or read better with a clear layout.
 - **Type**: keep Body at 1rem or larger, with a line height of at least 1.5, and lines at most 38rem wide.
 - **Words**: use short, plain words and short sentences. One idea per line.

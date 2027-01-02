@@ -1,6 +1,6 @@
 # Crafting
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: recipes as a list on the left and the chosen recipe on the right, with the items it needs.
 - **Parts**: each needed item is a Row with how many the player has and how many they need. Missing items use the word Missing, not colour alone.

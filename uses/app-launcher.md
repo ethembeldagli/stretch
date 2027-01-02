@@ -1,6 +1,6 @@
 # App launcher
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a search field at the top with focus on open. Results sit below as a grid of tiles on a wide screen, and as a list on a phone.
 - **Search**: results update as I type. The first match is highlighted with the line colour and opens on Enter.

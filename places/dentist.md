@@ -1,6 +1,6 @@
 # Dentist
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Who uses it**: receptionists, dentists, hygienists and patients. The chairside screen is often a tablet on a moving arm.
 - **Main screens**: the appointment diary, the tooth chart and the treatment plan with costs.

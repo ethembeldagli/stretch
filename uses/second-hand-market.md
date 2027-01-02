@@ -1,6 +1,6 @@
 # Second-hand market
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: items in a grid, with the chosen item's photos and details in a card beside it.
 - **Parts**: a row for each item with its price in fixed-width digits and its condition. A select for category when there are five or more.
 - **Payments**: never pay outside the app or send money before I see the item. A card says this at the top.

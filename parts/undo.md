@@ -1,6 +1,6 @@
 # Undo
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Prefer undo to a question**: for an action that can be reversed, such as archiving or moving an item, act at once and offer Undo.
 - **Toast**: one short line that confirms what happened, with an Undo button inside it, such as "Message archived. Undo".

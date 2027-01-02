@@ -1,6 +1,6 @@
 # Voice recorder
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a big record button in the centre, with the time in fixed-width digits above it. Recordings are rows below.
 - **Recording**: the words "Recording" and a timer stay on screen the whole time. A level line uses the accent colour and moves with the sound.

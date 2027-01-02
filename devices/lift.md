@@ -1,6 +1,6 @@
 # Lift screen
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Safety first**: the maker and the inspector control the lift. The official rules come first, and an expert must check any change.
 - **Distance**: read from the doorway. Show the current floor as the largest number.

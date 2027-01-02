@@ -1,6 +1,6 @@
 # File transfer
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: two lists side by side on a wide screen: what is sent and who it goes to. On a phone, one step at a time.
 - **Recipient**: a field with the name above it. Show the device or person in a row, so it is clear where files go.

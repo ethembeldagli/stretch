@@ -1,6 +1,6 @@
 # Period tracker
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: a calendar in the main part, with today's note below. On a phone, one month at a time.
 - **Parts**: a row for each day with switches for the symptoms I choose to log. A segmented control for flow.
 - **Privacy**: this data is very private. Keep it on my phone by default, hide it on the lock screen, and never show it in a notification.

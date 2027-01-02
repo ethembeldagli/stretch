@@ -1,6 +1,6 @@
 # Farming game
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: the farm fills the screen. The chosen tool and the inventory sit in a row at the bottom.
 - **Parts**: crops show their state as a word, such as Ready, not colour alone. Seeds and tools are Cards.

@@ -1,6 +1,6 @@
 # Test runner
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a summary at the top with the counts for passed, failed and skipped. Below it, a list of tests as rows.
 - **Status**: failed tests come first. Use words with the colour: "Failed", "Passed" and "Skipped".

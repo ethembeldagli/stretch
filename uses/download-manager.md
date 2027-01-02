@@ -1,6 +1,6 @@
 # Download manager
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 
 - **Layout**: a list of downloads as rows. Each row shows the file name, the size and a slim progress line.
 - **Progress**: a slim accent line with words, such as "4 of 10 files" in small text. It keeps moving while the download runs.

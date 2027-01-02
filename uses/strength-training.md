@@ -1,6 +1,6 @@
 # Strength training
 
-The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). If this page differs, those files are right.
+The design is in [design/](../design/README.md): [colours](../design/colours.md), [type](../design/type.md), [shape](../design/shape.md), [motion](../design/motion.md), [parts](../design/parts.md). PROMPT.md holds the same values, so you don't need both.
 - **Layout**: today's workout as a list of exercises, with sets and reps in rows. The rest timer sits at the top.
 - **Parts**: a stepper for reps and weight, in fixed-width digits. A row for each set with a switch for done.
 - **Rest**: a toast when rest ends. No alarm that loops.
