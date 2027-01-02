@@ -1,6 +1,15 @@
 # Stretch
 
-A design system where the type moves, not the decoration. Flat surfaces, one accent colour, one spring. It works for websites, phone apps, desktop apps and dashboards, in dark and light.
+**Paste one page into your AI, and it stops making websites that look like AI.**
+
+[![Plain apps redesigned with Stretch](site/demo.webp)](https://getstretch.ethembeldagli.dev)
+
+**[Try it](https://getstretch.ethembeldagli.dev)** · **[Copy the prompt](PROMPT.md)** · **[All the guides](GUIDES.md)**
+
+- Works in any AI chat, for websites, phone apps, desktop apps and games, in any language.
+- Working code for [55 parts](design/code), in dark and light, on any screen size.
+- Springy motion, sound and vibration, and full keyboard and controller support.
+- Free and open source. No build step and nothing to install.
 
 It started as the look of a game launcher.
 
