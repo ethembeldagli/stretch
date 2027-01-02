@@ -9,4 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Collapse**: a button shows and hides the sidebar with words, such as "Hide menu", and says its state.
 - **Motion**: the highlight moves with the spring. When the sidebar opens or closes, the content glides to its new width.
 - **Keyboard and screen reader**: use a nav element with a label. Tab moves through the items, and the focus outline stays visible.
+- **Ready for the web**: `st-side` in `more.css` and `more.js`.
 - **Common mistake**: icons with no words. Show the label next to each item, or it is not clear what the item does.

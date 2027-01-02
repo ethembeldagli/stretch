@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Orders, before</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#222;background:#fff;margin:0;padding:16px}h1{font-size:24px;margin:0 0 10px}h2{font-size:18px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #ddd;padding:7px 6px;text-align:left}th{background:#f2f2f2}input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222}button{background:#eee;cursor:pointer}button:disabled{color:#999;cursor:default}.main{background:#0d6efd;border-color:#0d6efd;color:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats div{border:1px solid #ddd;border-radius:4px;padding:10px;flex:1 1 90px}.stats b{display:block;font-size:20px}.bars{display:flex;align-items:end;gap:6px;height:130px;border-bottom:1px solid #ccc}.bars div{flex:1;text-align:center;font-size:12px}.bars i{display:block;background:#0d6efd}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.wide{overflow-x:auto}th button{border:0;background:none;padding:0;font-weight:bold}td:nth-child(5){text-align:right}
+</style>
+</head>
+<body>
+<h1>Orders Dashboard</h1>
+<div class="stats"><div>Orders<b id="n-orders"></b></div><div>Waiting<b id="n-waiting"></b></div><div>Sales<b id="n-sales"></b></div></div>
+<h2>Sales Per Day</h2><div class="bars" id="bars"></div>
+<h2>All Orders</h2>
+<div class="bar"><label>Search: <input id="find" type="search"></label><label>State: <select id="state"><option value="">All</option></select></label></div>
+<div class="wide"><table><thead><tr id="head"></tr></thead><tbody id="list"></tbody></table></div>
+<script type="module">
+import { STATES, COLUMNS, money, date, list, numbers, week, setState, changed } from './orders.js';
+const $ = (id) => document.getElementById(id); let by = 'day', down = true;
+$('state').innerHTML += STATES.map((s) => `<option>${s}</option>`).join('');
+const draw = () => {
+  const n = numbers(); $('n-orders').textContent = n.orders; $('n-waiting').textContent = n.waiting; $('n-sales').textContent = money(n.sales);
+  const days = week(), top = Math.max(1, ...days.map((d) => d.total)); $('bars').innerHTML = days.map((d) => `<div>${d.total ? money(d.total) : ''}<i style="height:${d.total / top * 80}px"></i>${date(d.day)}</div>`).join('');
+  $('head').innerHTML = COLUMNS.map(([k, t]) => `<th aria-sort="${by === k ? down ? 'descending' : 'ascending' : 'none'}"><button data-by="${k}">${t}${by === k ? down ? ' ▼' : ' ▲' : ''}</button></th>`).join('');
+  $('list').innerHTML = list({ find: $('find').value, state: $('state').value, by, down }).map((o) => `<tr><td>${o.id}</td><td>${o.who}</td><td>${o.what}</td><td>${date(o.day)}</td><td>${money(o.total)}</td><td><select data-id="${o.id}" aria-label="State of order ${o.id}">${STATES.map((s) => `<option${s === o.state ? ' selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No orders found.</td></tr>';
+};
+$('find').oninput = $('state').onchange = draw; $('head').onclick = (e) => { const k = e.target.dataset.by; if (!k) return; down = by === k ? !down : true; by = k; draw(); };
+$('list').onchange = (e) => setState(+e.target.dataset.id, e.target.value); changed(draw);
+</script>
+</body>
+</html>

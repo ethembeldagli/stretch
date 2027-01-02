@@ -18,6 +18,13 @@ have = [f[7:-3] for f in glob.glob('design/*.md') if f != 'design/README.md']
 design = '\n\n'.join('#' + read(f'design/{n}.md').strip() for n in sorted(have, key=lambda n: (ORDER.index(n) if n in ORDER else len(ORDER), n)))
 write('PROMPT.md', read('tools/prompt.md').replace('{{design}}', design))
 
+# the same prompt as a skill for Claude Code and as a rule for Cursor
+ABOUT = 'The Stretch design system. Use it when the user asks for Stretch, or to design, build or restyle an interface with Stretch.'
+BASE = 'The guides named here are at https://raw.githubusercontent.com/ethembeldagli/stretch/main/ followed by their name.'
+prompt = read('PROMPT.md')
+write('skills/stretch/SKILL.md', f'---\nname: stretch\ndescription: {ABOUT}\n---\n\n{BASE} What I ask for comes with this skill, or after it.\n\n{prompt}')
+write('rules/stretch.mdc', f'---\ndescription: {ABOUT}\nglobs:\nalwaysApply: false\n---\n\n{BASE}\n\n{prompt}')
+
 # 2. the list, and the link to the design in every guide
 out, problems = ['# All guides', '', 'Open only the ones you need. If nothing fits, use [anything.md](anything.md).', ''], []
 colours = dict((m[0], m[1:]) for m in re.findall(r'^\| ([\w-]+) \| (#\w+) \| (#\w+)', read('design/colours.md'), re.M))

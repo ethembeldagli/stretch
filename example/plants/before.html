@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Plant shop, before</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#222;background:#fff;margin:0;padding:16px}h1{font-size:24px;margin:0 0 10px}h2{font-size:18px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #ddd;padding:7px 6px;text-align:left}th{background:#f2f2f2}input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222}button{background:#eee;cursor:pointer}button:disabled{color:#999;cursor:default}.main{background:#0d6efd;border-color:#0d6efd;color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.list div{border:1px solid #ddd;border-radius:4px;padding:10px}.list h3{margin:0 0 4px;font-size:16px}.list p{margin:0 0 8px;font-size:13px;color:#555}#done{color:#080}
+</style>
+</head>
+<body>
+<h1>Plant Shop</h1>
+<label>Light: <select id="light"><option value="">All plants</option><option>Any</option><option>Bright</option><option>Shade</option></select></label>
+<div class="list" id="list"></div>
+<h2>Cart</h2><div id="cart"></div><p>Total: <b id="total"></b></p>
+<button class="main" id="order">Checkout</button><p id="done" role="status"></p>
+<script type="module">
+import { money, list, count, setCount, cart, total, order, changed } from './plants.js';
+const $ = (id) => document.getElementById(id);
+const draw = () => {
+  $('list').innerHTML = list($('light').value).map((p) => `<div><h3>${p.name}</h3><p>${money(p.price)}, light: ${p.light}<br>${p.note}<br>${p.stock ? p.stock + ' in stock' : 'Out of stock'}</p><button data-add="${p.id}"${count(p.id) >= p.stock ? ' disabled' : ''}>Add to cart</button></div>`).join('');
+  const items = cart(); $('cart').innerHTML = items.length ? `<table><tr><th>Plant</th><th>Count</th><th>Price</th><th></th></tr>${items.map((p) => `<tr><td>${p.name}</td><td><input type="number" min="1" max="${p.stock}" value="${p.count}" data-count="${p.id}" aria-label="How many ${p.name}"></td><td>${money(p.price * p.count)}</td><td><button data-remove="${p.id}">Remove</button></td></tr>`).join('')}</table>` : 'Your cart is empty.';
+  $('total').textContent = money(total()); $('order').disabled = !items.length;
+};
+$('light').onchange = draw; $('list').onclick = (e) => { const id = e.target.dataset.add; if (id) { $('done').textContent = ''; setCount(id, count(id) + 1); } };
+$('cart').onclick = (e) => { const id = e.target.dataset.remove; if (id) setCount(id, 0); }; $('cart').onchange = (e) => setCount(e.target.dataset.count, Math.round(+e.target.value) || 1);
+$('order').onclick = () => { order(); $('done').textContent = 'Thank you. This is an example, so nothing was ordered.'; }; changed(draw);
+</script>
+</body>
+</html>

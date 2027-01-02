@@ -46,6 +46,22 @@ The "keep the code small" option is **[Ponytail](https://github.com/DietrichGebe
 
 An unchanged copy of its main skill is in [ponytail/](ponytail/README.md), under [their MIT licence](ponytail/LICENSE), so the prompt works offline. The real project has much more, including review and audit commands. **Please [star it](https://github.com/DietrichGebert/ponytail) and install it from there.** It is a separate project that has not endorsed Stretch.
 
+## Add it to your tool
+
+Claude Code, then type `/stretch` and say what you want:
+
+```bash
+mkdir -p ~/.claude/skills/stretch && curl -fsSL https://getstretch.ethembeldagli.dev/skills/stretch/SKILL.md -o ~/.claude/skills/stretch/SKILL.md
+```
+
+Cursor, in your project, then mention `@stretch`:
+
+```bash
+mkdir -p .cursor/rules && curl -fsSL https://getstretch.ethembeldagli.dev/rules/stretch.mdc -o .cursor/rules/stretch.mdc
+```
+
+Run the same line again to update. To change the colour, the corners or the bounce first, use [Make it yours](https://getstretch.ethembeldagli.dev/#make).
+
 ## Use it in code
 
 Copy `stretch.css`, `stretch.js`, `fonts/` and, if you want them, `controls.js` and `scroll.js` into your project. There is nothing to build.
@@ -79,6 +95,18 @@ Copy `stretch.css`, `stretch.js`, `fonts/` and, if you want them, `controls.js` 
 | Type | `st-display`, `st-heading`, `st-title`, `st-soft`, `st-small`, `st-num` |
 
 The website at [getstretch.ethembeldagli.dev](https://getstretch.ethembeldagli.dev) has a playground with all of them. To open it on your computer, run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
+
+## Bigger parts
+
+`more.css` and `more.js` have a table, a date picker, a menu and a sidebar. Load them after the others and call `more()`.
+
+| Part | How |
+|---|---|
+| Table | `<table class="st-table">`. Headings with `data-sort="text"` or `"number"` sort. On a narrow screen each row becomes a block |
+| Date | `<label class="st-field">Day<input type="date" data-date></label>`, with `min` and `max` if you need them |
+| Menu | `<button data-menu="file">` and `<div class="st-menu" id="file" popover>` with buttons in it |
+| Sidebar | `<div class="st-shell"><div><nav class="st-side">links</nav><main></main></div></div>`. On a phone it becomes a bar at the bottom. `<button data-side>` hides it |
+| Two buttons together | `st-pair` around them |
 
 ## Any shape
 

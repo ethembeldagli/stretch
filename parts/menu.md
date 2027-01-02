@@ -8,4 +8,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **States**: hover and focus move one highlight. Pressed scales to 0.965. Disabled items are soft. Loading shows a spinner in the working item.
 - **Motion**: the panel rises from its button with the spring. Reduced motion shows it at once.
 - **Keyboard and screen reader**: Enter or Space opens, arrows move, and Escape closes and returns focus. Announce a menu with its item count.
+- **Ready for the web**: `st-menu` in `more.css` and `more.js`.
 - **Common mistake**: a delete action right under the safe one, so people tap it by accident.

@@ -8,4 +8,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **States**: hover uses raise-hi on a day. Focus is an accent-text outline. Loading greys the grid. Errors sit below in bad text and say which dates are allowed.
 - **Motion**: changing the month slides the grid in its direction. The chosen pill glides with the spring. Reduced motion changes at once.
 - **Keyboard and screen reader**: arrows move by day, Page Up and Page Down by month, and Enter chooses. Read the full date in words.
+- **Ready for the web**: `data-date` on a date input, with `more.css` and `more.js`.
 - **Common mistake**: no time zone for a booking or deadline. Write the zone in words.

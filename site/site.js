@@ -1,4 +1,5 @@
-import { init, stretchy, toast, accent, contrast, light } from '../stretch.js';
+import { init, stretchy, toast, accent, contrast, light, restyle } from '../stretch.js';
+import { more } from '../more.js';
 import { controls } from '../controls.js';
 import { scroll } from '../scroll.js';
 const $ = (q) => document.querySelector(q), root = document.documentElement;
@@ -89,6 +90,12 @@ const toys = {
     $('#form').onsubmit = (e) => { e.preventDefault(); const m = $('#mail'), ok = m.value && m.validity.valid; m.setAttribute('aria-invalid', !ok); $('#em').textContent = ok ? 'That works' : m.value ? 'It needs a name, an @ and an ending, such as sam@example.com' : 'Type an email address first'; if (!ok) m.focus(); };
     let n = 0, timer; $('#run').onclick = () => { clearInterval(timer); n = 0; timer = setInterval(() => { n = Math.min(100, n + 4 + Math.random() * 14); const v = Math.round(n); $('#prog').style.setProperty('--p', n / 100); $('#prog').ariaValueNow = v; $('#pct').textContent = v + '%'; if (v === 100) { clearInterval(timer); toast('Copied'); tick(1.5); } }, 260); };
   },
+  'big-parts'() {
+    const box = $('#big-parts'); more(box); init(box);
+    box.querySelector('.st-side').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); for (const o of a.parentNode.querySelectorAll('a')) o === a ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'); $('#page').textContent = a.dataset.page; });
+    $('#trip').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) toast(b.textContent + ': nothing was changed, this is only an example'); });
+    box.querySelector('[data-date]').addEventListener('change', (e) => toast('You picked ' + new Date(e.target.value + 'T12:00').toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })));
+  },
   moves() {
     const a = $('#actor'), say = (t) => { $('#what').textContent = t; };
     const M = [
@@ -146,13 +153,36 @@ const start = location.hash.slice(1); open(Object.hasOwn(toys, start) ? start : 
 
 /* ---------- theme and accent ---------- */
 const theme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-const use = (c) => { own = c; accent(c, theme()); paint(); };
+const use = (c) => { own = c; accent(c, theme()); paint(); made(); };
 $('#theme').onclick = () => { root.dataset.theme = theme() === 'dark' ? 'light' : 'dark'; store('theme', root.dataset.theme); own ? use(own) : paint(); };
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => own ? use(own) : paint());
 
+/* ---------- make it yours: three choices on top of the design, and a prompt that carries them ---------- */
+const R = $('#round'), K = $('#spring-by'), SIZES = { '--r-card': 26, '--r-control': 18, '--r-inner': 13 }, W0 = 13.313;
+const bend = () => { const o = Math.max(.004, K.value / 100), l = Math.log(o), z = -l / Math.hypot(Math.PI, l); return [z * W0, W0 * Math.sqrt(1 - z * z)]; }; // fall and swing of a spring that overshoots that much
+const custom = () => !!own || R.value !== '100' || K.value !== '12';
+const px = (n) => Math.round(n * R.value / 100);
+function made() {
+  $('#mc').textContent = own || 'Blue'; $('#mr').textContent = px(26) + ' px'; $('#mb').textContent = K.value === '0' ? 'None' : K.value + '%';
+  for (const [k, n] of Object.entries(SIZES)) R.value === '100' ? root.style.removeProperty(k) : root.style.setProperty(k, px(n) / 16 + 'rem');
+  if (K.value === '12') root.style.removeProperty('--spring'); else { const [a, b] = bend(); root.style.setProperty('--spring', `linear(${Array.from({ length: 33 }, (_, i) => { const t = i / 32 * .9; return i === 32 ? 1 : (1 - Math.exp(-a * t) * (Math.cos(b * t) + a / b * Math.sin(b * t))).toFixed(4); }).join(',')})`); } restyle();
+  store('made', JSON.stringify(custom() ? { own, round: R.value, bounce: K.value } : null));
+}
+const mine = (t) => {
+  if (!custom()) return t; const out = ['## My own version', 'These values win over the ones further down.', ''];
+  if (own) { const d = accent(own, 'dark', null), l = accent(own, 'light', null); out.push('| Role | Dark | Light |', '|---|---|---|', ...Object.keys(d).map((k) => `| ${k.slice(2)} | ${d[k]} | ${l[k]} |`), ''); }
+  if (R.value !== '100') out.push(`- Corners: ${px(26)} px for cards, rows and the big action, ${px(18)} px for controls, ${px(13)} px for a part inside a control.${px(26) ? '' : ' Tabs and switches are square too.'}`);
+  if (K.value !== '12') { const [a, b] = bend(); out.push(`- Spring: 500 ms, overshoots by ${K.value === '0' ? 'nothing' : K.value + '% once'}. In CSS use \`linear()\` sampled from \`1 - e^(-${a.toFixed(2)}t) * (cos ${b.toFixed(2)}t + ${(a / b).toFixed(2)} sin ${b.toFixed(2)}t)\` for t from 0 to 0.9.`); }
+  const at = t.indexOf('\n## '); return t.slice(0, at + 1) + out.join('\n').trim() + '\n' + t.slice(at);
+};
+$('.maker .dots').onclick = (e) => { const b = e.target.closest('.dot'); if (b) use(b.style.getPropertyValue('--c')); }; $('.maker .pick').oninput = (e) => use(e.target.value);
+R.oninput = made; K.oninput = made; $('#makecopy').onclick = () => prompt.then((t) => copy(mine(t), custom() ? 'Your own prompt copied. Paste it into your AI chat.' : 'Prompt copied. You changed nothing, so it is the normal one.'), open2); $('#book').onclick = () => toast('Booked. Not really, this is only an example.');
+$('#unmake').onclick = () => { own = null; for (const k of Object.keys(accent('#3d6fff', 'dark', null))) root.style.removeProperty(k); R.value = 100; K.value = 12; for (const i of [R, K]) i.dispatchEvent(new Event('input')); paint(); };
+try { const m = JSON.parse(localStorage.made || 'null'); if (m) { R.value = m.round; K.value = m.bounce; if (m.own) { own = m.own; accent(own, theme()); paint(); } for (const i of [R, K]) i.dispatchEvent(new Event('input')); } } catch {} made();
+
 /* ---------- the prompt and the guides, always the newest files ---------- */
 const prompt = fetch('PROMPT.md').then((r) => r.ok ? r.text() : Promise.reject()); prompt.catch(() => {});
-document.addEventListener('click', (e) => { if (e.target.closest('[data-prompt]')) prompt.then((t) => copy(t, 'Prompt copied. Paste it into your AI chat.'), open2); const s = e.target.closest('[data-say]'); if (s) copy(s.dataset.say, 'Copied. Paste it after the prompt.'); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-prompt]')) prompt.then((t) => copy(mine(t), custom() ? 'Your own prompt copied. Paste it into your AI chat.' : 'Prompt copied. Paste it into your AI chat.'), open2); const s = e.target.closest('[data-say]'); if (s) copy(s.dataset.say, 'Copied. Paste it after the prompt.'); const r = e.target.closest('[data-run]'); if (r) copy(r.dataset.run, 'Copied. Paste it into a terminal.'); });
 const open2 = () => { location.href = 'PROMPT.md'; };
 fetch('GUIDES.md').then((r) => r.ok ? r.text() : Promise.reject()).then((md) => {
   const ALSO = { 'systems/android.md': 'one ui samsung pixel hyperos rom lineageos phone', 'systems/hyprland.md': 'linux', 'systems/kde.md': 'linux desktop', 'systems/gnome.md': 'linux desktop ubuntu', 'systems/ios.md': 'iphone ipad', 'systems/macos.md': 'apple mac', 'uses/browser.md': 'chrome zen', 'uses/watch.md': 'smartwatch apple wear', 'languages/qt.md': 'python c++', 'languages/compose.md': 'kotlin android', 'languages/slint.md': 'rust' };

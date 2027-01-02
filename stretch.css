@@ -46,7 +46,7 @@
 .st :where(button,input,select,textarea){font:inherit;color:inherit}
 .st :where(a){color:var(--accent-text);text-underline-offset:.2em}
 .st :where(svg){display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.st :focus-visible{outline:3px solid var(--text);outline-offset:3px}[data-input=pointer] .st :focus-visible{outline-color:transparent}[data-input=pointer] .st-seg label:has(:focus-visible){outline:0} /* the ring is for keys and controllers */
 .st-flow,.st-acts{position:relative}
 .st :is(a,button,input,select,textarea,[tabindex]){scroll-margin:6rem}
 [data-input=pad] .st :focus,.st[data-input=pad] :focus{outline:3px solid var(--text);outline-offset:3px}
@@ -153,8 +153,9 @@
 .st-dialog{width:min(30rem,calc(100% - 2rem));margin:auto;border:0;border-radius:var(--r-card);padding:var(--s6);background:var(--raise);color:var(--text)}
 .st-dialog[open]{animation:st-rise .6s var(--out)}
 .st-dialog::backdrop{background:rgb(0 0 0/.6)}
-.st-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s3);margin-top:var(--s5)}
-.st-dialog .st-btn:not(.is-main,.is-quiet){background:var(--raise-hi)}
+/* two or three buttons that belong together: the same size, and each one looks like a button */
+.st-acts,.st-pair{display:flex;flex-wrap:wrap;gap:var(--s2)}.st-acts{margin-top:var(--s5)}:is(.st-acts,.st-pair)>.st-btn{flex:1 1 8rem;padding-inline:var(--s3)}:is(.st-acts,.st-pair)>.st-btn.is-quiet{background:var(--raise);color:var(--text)!important}:is(.st-acts,.st-pair)>.st-btn.is-quiet:hover{background:var(--raise-hi)}
+.st-dialog .st-btn:not(.is-main){background:var(--raise-hi)}
 .st-toast{position:fixed;left:50%;bottom:max(var(--s5),env(safe-area-inset-bottom));z-index:20;max-width:calc(100% - 2rem);translate:-50% 0;padding:1rem 1.5rem;border-radius:var(--r-control);background:var(--text);color:var(--bg);font-weight:600;animation:st-rise .5s var(--spring)}
 .st-progress{height:.5rem;border-radius:99rem;background:var(--well);overflow:hidden}
 .st-progress>i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform var(--move) var(--out)}

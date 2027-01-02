@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme:light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d6fff'/%3E%3Cpath d='M7 16h18M11 11l-5 5 5 5M21 11l5 5-5 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/GoogleSansFlex-Latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stretch.css"><link rel="stylesheet" href="site/site.css">
+<link rel="stylesheet" href="stretch.css"><link rel="stylesheet" href="more.css"><link rel="stylesheet" href="site/site.css">
 <script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t;if(localStorage.motion)document.documentElement.dataset.motion=localStorage.motion}catch{}</script>
 </head>
 <body class="st">
@@ -37,7 +37,7 @@
 
   <section id="play">
     <h2 class="st-heading" data-scroll="words">Playground</h2><p class="st-soft">Everything here is the real thing. Drag it, type in it, use the arrow keys, or plug in a controller.</p>
-    <div class="line between" data-scroll="parts"><div class="st-tabs" role="tablist" aria-label="Playground" id="toys"><button role="tab" id="t-type" aria-controls="type" aria-selected="true">Type</button><button role="tab" id="t-spring" aria-controls="spring" aria-selected="false">Spring</button><button role="tab" id="t-shape" aria-controls="shape" aria-selected="false">Shape</button><button role="tab" id="t-parts" aria-controls="parts" aria-selected="false">Parts</button><button role="tab" id="t-moves" aria-controls="moves" aria-selected="false">Moves</button><button role="tab" id="t-colour" aria-controls="colour" aria-selected="false">Colour</button><button role="tab" id="t-keys" aria-controls="keys" aria-selected="false">Controls</button></div>
+    <div class="line between" data-scroll="parts"><div class="st-tabs" role="tablist" aria-label="Playground" id="toys"><button role="tab" id="t-type" aria-controls="type" aria-selected="true">Type</button><button role="tab" id="t-spring" aria-controls="spring" aria-selected="false">Spring</button><button role="tab" id="t-shape" aria-controls="shape" aria-selected="false">Shape</button><button role="tab" id="t-parts" aria-controls="parts" aria-selected="false">Parts</button><button role="tab" id="t-big-parts" aria-controls="big-parts" aria-selected="false">Big parts</button><button role="tab" id="t-moves" aria-controls="moves" aria-selected="false">Moves</button><button role="tab" id="t-colour" aria-controls="colour" aria-selected="false">Colour</button><button role="tab" id="t-keys" aria-controls="keys" aria-selected="false">Controls</button></div>
       <div class="line"><label class="toggle">Sound<input type="checkbox" class="st-switch" role="switch" id="sound"></label><label class="toggle">Light motion<input type="checkbox" class="st-switch" role="switch" id="light"></label></div></div>
 
     <div class="toy" data-scroll="parts" id="type" role="tabpanel" aria-labelledby="t-type">
@@ -52,7 +52,7 @@
       <div class="stage" id="field"><svg id="curve" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path class="goal" d="M0 20H100"/><path id="path"/></svg><button id="puck" aria-label="Pull me. Arrow keys push it."><span>Pull me</span></button><p class="st-small st-soft hint">Pull it and let go. The line shows how it gets there.</p></div>
       <div class="side"><label class="knob">Speed<output class="st-num" id="sv"></output><input class="st-slider" id="resp" type="range" min="120" max="900" value="262"></label>
         <label class="knob">Bounce<output class="st-num" id="bv"></output><input class="st-slider" id="bounce" type="range" min="0" max="85" value="44"></label>
-        <div class="line"><button class="st-btn is-main" id="fling">Let it go</button><button class="st-btn is-quiet" id="reset">Stretch's own</button></div><button class="st-btn" id="springcopy">Copy as CSS</button></div>
+        <div class="st-pair"><button class="st-btn" id="reset">Reset</button><button class="st-btn is-main" id="fling">Let it go</button></div><button class="st-btn" id="springcopy">Copy as CSS</button></div>
     </div>
 
     <div class="toy tall" id="shape" role="tabpanel" aria-labelledby="t-shape" hidden>
@@ -74,6 +74,15 @@
       </div>
     </div>
 
+    <div class="toy tall" id="big-parts" role="tabpanel" aria-labelledby="t-big-parts" hidden>
+      <div class="st-shell demo"><div><nav class="st-side" aria-label="Example"><a href="#big-parts" data-page="Trips" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg><span>Trips</span></a><a href="#big-parts" data-page="Map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3zM9 4v13M15 7v13"/></svg><span>Map</span></a><a href="#big-parts" data-page="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Saved</span></a><a href="#big-parts" data-page="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></a></nav>
+        <div class="stack inner"><div class="line between"><h3 class="st-title" id="page">Trips</h3><div class="line"><button class="st-btn" data-side>Hide menu</button><button class="st-btn" data-menu="trip">Options</button></div></div>
+          <table class="st-table" aria-labelledby="page"><thead><tr><th data-sort="text">Place</th><th data-sort="text">Leaves</th><th data-sort="number">Days</th><th data-sort="number">Cost</th><th data-sort="text">State</th></tr></thead><tbody><tr><td>Lisbon</td><td data-value="2026-03-14">Mar 14</td><td>5</td><td>$640</td><td>Booked</td></tr><tr><td>Oslo</td><td data-value="2026-01-22">Jan 22</td><td>3</td><td>$480</td><td>Idea</td></tr><tr><td>Kyoto</td><td data-value="2026-10-02">Oct 2</td><td>12</td><td>$2,150</td><td>Booked</td></tr><tr><td>Porto</td><td data-value="2026-05-30">May 30</td><td>4</td><td>$390</td><td>Idea</td></tr></tbody></table>
+          <label class="st-field when">Day you leave<input type="date" data-date min="2026-01-01"></label></div></div></div>
+      <div class="st-menu" id="trip" popover><button>Rename</button><button>Share</button><button>Make a copy</button><button class="is-bad">Delete</button></div>
+      <p class="st-small st-soft">Press a heading to sort, open Options, pick a day. On a phone the table turns into blocks and the sidebar into a bar at the bottom. They are in <a href="https://github.com/ethembeldagli/stretch/blob/main/more.js">more.js</a> and <a href="https://github.com/ethembeldagli/stretch/blob/main/more.css">more.css</a>. The trips are made up.</p>
+    </div>
+
     <div class="toy wide" id="moves" role="tabpanel" aria-labelledby="t-moves" hidden>
       <div class="st-rows" id="movelist" data-scroll="parts"></div><div class="stage" id="show"><div id="actor"></div><p class="st-small st-soft hint" id="what"></p></div>
     </div>
@@ -87,6 +96,17 @@
     <div class="toy wide" id="keys" role="tabpanel" aria-labelledby="t-keys" hidden>
       <div class="stack"><p class="st-soft">Move with the arrow keys, a stick or the D-pad. Press a tile to light it and the ones beside it. Turn them all on.</p><div class="tiles" id="tiles" data-scroll="parts"></div><div class="line"><span class="st-num" id="count"></span><button class="st-btn is-quiet" id="again">Start again</button></div></div>
       <div class="stack"><h3 class="st-title">Keyboard</h3><div class="caps" id="kcaps"></div><h3 class="st-title">Controller</h3><div class="caps" id="pcaps"></div><p class="st-small st-soft" id="padname">Connect one and press any button.</p></div>
+    </div>
+  </section>
+
+  <section id="make">
+    <h2 class="st-heading" data-scroll="words">Make it yours</h2><p class="st-soft">Change the colour, the corners and the bounce. This whole page follows, and the prompt you copy has your choices in it.</p>
+    <div class="toy maker">
+      <div class="side"><div class="knob"><span id="ml">Colour</span><output id="mc"></output><div class="line dots" role="group" aria-labelledby="ml"><button class="dot" style="--c:#3d6fff" aria-label="Blue"></button><button class="dot" style="--c:#0f9d6b" aria-label="Green"></button><button class="dot" style="--c:#e5484d" aria-label="Red"></button><button class="dot" style="--c:#ffc53d" aria-label="Yellow"></button><label><span class="st-hide">Your own colour</span><input class="pick" type="color" value="#8e5cf0"></label></div></div>
+        <label class="knob">Corners<output id="mr"></output><input class="st-slider" id="round" type="range" min="0" max="140" step="5" value="100"></label>
+        <label class="knob">Bounce<output id="mb"></output><input class="st-slider" id="spring-by" type="range" min="0" max="30" value="12"></label>
+        <div class="st-pair"><button class="st-btn" id="unmake">Reset</button><button class="st-btn is-main" id="makecopy">Copy my prompt</button></div></div>
+      <div class="stage try"><div class="st-card stack" id="try"><h3 class="st-title">Tonight</h3><fieldset class="st-seg"><legend class="st-hide">When</legend><label><input type="radio" name="tn">Six</label><label><input type="radio" name="tn" checked>Seven</label><label><input type="radio" name="tn">Eight</label></fieldset><label class="toggle">Remind me<input type="checkbox" class="st-switch" role="switch" checked></label><button class="st-hero" id="book"><span>Book a table</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
   </section>
 
@@ -111,6 +131,8 @@
     <div class="st-rows" data-scroll="parts"><button class="st-row say" data-say="Use the design system above. Build me a recipe app for my phone."><span><b class="st-title">Make something new</b><span class="st-soft">“Use the design system above. Build me a recipe app for my phone.”</span></span><span class="st-soft">Copy</span></button><button class="st-row say" data-say="Use the design system above. Replace the design of this app and keep everything it does."><span><b class="st-title">Replace a design you have</b><span class="st-soft">“Use the design system above. Replace the design of this app and keep everything it does.”</span></span><span class="st-soft">Copy</span></button></div>
     <p class="st-soft note">It asks two things first: which language to use, and whether you want <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a>, which keeps the code small. Ponytail is made by <a href="https://github.com/DietrichGebert">Dietrich Gebert</a>, and all credit for it goes to Dietrich and the Ponytail contributors. If you like it, give it a star.</p>
     <div class="line"><button class="st-btn is-main" data-prompt>Copy the prompt</button><a class="st-btn" href="https://github.com/ethembeldagli/stretch">See it on GitHub</a></div>
+    <h3 class="st-title tools">Or add it to your tool once</h3><p class="st-soft">Then you never paste it again. Run one of these in a terminal.</p>
+    <div class="st-rows" data-scroll="parts"><button class="st-row say" data-run="mkdir -p ~/.claude/skills/stretch && curl -fsSL https://getstretch.ethembeldagli.dev/skills/stretch/SKILL.md -o ~/.claude/skills/stretch/SKILL.md"><span><b class="st-title">Claude Code</b><span class="st-soft">Then type /stretch and say what you want</span></span><span class="st-soft">Copy</span></button><button class="st-row say" data-run="mkdir -p .cursor/rules && curl -fsSL https://getstretch.ethembeldagli.dev/rules/stretch.mdc -o .cursor/rules/stretch.mdc"><span><b class="st-title">Cursor</b><span class="st-soft">Run it in your project, then mention @stretch</span></span><span class="st-soft">Copy</span></button></div>
   </section>
 </main>
 <footer class="wrap"><p class="st-hints is-keys"><span><kbd>Tab</kbd>Next</span><span><kbd>Arrows</kbd>Move in a list</span><span><kbd>Enter</kbd>Press</span></p><p class="st-hints is-pad"><span><kbd>A</kbd>Press</span><span><kbd>B</kbd>Back</span><span><kbd>LB RB</kbd>Tabs</span></p>Free to use under the MIT licence. Google Sans Flex is under the SIL Open Font License. Ponytail is by Dietrich Gebert, MIT licence.</footer>

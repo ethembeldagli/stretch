@@ -2,6 +2,7 @@
 // import { init } from './stretch.js'; init();  Call init(element) again for anything you add later.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kept = {}; const css = (name) => kept[name] ??= getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+export const restyle = () => { for (const k in kept) delete kept[k]; }; // call it after you change --spring or --out
 const done = {}; // what each kind of part has already set up
 const each = (root, q, fn) => { const did = done[q] ??= new WeakSet(); for (const e of [...(root.matches?.(q) ? [root] : []), ...root.querySelectorAll(q)]) if (!did.has(e)) { did.add(e); fn(e); } };
 

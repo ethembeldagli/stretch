@@ -1,0 +1,49 @@
+/* Stretch: bigger parts that are ready to use: table, date picker, menu, sidebar. Load it after stretch.css, with more.js. MIT. */
+
+/* ---------- table: <table class="st-table">, headings with data-sort can be pressed ---------- */
+.st-sheet{container-type:inline-size;border-radius:var(--r-card);background:var(--raise);padding:var(--s2)}
+.st-table{width:100%;border-collapse:separate;border-spacing:0;text-align:start}
+.st-table th{padding:0;font-weight:600;color:var(--soft);text-align:start;white-space:nowrap}
+.st-table th>button,.st-table th:not(:has(button)){padding:0 var(--s4)}
+.st-table th button{display:inline-flex;align-items:center;gap:var(--s2);width:100%;min-height:var(--control);border:0;border-radius:var(--r-control);background:none;color:inherit;font-weight:600;cursor:pointer;transition:background-color var(--fast),color var(--fast)}
+.st-table th button:hover,.st-table [aria-sort=ascending] button,.st-table [aria-sort=descending] button{color:var(--text)}.st-table th button:hover{background:var(--raise-hi)}
+.st-table th svg{opacity:0;transition:transform var(--move) var(--spring),opacity var(--fast)}.st-table [aria-sort=ascending] svg,.st-table [aria-sort=descending] svg{opacity:1}.st-table [aria-sort=ascending] svg{transform:rotate(180deg)}
+.st-table td{height:4rem;padding:var(--s2) var(--s4);transition:background-color var(--fast)}
+.st-table tbody tr:hover td{background:var(--raise-hi)}.st-table tr>:first-child{border-radius:var(--r-control) 0 0 var(--r-control)}.st-table tr>:last-child{border-radius:0 var(--r-control) var(--r-control) 0}
+[dir=rtl] .st-table tr>:first-child{border-radius:0 var(--r-control) var(--r-control) 0}[dir=rtl] .st-table tr>:last-child{border-radius:var(--r-control) 0 0 var(--r-control)}
+.st-table td:first-child{font-weight:620}.st-table .is-number{text-align:end;font-variant-numeric:tabular-nums}.st-table th.is-number button{flex-direction:row-reverse;justify-content:flex-start}
+/* narrow: every row is a block of its own, and the headings become a strip to sort with */
+@container (max-width:40rem){
+  .st-table,.st-table tbody,.st-table tr,.st-table td{display:block}
+  .st-table thead tr{display:flex;overflow-x:auto;scrollbar-width:none}.st-table th{flex:none}.st-table th:not(:has(button)){display:none}
+  .st-table tbody tr{padding:var(--s3) var(--s4);border-radius:var(--r-control)}.st-table tbody tr+tr{margin-top:var(--s2)}
+  .st-table tbody tr>*{height:auto;min-height:2rem;padding:0;border-radius:0!important;background:none!important;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);text-align:end}
+  .st-table td::before{content:attr(data-label);color:var(--soft);font-weight:450;text-align:start}.st-table td:first-child{font-size:var(--title);justify-content:flex-start;text-align:start}.st-table td:first-child::before{content:none}
+}
+
+/* ---------- menu: <button data-menu="id"> and <div class="st-menu" id="id" popover> ---------- */
+.st-menu{position:fixed;inset:auto;margin:0;min-width:13rem;max-width:min(20rem,calc(100vw - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;padding:var(--s2);border:0;border-radius:var(--r-card);background:var(--raise);color:var(--text);outline:1px solid var(--line)}
+.st-menu:popover-open{animation:st-menu .5s var(--spring)}@keyframes st-menu{from{opacity:0;scale:.9;translate:0 -.5rem}}
+.st-menu :is(button,a){display:flex;align-items:center;gap:var(--s3);width:100%;min-height:3rem;padding:0 var(--s4);border:0;border-radius:var(--r-control);background:none;color:var(--text);font-weight:600;text-align:start;text-decoration:none;cursor:pointer}
+.st-menu :is(button,a):is(:hover,:focus){background:var(--raise-hi);outline:0}.st-menu :is(button,a):focus-visible{box-shadow:inset 0 0 0 3px var(--text)}[data-input=pointer] .st-menu :focus-visible{box-shadow:none}
+.st-menu .is-bad{color:var(--bad);margin-top:var(--s2)}
+
+/* ---------- date: <label class="st-field">Day<input type="date" data-date></label> ---------- */
+.st-date{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:var(--control);padding:0 1.125rem;border:0;border-radius:var(--r-control);background:var(--well);color:var(--text);box-shadow:inset 0 0 0 1px var(--edge);font-weight:450;text-align:start;cursor:pointer}.st-date svg{flex:none;color:var(--soft);font-size:1.25rem}
+.st-cal{width:min(23.5rem,calc(100% - 1rem));padding:var(--s4)}.st-cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.st-cal header .st-btn{background:none!important}
+.st-cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:stretch;overflow:clip}.st-cal-days span{display:grid;place-items:center;min-height:2rem;color:var(--soft);font-size:var(--small)}
+.st-cal-days button{min-width:0;min-height:2.875rem;padding:0;border:0;border-radius:var(--r-inner);background:none;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color var(--fast),scale .45s var(--spring)}
+.st-cal-days button:hover{background:var(--raise-hi)}.st-cal-days button:active{scale:.9}.st-cal-days [aria-current=date]{box-shadow:inset 0 0 0 1px var(--edge)}.st-cal-days [aria-pressed=true]{background:var(--accent-small)!important;color:var(--on-accent)}.st-cal-days [aria-disabled=true]{opacity:1!important;color:var(--soft);font-weight:400;text-decoration:line-through}.st-cal-days :focus-visible{outline-offset:-3px}
+
+/* ---------- sidebar: a column beside the page when there is room, a bar at the bottom when there isn't ---------- */
+.st-shell{container:st-shell/inline-size;min-height:100%}
+.st-shell>div{position:relative;display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:inherit}.st-shell.is-folded>div{grid-template-columns:minmax(0,1fr)}.st-shell.is-folded .st-side{display:none}
+.st-side{position:sticky;top:0;align-self:start;display:grid;gap:var(--s1);padding:var(--s4)}
+.st-side>a{position:relative;display:flex;align-items:center;gap:var(--s3);min-height:var(--control);padding:0 var(--s4);border-radius:var(--r-control);color:var(--soft);font-weight:600;text-decoration:none;transition:color var(--fast)}.st-side>a svg{flex:none;font-size:1.375rem}
+.st-side>a:is(:hover,[aria-current]){color:var(--text)}.st-side:not(.has-pill)>[aria-current]{background:var(--line)}
+.st-side>.st-pill{top:0;bottom:auto;height:0;border-radius:var(--r-control);background:var(--line);transition:transform var(--move) var(--spring),width var(--move) var(--spring),height var(--move) var(--spring)}
+@container st-shell (max-width:48rem){
+  .st-shell>div,.st-shell.is-folded>div{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.st-shell .st-side,.st-shell.is-folded .st-side{display:flex;justify-content:space-around;order:1;top:auto;bottom:0;align-self:end;z-index:5;gap:0;padding:var(--s2) var(--s2) max(var(--s2),env(safe-area-inset-bottom));background:var(--raise)}
+  .st-side>a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:.125rem;min-height:3.5rem;padding:0 var(--s1);font-size:var(--small)}.st-side>a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-side]{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.st-menu:popover-open{animation:none}.st-table th svg,.st-side>.st-pill{transition:none}}

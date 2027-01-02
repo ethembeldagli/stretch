@@ -9,4 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: rows glide to their new order with the spring. Never animate the font width of a whole column.
 - **Keyboard and screen reader**: use real table markup with header cells. Arrow keys move between cells. Sort buttons say the column and the direction.
 - **Phone**: keep the first column in view while the rest scrolls sideways, or turn each row into a stacked card.
+- **Ready for the web**: `st-table` in `more.css` and `more.js`.
 - **Common mistake**: sort controls that are plain text, not real buttons, so keyboard users cannot reach them.
