@@ -52,10 +52,11 @@ section{padding-block:var(--s7)}section>.st-heading{margin-bottom:var(--s2)}sect
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));margin-inline:-1.625rem}.cols .st-row{min-height:5rem}#more{margin-top:var(--s4)}
 .cols>.st-row:hover,.cols>.st-row:focus-visible{background:var(--raise)}
 /* one app on top of the other, cut at the line */
-.wipe{position:relative;height:min(46rem,86svh);min-height:26rem;margin-block:var(--s4);border-radius:var(--r-card);overflow:hidden;background:var(--raise);--at:50%}.wipe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;color-scheme:normal}.wipe .old{clip-path:inset(0 calc(100% - var(--at)) 0 0)}.wipe.is-drag iframe{pointer-events:none}
+.wipe{position:relative;container-type:inline-size;height:min(46rem,86svh);min-height:26rem;margin-block:var(--s4);border-radius:var(--r-card);overflow:hidden;background:var(--raise);--at:50%}
+.pane{position:absolute;inset:0;overflow:hidden}.pane iframe{display:block;width:100cqi;height:100%;border:0;color-scheme:normal}.pane.old{right:auto;width:var(--at)}.wipe.is-drag iframe{pointer-events:none}
 #cut{position:absolute;inset:0 auto 0 var(--at);width:3.25rem;margin-inline-start:-1.625rem;padding:0 0 var(--s4);border:0;background:none;display:grid;place-items:end center;cursor:ew-resize;touch-action:none;pointer-events:none}#cut::before{content:"";position:absolute;inset:0 auto 0 calc(50% - 2px);width:4px;background:var(--accent)}#cut svg{position:relative;width:3.25rem;height:3.25rem;padding:.8rem;border-radius:99rem;background:var(--accent-small);color:var(--on-accent);pointer-events:auto;transition:scale .45s var(--spring),translate var(--move) var(--spring)}.wipe.is-start #cut svg{translate:-.875rem}.wipe.is-end #cut svg{translate:.875rem}.wipe:is(.is-start,.is-end) #cut::before{opacity:0}#cut:active svg{scale:.92}#cut:focus-visible{outline:0}#cut:focus-visible svg{outline:3px solid var(--text);outline-offset:3px}
 /* with room for both they stand side by side, and the line resizes them */
-@media (min-width:60rem){.wipe{container-type:inline-size;height:min(40rem,80svh)}.wipe iframe{--x:calc(var(--n,50)*1cqi);inset:0 auto 0 var(--x);width:max(22rem,100cqi - var(--x))}.wipe .old{left:0;width:max(22rem,var(--x));clip-path:inset(0 max(0px,22rem - var(--x)) 0 0)}}
+@media (min-width:60rem){.wipe{height:min(40rem,80svh)}.pane.new{left:var(--at)}.pane iframe{width:max(22rem,100%)}}
 .why p{max-width:34rem}.why .st-glide{display:none}.why .st-title{font-variation-settings:"wdth" 100!important}
 .note{max-width:40rem;margin-block:var(--s5)}
 footer{padding-block:var(--s7);color:var(--soft);font-size:var(--small)}footer .st-hints{margin-bottom:var(--s4)}
