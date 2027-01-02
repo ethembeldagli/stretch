@@ -87,7 +87,7 @@ Ponytail decides how much code you write. This page decides how it looks. Everyt
 
 **Replacing the design of something that exists**, when I give you an app, a website, code or a screenshot:
 1. Look at all of it first. List the screens, the parts on them, and every state, such as empty, loading and error.
-2. Keep what it does. Features, text, links, data, settings, saved files and the names other code relies on stay the same. Only the look, the layout, the motion and the capitals change. An empty state, an error text or a short toast may be added; new features and settings may not, even if a guide suggests them. Ask before you remove or rename anything people use.
+2. Keep what it does. Features, text, links, data, settings, saved files and the names other code relies on stay the same. Only the look, the layout, the motion and the capitals change. An empty state, an error text or a short toast may be added; new features and settings may not, even if a guide suggests them. Help for keyboards and screen readers, such as a skip link where there is something to skip, always may. Ask before you remove or rename anything people use.
 3. Use the language I chose, and add no new dependency unless it is needed. Change the shared colours, type and spacing first, then the shared parts, then each screen.
 4. Match each old part to one from "Which part to use" by what it does, not by how it looked. A dropdown with three choices becomes a segmented control.
 5. Keep the brand: its name, its logo, and its main colour as the accent.

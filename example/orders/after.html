@@ -1,323 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="dark light">
 <title>Orders, after</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@98..116,450..680&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@25..151,1..1000&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{
+  color-scheme:light dark;
   --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;--text:#111214;--soft:#5a606a;--accent:#2f62f5;--accent-small:#2f62f5;--accent-text:#2453dc;--on-accent:#fff;
-  --out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.22,1,.36,1);--card:26px;--control:18px;--inner:13px}
+  --out:cubic-bezier(.22,1,.36,1);--spring:var(--out);--control:52px;--choice:42px;--dir:1;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4v12M5 11l5 5 5-5'/%3E%3C/svg%3E");
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+}
 @media (prefers-color-scheme:dark){:root{--bg:#111214;--raise:#1b1d20;--raise-hi:#25282c;--well:#08090a;--line:#33373d;--edge:#6f757f;--text:#f5f6f7;--soft:#9a9fa8;--accent:#3d6fff;--accent-small:#3566f6;--accent-text:#7c9dff}}
-@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.069,.23,.431,.631,.806,.941,1.035,1.091,1.115,1.115,1.101,1.079,1.055,1.033,1.015,1.001,.992,.988,.986,.987,.989,.992,.995,.997,.999,1,1.001,1.002,1.002,1)}}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.069,0.23,0.431,0.631,0.806,0.941,1.035,1.091,1.115,1.115,1.101,1.079,1.055,1.033,1.015,1.001,0.992,0.988,0.986,0.987,0.989,0.992,0.995,0.997,0.999,1,1.001,1.002,1.002,1)}}
+@media (pointer:coarse){:root{--control:54px;--choice:44px}}
+:dir(rtl){--dir:-1}
 
-/* Base and type */
-*,::before,::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:450 1rem/1.5 'Google Sans Flex',system-ui,sans-serif;font-stretch:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-h1,h2,dl,dd,ul,p{margin:0;padding:0}
-h1,.stats dd{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:680;font-stretch:98%;line-height:1.1;letter-spacing:-.02em}
-h2,.who{font-size:1.375rem;font-weight:620;line-height:1.25;letter-spacing:-.012em}
-.small,.stats dt,.label,.bars{font-size:.875rem}
-.label,.stats dt,.soft{color:var(--soft)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:450 1rem/1.5 "Google Sans Flex",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:680;font-stretch:98%;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:1.375rem;font-weight:620;line-height:1.25;letter-spacing:-.012em}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:scale .5s var(--spring),color .2s,background-color .2s}
+button:active{scale:.965;transition-duration:.12s,.2s,.2s}
 :focus-visible{outline:3px solid var(--text);outline-offset:3px}
-svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.label{display:block;font-weight:600;line-height:1.25;margin-block-end:8px}
 
-/* Layout: one column, then a band above the list, then the list beside it */
-.page{container:page/inline-size;overflow-x:clip;overflow-anchor:none;max-width:104rem;margin:auto;padding:24px max(16px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-main{display:grid;gap:32px}
-.top{display:grid;gap:24px;min-width:0}
-.intro{display:grid;gap:24px;align-content:space-between}
-.stats{display:flex;flex-wrap:wrap;gap:12px 32px}
-.stats dd{display:grid;overflow:clip;font-variant-numeric:tabular-nums}
-.stats dd span{grid-area:1/1}
-.orders{container:orders/inline-size;min-width:0}
-@media (min-width:40rem){.page{padding-inline:32px}}
-@container page (min-width:44rem){.top{grid-template-columns:5fr 7fr;gap:32px}.bars{--h:104px}.stats{gap:12px 48px}}
-@container page (min-width:76rem){
-  main{grid-template-columns:minmax(20rem,26rem) minmax(0,1fr);gap:48px}
-  .top{grid-template-columns:none;align-content:start}.bars{--h:136px}
+/* Page */
+body{container:page/inline-size}
+main{max-width:104rem;margin-inline:auto;padding:32px max(16px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+main>*{animation:rise .6s var(--out) backwards}
+main>:nth-child(2){animation-delay:55ms}main>:nth-child(3){animation-delay:.11s}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+.sum{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
+.orders{min-width:0;container:orders/inline-size}
+@container page (min-width:40rem){main{padding-inline:max(32px,env(safe-area-inset-left)) max(32px,env(safe-area-inset-right))}}
+@container page (min-width:56rem){.sum{grid-template-columns:minmax(12rem,max-content) minmax(0,1fr);gap:48px}.stats{flex-direction:column}}
+@container page (min-width:92rem){main{grid-template-columns:24rem minmax(0,1fr);column-gap:72px}h1{grid-column:1/-1}.sum{grid-template-columns:minmax(0,1fr);gap:32px}.stats{flex-direction:row}}
+
+/* Numbers */
+.stats{display:flex;flex-wrap:wrap;gap:16px 32px}
+.stats div{min-width:0}
+.stats dt{color:var(--soft);font-size:.875rem}
+.stats dd{position:relative;overflow:clip;overflow-wrap:anywhere;font-size:min(clamp(1.75rem,4vw,2.25rem),14vw);font-weight:680;font-stretch:98%;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats dd span{display:block}.stats dd .old{position:absolute;inset:0 auto auto 0}
+
+/* Sales per day. The bar and its value move as one piece behind a clipped edge, so nothing is resized. */
+.chart{background:var(--raise);border-radius:26px;padding:24px;container:chart/inline-size}
+.bars{list-style:none;padding:0;margin-block-start:16px;display:grid;gap:8px;font-size:.875rem;font-variant-numeric:tabular-nums}
+.bars{--day:calc(3.5rem + 8px)}
+.bars li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:center;gap:8px}
+.day{color:var(--soft);white-space:nowrap}
+.track{overflow:clip}
+.move{display:flex;align-items:center;gap:8px;height:24px;--full:calc(100% - var(--val));transition:translate .5s var(--spring);translate:calc((var(--p) - 1)*var(--dir)*(100cqi - var(--day) - var(--val))) 0}
+.move i{flex:none;position:relative;width:var(--full);height:100%;background:var(--accent);border-start-end-radius:8px;border-end-end-radius:8px}
+.move i::before{content:"";position:absolute;inset-block:0;inset-inline-end:calc(100% - 1px);width:30%;background:inherit}
+@container chart (max-width:13rem){.bars{--day:0px}.bars li{grid-template-columns:minmax(0,1fr);gap:0}}
+@container chart (min-width:27rem){
+  .bars{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .bars li{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center}
+  .day{order:2}.track{overflow:visible clip;height:calc(140px + 2rem);border-block-end:1px solid var(--line)}
+  .move{flex-direction:column;justify-content:start;gap:0;height:auto;translate:0 calc((1 - var(--p))*140px)}
+  .move b{order:-1;height:2rem;line-height:2rem}
+  .move i{width:100%;height:170px;border-radius:8px 8px 0 0}.move i::before{content:none}
 }
-@container page (min-width:76rem){@media (min-height:36rem){.top{position:sticky;top:24px;align-self:start}}}
+.move b{font-weight:600;white-space:nowrap}
 
-/* Sales per day */
-.chart{background:var(--raise);border-radius:var(--card);padding:16px;min-width:0}
-.bars{--h:136px;list-style:none;display:flex;margin-top:8px;overflow:auto hidden}
-.bars li{flex:1 0 2.1rem;text-align:center;position:relative;padding-top:calc(var(--h)*.12 + 1.75rem)}
-.bars .plot{height:var(--h);position:relative;border-bottom:1px solid var(--line)}
-.bars .plot{clip-path:inset(-20% 0 0)}
-.bars .fill{position:absolute;inset:0 0 -20%;margin:auto;width:min(100% - 4px,48px);border-radius:var(--inner);background:var(--accent)}
-.bars .value{position:absolute;inset:calc(var(--h)*.12 + .25rem) 0 auto;font-weight:600}
-.bars .fill,.bars .value{translate:0 calc((1 - var(--v))*var(--h));transition:translate .5s var(--spring)}
-.bars .date{display:block;margin-top:8px;color:var(--soft);line-height:1.25}
-.bars .date span{display:block}
-@container page (min-width:30rem){.chart{padding:24px}.bars{gap:4px}.bars .date span{display:inline}}
+/* Search, state and sort */
+.tools{display:flex;flex-wrap:wrap;gap:16px;margin-block:16px 24px}
+.find{flex:1 1 15rem;max-width:30rem;min-width:0}.by{flex:1 1 100%}.by[hidden]{display:none}
+.filter{border:0;padding:0;flex:0 1 25rem;min-width:0}
+.field,.pick select{width:100%;height:max(var(--control),2.5em);padding-inline:16px;border:1px solid var(--edge);border-radius:18px;background:var(--well);appearance:none}
+.field:focus-visible,.pick select:focus-visible{outline:3px solid var(--accent-text);outline-offset:0}
+.pick{position:relative;display:block;min-width:0}
+.pick select{padding-inline-end:44px;text-overflow:ellipsis;font-weight:600}
+.pick::after,.icon{content:"";display:block;width:1.25rem;height:1.25rem;background:currentColor;mask:var(--chevron) center/contain no-repeat}
+.pick::after{position:absolute;inset-block-start:calc(50% - .625rem);inset-inline-end:16px;pointer-events:none}
+.icon{mask-image:var(--arrow);flex:none;transition:rotate .5s var(--spring)}.up .icon{rotate:180deg}
+.pair{display:flex;gap:8px;max-width:25rem}.pair .pick{flex:1}
+#dir{flex:none;width:max(var(--control),2.5rem);border-radius:18px;background:var(--raise);display:grid;place-items:center}
+@media (hover:hover){#dir:hover{background:var(--raise-hi)}}
 
-/* Fields and buttons */
-.filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0}
-.filters>*{min-width:0}
-.field{display:grid;gap:4px}.field,.choice{flex:1 1 100%}
-.field>div{position:relative;display:grid}
-.field input,.field select{appearance:none;font:inherit;color:inherit;width:100%;min-height:52px;margin:0;padding:8px 16px;background:var(--well);border:1px solid var(--edge);border-radius:var(--control);transition:border-color .2s}
-.field select{padding-right:48px;text-overflow:ellipsis}
-.field select+svg{position:absolute;right:16px;top:50%;margin-top:-10px;pointer-events:none}
-.field :focus-visible{outline-color:var(--accent-text);outline-offset:0;border-color:transparent}
-.field input::-webkit-search-cancel-button{appearance:none;width:44px;height:36px;margin-right:-12px;cursor:pointer;background:var(--soft);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/20px no-repeat}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 20px;border-radius:var(--control);background:var(--raise);font-weight:600;line-height:1.25}
-.btn,.sort{transition:background-color .2s,color .2s,scale .5s var(--spring)}
-.btn:active,.sort:active{scale:.965;transition-duration:.2s,.2s,.12s}
-@media (hover:hover){.btn:hover{background:var(--raise-hi)}.sort:hover{color:var(--text)}}
-.sorting{display:flex;flex-wrap:wrap;gap:16px 8px;align-items:end;flex:1 1 100%}
-.sorting .field{flex:1 1 8rem}.sorting .btn{flex:1 0 auto}
+/* Segmented control: one pill slides between the choices */
+.seg{--cols:var(--n);--rows:1;--x:var(--i);--y:0;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:5px;border-radius:18px;background:var(--well)}
+.seg::before{content:"";position:absolute;z-index:-1;inset-block-start:5px;inset-inline-start:5px;width:calc((100% - 10px)/var(--cols));height:calc((100% - 10px)/var(--rows));border-radius:13px;background:var(--line);transition:translate .5s var(--spring);translate:calc(100%*var(--x)*var(--dir)) calc(100%*var(--y))}
+.choice{position:relative;display:grid;place-items:center;min-height:var(--choice);border-radius:13px;color:var(--soft);font-weight:600;line-height:1.25;white-space:nowrap;cursor:pointer;transition:scale .5s var(--spring),color .2s}
+.choice:active{scale:.965;transition-duration:.12s,.2s}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.choice:has(:focus-visible){outline:3px solid var(--text);outline-offset:3px}
+.choice[aria-checked=true],.choice:has(:checked){color:var(--text);font-weight:650}
+@media (hover:hover){.choice:hover{color:var(--text)}}
+.filter .seg::before{background:var(--accent-small)}.filter .choice:has(:checked){color:var(--on-accent)}
+.filter .pick,.state .pick{display:none}
+@container orders (max-width:23.9rem){.filter{flex-basis:100%}.filter .seg{--cols:2;--rows:2;--x:var(--c);--y:var(--r)}}
+@container orders (max-width:12.9rem){.filter .seg{display:none}.filter .pick{display:block}}
 
-/* Segmented control: one pill that slides */
-.seg{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;padding:5px;background:var(--well);border-radius:var(--control)}
-.seg label{position:relative;flex:1 1 auto;display:grid;place-items:center;min-height:42px;min-width:44px;padding:4px 8px;border-radius:var(--inner);font-weight:600;line-height:1.25;color:var(--soft);cursor:pointer;touch-action:manipulation;transition:color .2s}
-.seg label::before{content:"";position:absolute;inset:-5px 0}
-.seg label span{transition:scale .5s var(--spring)}
-.seg label:active span{scale:.965;transition-duration:.12s}
-.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.seg label:has(:checked){color:var(--on-accent)}
-.seg label:has(:focus-visible){outline:3px solid var(--text);outline-offset:3px;z-index:1}
-@media (hover:hover){.seg label:hover:not(:has(:checked)){color:var(--text)}}
-.pill{position:absolute;z-index:-1;left:0;top:0;border-radius:var(--inner);background:var(--accent-small)}
-.pill.move{transition:translate .5s var(--spring),width .5s var(--spring),height .5s var(--spring)}
+/* Orders: a table where the columns fit, short blocks where they don't */
+.list{position:relative;isolation:isolate;margin-inline:-24px}
+.glow{position:absolute;z-index:-1;inset:0 0 auto;border-radius:26px;background:var(--raise);opacity:0;transition:translate .5s var(--spring),height .5s var(--spring),opacity .2s}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th,td{padding:5px 12px;text-align:start;height:64px}
+th{height:48px;padding-block:0;font-size:.875rem;font-weight:600;color:var(--soft);white-space:nowrap}
+:is(th,td):first-child{padding-inline-start:24px}:is(th,td):last-child{padding-inline-end:24px}
+th button{min-height:44px;display:inline-flex;align-items:center;gap:4px}
+th .icon{width:1rem;height:1rem;opacity:0;transition:rotate .5s var(--spring),opacity .2s}
+th[aria-sort=ascending] .icon{rotate:180deg}th:not([aria-sort=none]) :is(button,.icon){opacity:1;color:var(--text)}
+@media (hover:hover){th button:hover{color:var(--text)}}
+th.total button{flex-direction:row-reverse}
+.total{text-align:end;white-space:nowrap}.id,.day-cell{white-space:nowrap}
+td:is(.id,.day-cell,.total){font-variant-numeric:tabular-nums}
+td.total{font-weight:600}
+.who,.what{overflow-wrap:anywhere}
+.name{display:inline-grid;font-weight:620;transition:font-stretch .5s var(--spring)}
+.name::after{content:attr(data-name);height:0;overflow:hidden;visibility:hidden;font-stretch:120%} /* room for the wider word */
+.on .name{font-stretch:116%}
+th:is(.id,.day-cell){width:7rem}th.total{width:7.5rem}th.state{width:19.5rem}
+.no{display:none}
+#none{padding:24px 0;max-width:38rem}#none[hidden]{display:none}
 
-/* Orders: rows when narrow, a table when there is room to compare columns */
-.list{position:relative;isolation:isolate;margin-inline:-16px}
-.mark{position:absolute;z-index:-1;left:0;right:0;top:0;border-radius:var(--card);background:var(--raise);opacity:0;transition:opacity .2s}
-.mark.on{opacity:1}
-.mark.move{transition:opacity .2s,translate .5s var(--spring),height .5s var(--spring)}
-table{display:block;position:relative;width:100%;border-spacing:0;text-align:start}
-thead{display:none}
-tbody{display:block}
-tbody tr{display:grid;grid-template:"who total" "what day" "state state"/minmax(0,1fr) auto;gap:4px 12px;padding:16px;min-height:88px;scroll-margin:16px}
-td{padding:0;text-align:start;overflow-wrap:anywhere}
-.id,.what,.day,.total{color:var(--soft)}
-.id,.total{font-variant-numeric:tabular-nums}.id,.day,.total{overflow-wrap:normal}
-.id,.what{grid-area:what}.id{justify-self:start}
-.who{grid-area:who}.day{grid-area:day;text-align:end}.state{grid-area:state;margin-top:8px}
-.total{grid-area:total;text-align:end;color:var(--text);font-weight:600;align-self:center}
-.id{display:none}.what .nr{white-space:nowrap}
-.grow{display:inline-grid}
-.grow>*,.grow::after{grid-area:1/1}
-.grow::after{content:attr(data-text);visibility:hidden;font-stretch:116%}
-.grow>span{transition:font-stretch .5s var(--spring)}
-.on .grow>span{font-stretch:116%}
-.nofont .grow>span{transition:none}.nofont .on .grow>span{font-weight:700}.lite .grow>span{transition:none;font-stretch:100%}
-.empty{padding:32px 16px;display:grid;gap:16px;justify-items:start}
-.sort{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 12px;margin-inline:-12px;background:none;border-radius:var(--inner);font-weight:600;color:var(--soft)}
-.sort svg,.btn svg{transition:rotate .5s var(--spring)}
-.up svg{rotate:180deg}
-.sort svg{width:16px;height:16px;visibility:hidden}
-[aria-sort$=ending] .sort{color:var(--text)}[aria-sort$=ending] svg{visibility:visible}
-
-@container orders (min-width:34rem){
-  .seg label{padding-inline:12px}
-  .filters .field{flex:1 1 12rem}.choice{flex:none}
-  tbody tr{grid-template:"who total state" auto "what day state" auto/minmax(0,1fr) auto auto;column-gap:16px;align-content:center}
-  .state{margin:0;align-self:center}
+@container orders (min-width:56rem){.by{display:none}}
+@container orders (max-width:55.9rem){
+  thead{display:none}
+  table,tbody{display:block}
+  tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;gap:4px 12px;min-height:88px;padding:16px 24px;position:relative}
+  tbody tr::after{content:"";order:3;flex:0 0 100%}
+  tbody td,tbody td:is(:first-child,:last-child){display:block;height:auto;padding:0}
+  td.who{order:1;flex:1 1 0;max-width:100%}td.total{order:2}td.what{order:4}td.day-cell{order:5}td.id{order:6}td.state{order:7}
+  td.who,td.total{font-size:1.375rem;line-height:1.25;letter-spacing:-.012em;font-weight:620}
+  td:is(.what,.day-cell,.id){font-size:.875rem;color:var(--soft);font-variant-numeric:normal}
+  .no{display:inline}
 }
-@container orders (min-width:50rem){
-  .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
-  .head h2{min-height:52px;margin-bottom:8px;display:grid;align-items:center}
-  .filters{flex-wrap:nowrap;margin:0 0 8px}.filters .field{flex:none;width:18rem}.sorting{display:none}
-  .list{margin-inline:-16px}
-  table{display:table;table-layout:fixed}th:nth-child(1){width:6rem}th:nth-child(4){width:5.25rem}th:nth-child(5){width:6.25rem}th:nth-child(6){width:17.75rem}thead{display:table-header-group}tbody{display:table-row-group}
-  tbody tr,thead tr{display:table-row}
-  th,td{padding:8px 12px;vertical-align:middle;text-align:start}
-  th{padding-block:0;font-size:1rem}
-  th:first-child,td:first-child{padding-inline-start:16px}th:last-child,td:last-child{padding-inline-end:16px}
-  .id{display:table-cell}.what .nr{display:none}
-  .who{font-size:1rem;font-weight:600;letter-spacing:0}
-  .what,.day{color:var(--text)}.day{text-align:start}
-  .total,th:nth-child(5){text-align:end}th:nth-child(5) .sort{flex-direction:row-reverse}
-  .total{padding-inline-end:24px}th:nth-child(5){padding-inline-end:24px}
-  .state .seg{flex-wrap:nowrap}
+@container orders (min-width:34rem) and (max-width:55.9rem){
+  tbody tr{padding-inline-end:calc(19rem + 48px)}
+  td.state{position:absolute;inset-inline-end:24px;inset-block-start:50%;translate:0 -50%;width:19rem}
 }
-@container orders (max-width:14rem){tbody tr{grid-template:"who" "what" "day" "total" "state"/minmax(0,1fr)}.day,.total{text-align:start}}
+@container orders (max-width:33.9rem){
+  .list{margin-inline:-16px}tbody tr{padding-inline:16px}
+  td.state{flex:0 0 100%;width:auto;margin-block-start:8px}
+}
+@container orders (max-width:15.9rem){.state .seg{display:none}.state .pick{display:block}}
 
-.toast{position:fixed;z-index:5;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:var(--control);background:var(--text);color:var(--bg);font-weight:600;line-height:1.25;pointer-events:none}
-.toast:empty{display:none}
+.toast{position:fixed;inset:auto 16px max(24px,env(safe-area-inset-bottom));margin-inline:auto;width:fit-content;max-width:min(38rem,100% - 32px);padding:14px 22px;border-radius:18px;background:var(--text);color:var(--bg);font-weight:600;line-height:1.5;opacity:0;translate:0 24px;pointer-events:none;transition:translate .5s var(--spring),opacity .2s}
+.toast.show{opacity:1;translate:0}
 
-/* Motion on first load */
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-[data-part]{animation:rise .6s var(--out) backwards;animation-delay:calc(var(--i)*55ms)}
-@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
-@media (forced-colors:active){.pill{display:none}.seg label:has(:checked){background:Highlight;color:HighlightText;forced-color-adjust:none}.seg,.chart{border:1px solid}.bars .fill{background:Highlight;forced-color-adjust:none}.toast{border:1px solid}}
+.light .name{transition:none}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}button:active,.choice:active{scale:1}}
+@media (forced-colors:active){.seg{border:1px solid}.seg::before,.move i{background:Highlight;forced-color-adjust:none}.choice[aria-checked=true],.choice:has(:checked){color:HighlightText;forced-color-adjust:none}}
 </style>
 </head>
 <body>
-<div class="page"><main>
-  <div class="top">
-    <div class="intro" data-part style="--i:0">
-      <h1>Orders dashboard</h1>
-      <dl class="stats"><div><dt>Orders</dt><dd id="n-orders"></dd></div><div><dt>Waiting</dt><dd id="n-waiting"></dd></div><div><dt>Sales</dt><dd id="n-sales"></dd></div></dl>
-    </div>
-    <section class="chart" data-part style="--i:1" aria-labelledby="h-week"><h2 id="h-week">Sales per day</h2><ul class="bars" id="bars" role="list"></ul></section>
+<main>
+<h1>Orders dashboard</h1>
+<section class="sum">
+  <dl class="stats"><div><dt>Orders</dt><dd id="n-orders"></dd></div><div><dt>Waiting</dt><dd id="n-waiting"></dd></div><div><dt>Sales</dt><dd id="n-sales"></dd></div></dl>
+  <div class="chart"><h2>Sales per day</h2><ul class="bars" id="bars" role="list"></ul></div>
+</section>
+<section class="orders">
+  <h2>All orders</h2>
+  <div class="tools">
+    <div class="find"><label class="label" for="find">Search</label><input class="field" id="find" type="search" autocomplete="off"></div>
+    <div class="filter" role="group" aria-labelledby="state-label"><span class="label" id="state-label">State</span><span class="pick"><select id="state" aria-labelledby="state-label"><option value="">All</option></select></span></div>
+    <div class="by"><label class="label" for="by">Sort by</label><div class="pair"><span class="pick"><select id="by"></select></span><button id="dir" type="button"><span class="icon"></span></button></div></div>
   </div>
-  <section class="orders" aria-labelledby="h-all">
-    <div class="head" data-part style="--i:2">
-      <h2 id="h-all">All orders</h2>
-      <div class="filters">
-        <div class="field"><label class="label" for="find">Search</label><div><input id="find" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"></div></div>
-        <div class="choice"><div class="label" id="l-state" style="margin-bottom:4px">State</div><div class="seg" id="state" role="radiogroup" aria-labelledby="l-state"></div></div>
-        <div class="sorting"><div class="field"><label class="label" for="by">Sort by</label><div><select id="by"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></div><button class="btn" id="way" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
-      </div>
-    </div>
-    <div class="list" id="wrap" data-part style="--i:3"><div class="mark" id="mark"></div>
-      <table id="table" role="table" aria-labelledby="h-all"><thead role="rowgroup"><tr role="row" id="head"></tr></thead><tbody id="list" role="rowgroup"></tbody></table>
-      <div class="empty" id="empty" hidden><p>No orders found.</p><button class="btn" id="all" type="button">Show all orders</button></div>
-    </div>
-  </section>
-</main></div>
-<p class="sr" id="count" role="status"></p>
-<p class="toast" id="toast" role="status"></p>
-<noscript><p style="padding:0 16px">Turn on JavaScript to see the orders.</p></noscript>
+  <div class="list"><div class="glow"></div>
+    <table role="table" aria-label="All orders"><thead role="rowgroup"><tr id="head" role="row"></tr></thead><tbody id="list" role="rowgroup"></tbody></table>
+  </div>
+  <p id="none" role="status"></p>
+</section>
+</main>
+<div class="toast" role="status"></div>
 <script type="module">
 import { STATES, COLUMNS, money, date, list, numbers, week, setState, changed } from './orders.js';
-const $ = (id) => document.getElementById(id), root = document.documentElement;
-const make = (tag, cls = '', text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const spring = getComputedStyle(root).getPropertyValue('--spring').trim(), calm = matchMedia('(prefers-reduced-motion:reduce)');
-const still = () => calm.matches || root.classList.contains('lite');
-let by = 'day', down = true, state = '';
+const $ = (id) => document.getElementById(id), one = (q, from = document) => from.querySelector(q);
+const make = (tag, set = {}, ...kids) => { const el = document.createElement(tag); for (const k in set) el.setAttribute(k, set[k]); el.append(...kids); return el; };
+let by = 'day', down = true;
 
-// Glide: put a thing back where it was, then let the spring bring it home. Slow devices turn this off by themselves.
-let watching = false, slow = 0;
-const watch = () => {
-  if (watching || document.hidden) return; watching = true; let n = 0, from = 0;
-  const tick = (t) => { from ||= t; n++; if (t - from < 500) return requestAnimationFrame(tick); watching = false; if (!document.hidden && t - from < 1500) { slow = n < 15 ? slow + 1 : 0; if (slow > 1) root.classList.add('lite'); } };
-  requestAnimationFrame(tick);
-};
-const glide = (el, frames, easing = spring, duration = 500) => { if (still()) return; watch(); return el.animate(frames, { duration, easing, id: 'glide' }); };
-const gliding = (el) => el.getAnimations().filter((a) => a.id === 'glide');
-
-// Segmented controls. All are measured first, then changed.
-const place = (groups, move = false) => groups.filter((g) => g.isConnected).map((g) => { const l = g.querySelector(':checked')?.parentNode; return l && [g.querySelector('.pill'), l.offsetLeft, l.offsetTop, l.offsetWidth, l.offsetHeight]; })
-  .forEach((m) => { if (!m) return; const [p, x, y, w, h] = m; p.classList.toggle('move', move); p.style.cssText = `translate:${x}px ${y}px;width:${w}px;height:${h}px`; });
-const sizes = new ResizeObserver((es) => place(es.map((e) => e.target)));
-const segments = (g, name, choices, chosen) => {
-  g.append(make('span', 'pill'), ...choices.map(([value, text]) => { const l = make('label'), i = make('input'); Object.assign(i, { type: 'radio', name, value, autocomplete: 'off', checked: value === chosen }); l.append(i, make('span', '', text)); return l; }));
-  sizes.observe(g); return g;
-};
-segments($('state'), 'state', [['', 'All'], ...STATES.map((s) => [s, s])], state);
-
-// Numbers: the old value leaves in the direction of the change, the new one follows it.
-const shown = {};
-const number = (id, n, text) => {
-  const el = $(id), old = el.lastElementChild, was = shown[id]; if (was === n) return; shown[id] = n;
-  const now = make('span', '', text); el.replaceChildren(now); if (was === undefined || calm.matches) return;
-  const way = n > was ? 100 : -100; old.ariaHidden = 'true'; el.prepend(old);
-  now.animate({ translate: [`0 ${way}%`, '0 0'] }, { duration: 500, easing: spring });
-  old.animate({ translate: ['0 0', `0 ${-way}%`], opacity: [1, 0] }, { duration: 500, easing: spring, fill: 'forwards' }).onfinish = () => old.remove();
+// Motion
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)');
+const spring = { duration: 500, easing: getComputedStyle(root).getPropertyValue('--spring').trim() };
+let slow = 0;
+const still = () => calm.matches || slow > 1;
+const shift = (el) => { const t = getComputedStyle(el).translate; return t === 'none' ? [0, 0] : [...t.split(' ').map(parseFloat), 0].slice(0, 2); };
+// Counts frames during a move. Two slow moves in a row switch to the light version.
+let counting = false;
+const count = () => { if (counting) return; counting = true; let n = 0, from; const tick = (t) => { from ??= t; if (t - from < 400) { n++; requestAnimationFrame(tick); return; } counting = false; slow = n / .4 < 40 ? slow + 1 : 0; if (slow > 1) root.classList.add('light'); }; requestAnimationFrame(tick); };
+const swap = (el, text, up) => { // a value slides out in the direction of the change
+  const old = el.firstElementChild; if (old?.textContent === text) return;
+  const now = make('span', {}, text); el.replaceChildren(now); if (!old || still()) return;
+  old.className = 'old'; old.ariaHidden = true; el.append(old); const way = up ? 1 : -1;
+  now.animate({ translate: [`0 ${way * 100}%`, '0 0'] }, spring); old.animate({ translate: ['0 0', `0 ${way * -110}%`] }, { ...spring, fill: 'forwards' }).onfinish = () => old.remove();
 };
 
-// Chart
-const bars = week().map((d) => { const li = make('li'), value = make('span', 'value'), plot = make('div', 'plot'), day = make('span', 'date'); plot.append(make('div', 'fill')); date(d.day).split(' ').forEach((w, i) => day.append(i ? ' ' : '', make('span', '', w))); li.append(value, plot, day); $('bars').append(li); return { li, value }; });
-const drawBars = () => { const days = week(), top = Math.max(1, ...days.map((d) => d.total)); days.forEach((d, i) => { const { li, value } = bars[i]; li.style.setProperty('--v', d.total / top); value.replaceChildren(d.total ? money(d.total) : make('span', 'sr', 'No sales')); }); };
+// Parts
+const mark = (seg, i) => { for (const [k, v] of [['--i', i], ['--c', i % 2], ['--r', i >> 1]]) seg.style.setProperty(k, v); };
+const options = (sel, all) => sel.append(...all.map(([v, t]) => new Option(t, v)));
+options($('state'), STATES.map((s) => [s, s])); options($('by'), COLUMNS);
+const FILTER = ['', ...STATES], filter = make('div', { class: 'seg', style: `--n:${FILTER.length}` }, ...FILTER.map((s) => make('label', { class: 'choice' }, make('input', { type: 'radio', name: 'filter', value: s }), s || 'All')));
+one('.filter').append(filter);
+$('head').append(...COLUMNS.map(([k, t]) => make('th', { role: 'columnheader', scope: 'col', class: k === 'day' ? 'day-cell' : k }, make('button', { type: 'button', 'data-by': k }, t, make('span', { class: 'icon' })))));
 
-// Head of the table, and the same sorting for narrow screens
-const arrow = $('way').querySelector('svg');
-const heads = COLUMNS.map(([k, t]) => { const th = make('th'), b = make('button', 'sort', t); th.setAttribute('role', 'columnheader'); th.scope = 'col'; b.type = 'button'; b.append(arrow.cloneNode(true)); b.onclick = () => sort(k, by === k ? !down : true); th.append(b); $('head').append(th); $('by').add(new Option(t, k)); return { k, th, b }; });
-const WAYS = { day: ['Latest first', 'Earliest first'], id: ['Highest first', 'Lowest first'], total: ['Highest first', 'Lowest first'] };
-const drawHead = () => {
-  for (const { k, th, b } of heads) { th.setAttribute('aria-sort', by === k ? down ? 'descending' : 'ascending' : 'none'); b.classList.toggle('up', by === k && !down); }
-  $('by').value = by; $('way').firstElementChild.textContent = (WAYS[by] || ['Z to A', 'A to Z'])[down ? 0 : 1]; $('way').classList.toggle('up', !down);
+const rows = new Map(), body = $('list'), glow = one('.glow');
+const row = (o) => {
+  const cell = (c, ...kids) => make('td', { role: 'cell', class: c }, ...kids), name = `State of order ${o.id}`;
+  const pick = make('select', { 'aria-label': name }); options(pick, STATES.map((s) => [s, s]));
+  const tr = make('tr', { role: 'row', 'data-id': o.id }, cell('id', make('span', { class: 'no' }, 'Order '), `${o.id}`), cell('who', make('span', { class: 'name', 'data-name': o.who }, o.who)), cell('what', o.what), cell('day-cell', date(o.day)), cell('total', money(o.total)),
+    cell('state', make('div', { class: 'seg', role: 'radiogroup', 'aria-label': name, style: `--n:${STATES.length}` }, ...STATES.map((s) => make('button', { type: 'button', role: 'radio', class: 'choice', 'data-state': s }, s))), make('span', { class: 'pick' }, pick)));
+  rows.set(o.id, tr); return tr;
 };
-const sort = (k, d) => { by = k; down = d; drawHead(); drawList(); };
-
-// Rows are made once and kept, so only what changed is touched
-const rows = new Map();
-const makeRow = (o) => {
-  const tr = make('tr'); tr.setAttribute('role', 'row'); tr.dataset.id = o.id;
-  const cell = (cls, ...inside) => { const td = make('td', cls); td.setAttribute('role', 'cell'); td.append(...inside); tr.append(td); return td; };
-  const who = make('span', 'grow'); who.dataset.text = o.who; who.append(make('span', '', o.who));
-  const nr = make('span', 'nr', `Order ${o.id}, `);
-  cell('id', o.id); cell('who', who); cell('what', nr, o.what); cell('day', date(o.day)); cell('total', money(o.total));
-  const seg = make('div', 'seg'); seg.setAttribute('role', 'radiogroup'); seg.ariaLabel = `State of order ${o.id}`; cell('state', segments(seg, 'state-' + o.id, STATES.map((s) => [s, s]), o.state));
-  const r = { tr, seg, state: o.state }; rows.set(o.id, r); return r;
-};
-const drawList = () => {
-  const body = $('list'), had = [...body.children], first = !had.length && !rows.size, focus = body.contains(document.activeElement) ? document.activeElement : null;
-  const want = list({ find: $('find').value, state, by, down }).map((o) => { const r = rows.get(o.id) || makeRow(o); if (r.state !== o.state) { r.state = o.state; r.seg.querySelector(`[value="${o.state}"]`).checked = true; r.turned = true; } return r; });
-  const changedOrder = want.length !== had.length || want.some((r, i) => r.tr !== had[i]), turned = want.filter((r) => r.turned); turned.forEach((r) => r.turned = false);
-  if (changedOrder) {
-    const was = new Map(had.map((tr) => [tr, tr.getBoundingClientRect().top])), lost = focus && had.indexOf(focus.closest('tr'));
-    had.forEach((tr) => gliding(tr).forEach((a) => a.cancel()));
-    const keep = new Set(want.map((r) => r.tr)); had.forEach((tr) => keep.has(tr) || tr.remove());
-    want.forEach(({ tr }, i) => { if (body.children[i] !== tr) body.insertBefore(tr, body.children[i] || null); });
-    $('table').hidden = !want.length; $('empty').hidden = !!want.length;
-    if (focus && document.activeElement !== focus) (focus.isConnected ? focus : want[Math.min(lost, want.length - 1)]?.seg.querySelector(':checked') || $('all')).focus({ preventScroll: true });
-    if (!first) { const now = want.map((r) => r.tr.getBoundingClientRect().top); want.forEach(({ tr }, i) => { const y = was.get(tr); if (y === undefined) glide(tr, { opacity: [0, 1] }, 'ease-out', 200); else if (Math.abs(y - now[i]) > 1) glide(tr, { translate: [`0 ${y - now[i]}px`, '0 0'] }); }); }
-    if (focus?.isConnected) focus.scrollIntoView({ block: 'nearest' });
-    if (!marked?.isConnected) mark(null); else mark(marked);
-    $('count').textContent = want.length === 1 ? '1 order' : `${want.length} orders`;
-  }
-  place(turned.map((r) => r.seg), true);
-};
+const choose = (tr, i) => [...tr.querySelectorAll('.choice')].forEach((b, n) => { b.tabIndex = n === i ? 0 : -1; });
+const control = (tr) => [one('.choice[tabindex="0"]', tr), one('select', tr)].find((el) => el.checkVisibility());
 
 // One highlight follows the pointer or the focus
-let marked = null;
-const mark = (tr) => {
-  const m = $('mark'), y = tr?.offsetTop, h = tr?.offsetHeight, before = marked;
-  if (before !== tr) { before?.classList.remove('on'); tr?.classList.add('on'); }
-  marked = tr; m.classList.toggle('on', !!tr); if (!tr) return;
-  m.classList.toggle('move', !!before); m.style.translate = `0 ${y}px`; m.style.height = h + 'px';
+let on = null;
+const light = (tr) => {
+  on?.classList.remove('on'); glow.style.transitionProperty = on && tr ? '' : 'opacity'; on = tr;
+  if (!tr) { glow.style.opacity = 0; return; }
+  tr.classList.add('on'); glow.style.opacity = 1; glow.style.translate = `0 ${tr.offsetTop}px`; glow.style.height = `${tr.offsetHeight}px`;
 };
-const focused = () => $('list').querySelector('tr:has(:focus-visible)');
-$('list').onpointerover = (e) => { const tr = e.target.closest('tr'); if (tr !== marked) mark(tr); };
-$('wrap').onpointerleave = () => mark(focused());
-$('list').addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) mark(e.target.closest('tr')); });
-$('list').addEventListener('focusout', (e) => { if (!$('list').contains(e.relatedTarget) && !$('wrap').matches(':hover')) mark(null); });
-// Up, down, Home and End go to another order. Left and right change the state.
-$('list').onkeydown = (e) => {
-  const tr = e.target.closest('tr'), all = $('list').children, i = [].indexOf.call(all, tr), to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: all.length - 1 }[e.key];
-  if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault();
-  const next = all[to]; if (!next) return; next.querySelector(':checked').focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
+const focused = () => document.activeElement?.closest('#list tr');
+body.onpointerover = (e) => { const tr = e.target.closest('tr'); if (e.pointerType === 'mouse' && tr !== on) light(tr); };
+body.onpointerleave = () => light(focused());
+body.addEventListener('focusin', (e) => light(e.target.closest('tr')));
+body.addEventListener('focusout', (e) => { if (!body.contains(e.relatedTarget)) light(null); });
+
+let shown = [], before = {}, started = false;
+const draw = () => {
+  const n = numbers();
+  for (const k in n) { swap($('n-' + k), k === 'sales' ? money(n[k]) : `${n[k]}`, n[k] > before[k]); } before = n;
+  const days = week(), top = Math.max(1, ...days.map((d) => d.total)), bars = $('bars');
+  if (!bars.children.length) bars.append(...days.map((d) => make('li', {}, make('span', { class: 'day' }, date(d.day)), make('div', { class: 'track' }, make('div', { class: 'move' }, make('i'), make('b'))))));
+  bars.style.setProperty('--val', `calc(8px + ${.68 * Math.max(...days.map((d) => money(d.total).length))}em)`);
+  days.forEach((d, i) => { const move = one('.move', bars.children[i]); move.style.setProperty('--p', d.total / top); move.lastChild.textContent = d.total ? money(d.total) : ''; });
+
+  const state = $('state').value, at = FILTER.indexOf(state); mark(filter, at); one(`[value="${state}"]`, filter).checked = true;
+  for (const th of $('head').children) th.ariaSort = th.firstChild.dataset.by === by ? down ? 'descending' : 'ascending' : 'none';
+  $('by').value = by; $('dir').className = down ? '' : 'up'; $('dir').ariaLabel = down ? 'Sort ascending' : 'Sort descending';
+
+  // Measure, change, measure, then move
+  const was = new Map(still() ? [] : shown.map((tr) => [tr, tr.offsetTop + shift(tr)[1]])), held = document.activeElement, keys = held?.matches(':focus-visible');
+  const next = list({ find: $('find').value, state, by, down }).map((o) => { const tr = rows.get(o.id) ?? row(o), i = STATES.indexOf(o.state); mark(one('.seg', tr), i); choose(tr, i); [...tr.querySelectorAll('.choice')].forEach((b, n) => { b.ariaChecked = n === i; }); one('select', tr).value = o.state; return tr; });
+  if (next.length !== shown.length || next.some((tr, i) => tr !== shown[i])) {
+    shown = next; body.replaceChildren(...next);
+    if (held !== document.activeElement && held.isConnected) { held.focus({ preventScroll: true }); if (keys) held.scrollIntoView({ block: 'nearest' }); }
+    const now = next.map((tr) => tr.offsetTop);
+    if (!still() && started) {
+      let moved = false;
+      next.forEach((tr, i) => { if (!was.has(tr)) tr.animate({ opacity: [0, 1] }, { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' }); else if (was.get(tr) !== now[i]) { moved = true; tr.animate({ translate: [`0 ${was.get(tr) - now[i]}px`, '0 0'] }, spring); } });
+      if (moved) count();
+    }
+    light(on?.isConnected ? on : null);
+  }
+  started = true;
+  $('none').hidden = next.length > 0; $('none').textContent = next.length ? '' : 'No orders found. Try another word or state.';
 };
 
-let toastTimer;
-const toast = (text) => { const t = $('toast'); t.textContent = text; if (!calm.matches) t.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' }); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.textContent = '', 4000); };
+const sort = (k, d) => { by = k; down = d; draw(); };
+$('find').oninput = $('state').onchange = draw;
+filter.onchange = (e) => { $('state').value = e.target.value; draw(); };
+$('head').onclick = (e) => { const k = e.target.closest('button')?.dataset.by; if (k) sort(k, by === k ? !down : true); };
+$('by').onchange = (e) => sort(e.target.value, true); $('dir').onclick = () => sort(by, !down);
 
-const draw = () => { const n = numbers(); number('n-orders', n.orders, n.orders); number('n-waiting', n.waiting, n.waiting); number('n-sales', n.sales, money(n.sales)); drawBars(); drawList(); };
-$('find').oninput = drawList;
-$('state').onchange = (e) => { state = e.target.value; place([$('state')], true); drawList(); };
-$('by').onchange = (e) => sort(e.target.value, true); $('way').onclick = () => sort(by, !down);
-$('all').onclick = () => { $('find').value = state = ''; $('state').querySelector('input').checked = true; place([$('state')], true); drawList(); $('find').focus(); };
-$('list').onchange = (e) => { const id = +e.target.closest('tr').dataset.id, to = e.target.value; setState(id, to); if (!rows.get(id).tr.isConnected) toast(`Order ${id} is now ${to.toLowerCase()}`); };
-state = $('state').querySelector(':checked').value;
-drawHead(); changed(draw); place([$('state'), ...[...rows.values()].map((r) => r.seg)]);
+// Changing a state. If the filter takes the row away, the focus goes to the next one.
+const toast = one('.toast'); let timer;
+const say = (text) => { toast.textContent = text; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 4000); };
+const change = (tr, state) => {
+  const i = shown.indexOf(tr), had = tr.contains(document.activeElement), id = +tr.dataset.id; setState(id, state); say(`Order ${id} is now ${state.toLowerCase()}`);
+  if (had && !tr.isConnected) (shown.length ? control(shown[Math.min(i, shown.length - 1)]) : [one(':checked', filter), $('state')].find((el) => el.checkVisibility())).focus();
+};
+body.onchange = (e) => change(e.target.closest('tr'), e.target.value);
+body.onclick = (e) => { const b = e.target.closest('.choice'); if (b && b.ariaChecked !== 'true') change(b.closest('tr'), b.dataset.state); };
+body.onkeydown = (e) => { // arrows only move here: Enter or Space chooses
+  const b = e.target.closest('.choice'); if (!b || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tr = b.closest('tr'), all = [...tr.querySelectorAll('.choice')], i = all.indexOf(b), ahead = getComputedStyle(b).direction === 'rtl' ? -1 : 1;
+  const side = { ArrowRight: i + ahead, ArrowLeft: i - ahead, Home: 0, End: all.length - 1 }[e.key], row = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (side === undefined && !row) return; e.preventDefault();
+  if (row) { const to = shown[shown.indexOf(tr) + row]; if (to) control(to).focus(); return; }
+  const to = (side + all.length) % all.length; choose(tr, to); all[to].focus();
+};
+body.addEventListener('focusout', (e) => { const tr = e.target.closest('tr'); if (!tr.contains(e.relatedTarget)) choose(tr, STATES.indexOf(one('select', tr).value)); });
+changed(draw);
 
-// Another shape: parts glide to their new place. Scroll place and focus stay.
-const parts = [...document.querySelectorAll('[data-part]')], page = document.querySelector('.page'), ease = (v) => parseFloat(v) || 0;
-const spot = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width }; };
-const shape = () => getComputedStyle($('table')).display + getComputedStyle(document.querySelector('.top')).gridTemplateColumns.split(' ').length + getComputedStyle(document.querySelector('main')).gridTemplateColumns.split(' ').length;
-let last = new Map(), form = shape(), anchor = null, lastFocus = null, width = page.clientWidth;
-const remember = () => { if (page.clientWidth !== width || parts.some((p) => gliding(p).length)) return; const tr = scrollY > 0 && [...$('list').children].find((r) => { const b = r.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }); anchor = tr ? { tr, top: tr.getBoundingClientRect().top } : null; };
-addEventListener('scrollend', remember);
-addEventListener('focusin', (e) => lastFocus = e.target); addEventListener('focusout', (e) => { if (e.target.getClientRects().length) lastFocus = null; });
+// When the shape changes, parts glide to their new place. Small steps, such as a slow drag, are followed directly.
+const main = one('main'), parts = [...document.querySelectorAll('h1,.stats,.chart,.orders>h2,.find,.filter,.by,.list')];
+const places = () => { const o = main.getBoundingClientRect(); return parts.map((el) => { const r = el.getBoundingClientRect(), [x, y] = shift(el); return { x: r.x - o.x - x, y: r.y - o.y - y, w: r.width, tx: x, ty: y }; }); };
+let last, kept; document.addEventListener('focusin', (e) => { kept = e.target; });
 new ResizeObserver(() => {
-  const f = shape(), turned = f !== form, off = new Map();
-  for (const p of parts) { const a = gliding(p); if (a.length) { const [x, y] = getComputedStyle(p).translate.split(' ').map(ease); off.set(p, [x || 0, y || 0]); a.forEach((g) => g.cancel()); } }
-  if (page.clientWidth !== width) { width = page.clientWidth; if (anchor?.tr.isConnected) scrollBy({ top: anchor.tr.getBoundingClientRect().top - anchor.top, behavior: 'instant' }); }
-  if (turned) {
-    form = f;
-    if (lastFocus && !lastFocus.getClientRects().length) { if ($('head').contains(lastFocus)) $('by').focus({ preventScroll: true }); else if (lastFocus.closest('.sorting')) heads.find((h) => h.k === by).b.focus({ preventScroll: true }); }
+  const now = places();
+  if (last && !still()) {
+    let moved = false;
+    parts.forEach((el, i) => {
+      const a = last[i], b = now[i]; if (!a.w || !b.w) return;
+      if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 24 && Math.abs(a.w - b.w) < 48) return; moved = true;
+      const wider = b.w > a.w && !el.matches('.list'), rtl = getComputedStyle(el).direction === 'rtl', cut = `${b.w - a.w}px`;
+      el.animate({ translate: [`${a.x - b.x + b.tx}px ${a.y - b.y + b.ty}px`, '0 0'], ...(wider && { clipPath: [`inset(-8px ${rtl ? -8 + 'px' : cut} -8px ${rtl ? cut : -8 + 'px'} round 26px)`, 'inset(-8px round 26px)'] }) }, spring);
+    });
+    if (moved) count();
   }
-  const now = new Map(parts.map((p) => [p, spot(p)]));
-  for (const p of parts) {
-    const a = last.get(p), b = now.get(p), o = off.get(p); if (!a || !(turned || o)) continue;
-    const x = a.x - b.x + (o?.[0] || 0), y = Math.max(-innerHeight, Math.min(innerHeight, a.y - b.y + (o?.[1] || 0))), wider = Math.max(0, b.w - a.w);
-    glide(p, { translate: [`${x}px ${y}px`, '0 0'], clipPath: [`inset(-24px ${wider - 24}px -24px -24px)`, 'inset(-24px)'] });
+  last = now; if (on) light(on);
+  // A control that changed its form hands the focus to its other form
+  if (kept?.isConnected && !kept.checkVisibility() && (document.activeElement === document.body || document.activeElement === kept)) {
+    const tr = kept.closest('#list tr'); (tr ? control(tr) : kept.closest('.filter') ? [one(':checked', filter), $('state')].find((el) => el.checkVisibility()) : kept.closest('#head') ? $('by') : one(`#head [data-by=${by}]`))?.focus({ preventScroll: true });
   }
-  last = now; if (marked) { mark(marked); $('mark').classList.remove('move'); }
-}).observe(page);
-
-// The font: new widths once it is there, weight only where it can't load
-document.fonts.load("620 1em 'Google Sans Flex'").then((f) => { root.classList.toggle('nofont', !f.length); place([...document.querySelectorAll('.seg')]); if (marked) mark(marked); }, () => root.classList.add('nofont'));
+}).observe(main);
 </script>
 </body>
 </html>
