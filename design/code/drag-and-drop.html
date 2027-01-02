@@ -83,3 +83,4 @@ body.st{min-height:100vh;padding:var(--s4);display:flex;flex-direction:column;ga
   list.ondragover = (e) => { e.preventDefault(); const r = e.target.closest(".st-row"); if (r && r !== held) r[r.compareDocumentPosition(held) & 4 ? "before" : "after"](held); };
   list.ondragend = ends;
 </script>
+<script type="module">import { sounds } from "https://getstretch.ethembeldagli.dev/sound.js"; sounds(); // sound and vibration</script>

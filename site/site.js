@@ -146,7 +146,7 @@ const start = location.hash.slice(1); open(Object.hasOwn(toys, start) ? start : 
   cut.onpointerup = cut.onpointercancel = cut.onlostpointercapture = () => { from = null; box.classList.remove('is-drag'); if (at < 6) to(0); if (at > 94) to(100); };
   cut.onkeydown = (e) => { const d = { ArrowLeft: at - 10, ArrowRight: at + 10, Home: 0, End: 100 }[e.key]; if (d === undefined) return; e.preventDefault(); e.stopPropagation(); to(d); };
   // which app is shown; each keeps its own data
-  const apps = $('#apps'), MADE = { '': 'Redesigned by Claude, which also helped make Stretch.', other: 'Redesigned by a fresh AI that got the plain app and the Stretch prompt, with the guides it links to.' };
+  const apps = $('#apps'), MADE = { '': 'Redesigned by Claude, which also helped make Stretch.', other: 'Redesigned by a fresh AI that got the plain app and the Stretch prompt, with the guides it links to. Sound was added later.' };
   const pick = (b) => { const p = 'example/' + b.dataset.app; for (const o of apps.querySelectorAll('button')) o === b ? o.setAttribute('aria-current', 'true') : o.removeAttribute('aria-current'); for (const [pane, file] of [[old, 'before.html'], [now, 'after.html']]) { pane.firstChild.contentWindow.location.replace(p + file); $('#alone-' + file.slice(0, -5)).href = p + file; } $('#by').textContent = MADE[b.dataset.app] ?? MADE.other; };
   apps.onclick = (e) => { const b = e.target.closest('button'); if (b && !b.hasAttribute('aria-current')) pick(b); }; $('#by').textContent = MADE[''];
   // the fresh AI's apps only know the system's dark or light, so the page's own choice is passed in from here

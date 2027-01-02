@@ -324,5 +324,6 @@ document.fonts.load('700 1em "Google Sans Flex"').catch(() => []).then((f) => {
   if (matchMedia('(hover:none)').matches) { waves.push({ x: 0, y: 0, at: 0 }); wake(); }
 });
 </script>
+<script type="module">import { sounds } from '../../sound.js'; sounds(); /* added later: Stretch's sounds */</script>
 </body>
 </html>

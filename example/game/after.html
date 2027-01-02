@@ -387,5 +387,6 @@ places = measure(); addEventListener('resize', reshape);
 document.fonts.ready.then(() => { root.classList.toggle('plainfont', ![...document.fonts].some((f) => f.status === 'loaded')); places = measure(); if (!matchMedia('(hover:hover)').matches) { wave = { from: 0 }; play(); } });
 watch(); listen();
 </script>
+<script type="module">import { sounds } from '../../sound.js'; sounds(); /* added later: Stretch's sounds */</script>
 </body>
 </html>

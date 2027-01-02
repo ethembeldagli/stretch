@@ -18,7 +18,9 @@ export function watch() { // looks at half a second of frames while something mo
   requestAnimationFrame(look);
 }
 
+let heard = false;
 export function init(root = document) {
+  if (!heard) { heard = true; if (page.dataset.sound !== 'off') import('./sound.js').then((m) => m.sounds()).catch(() => {}); } // sound is on unless the page says data-sound="off"
   each(root, '.st-seg,.st-tabs', pill);
   each(root, '.st-rows', glide);
   each(root, '.st-step', stepper);

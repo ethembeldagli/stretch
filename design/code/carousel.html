@@ -78,3 +78,4 @@ body.st{min-height:100vh;padding:var(--s4);display:flex;flex-direction:column;ga
 <script>
   for (const b of document.querySelectorAll("[data-by]")) b.onclick = () => track.scrollBy({ left: b.dataset.by * track.firstElementChild.offsetWidth, behavior: "smooth" });
 </script>
+<script type="module">import { sounds } from "https://getstretch.ethembeldagli.dev/sound.js"; sounds(); // sound and vibration</script>

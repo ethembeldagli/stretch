@@ -110,10 +110,10 @@ The website at [getstretch.ethembeldagli.dev](https://getstretch.ethembeldagli.d
 
 
 ### Sound
-`sound.js` adds soft sounds and a light touch on phones to everything above, without audio files. They are off until someone turns them on.
+`sound.js` adds soft sounds to everything above, with vibration on phones and rumble on controllers. No audio files. It is on by default: `init()` starts it. Give people a switch to turn it off, and put `data-sound="off"` on `<html>` if you don't want it at all.
 ```js
 import { sounds, play } from './sound.js';
-sounds();                                    // what the person chose last time
+mySwitch.checked = sounds();                 // what the person chose last time, or on
 mySwitch.onchange = () => sounds(mySwitch.checked);
 play('done');                                // when something worked
 ```

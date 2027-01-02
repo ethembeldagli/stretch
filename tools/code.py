@@ -84,6 +84,7 @@ for f in sorted(glob.glob('tools/parts/*.html')):
     if m := re.match(r'<style>\n?(.*?)\n?</style>\n?', markup, re.S): own, markup = m[1] + '\n', markup[m.end():]
     chosen = pick(rules, used)
     css = text(frames(chosen, text(chosen)))
+    if 'stretch.js' not in re.sub(r'<!--.*?-->', '', markup, flags=re.S): markup = markup.rstrip('\n') + '''\n<script type="module">import { sounds } from "https://getstretch.ethembeldagli.dev/sound.js"; sounds(); // sound and vibration</script>'''
     about = 'one whole screen showing how parts fit together. Guide: design/parts.md' if name == 'screen' else f'exact code for {name.replace("-", " ")}. Guide: parts/{name}.md'
     write(f'design/code/{name}.html', f'''<!DOCTYPE html>
 <!-- Stretch: {about}. Made by tools/code.py, don't edit. -->
