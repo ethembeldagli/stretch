@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Plant shop, after</title>
+<meta name="description" content="Pick plants by the light they need, and check out.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@80..140,450..850&display=swap">
+<style>
+/* Stretch: roles. The accent group is the shop's own blue. */
+:root{color-scheme:light dark;
+--bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;--text:#111214;--soft:#5a606a;
+--accent:#0d6efd;--accent-hi:#0b5ed7;--accent-small:#0d6efd;--accent-text:#0b5ed7;--on-accent:#fff;--bad:#c0281c;
+--out:cubic-bezier(.22,1,.36,1);--spring:var(--out);--move:500ms;--tint:200ms}
+@media (prefers-color-scheme:dark){:root{
+--bg:#111214;--raise:#1b1d20;--raise-hi:#25282c;--well:#08090a;--line:#33373d;--edge:#6f757f;--text:#f5f6f7;--soft:#9a9fa8;
+--accent-hi:#3d8bfd;--accent-text:#6ea8fe;--bad:#ff6b5e}}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.069,.23,.431,.631,.806,.941,1.035,1.091,1.115,1.115,1.101,1.079,1.055,1.033,1.015,1.001,.992,.988,.986,.987,.989,.992,.995,.997,.999,1,1.001,1.002,1.002,1)}}
+
+/* Base */
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:450 1rem/1.5 "Google Sans Flex",system-ui,sans-serif;font-stretch:100%;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0;border:0;font:inherit}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+h2:focus-visible{outline:none}
+svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.small{font-size:.875rem;color:var(--soft)}
+b{font-weight:600}
+.small b{color:var(--text)}
+
+/* Layout: one column, then the cart beside the list */
+main{overflow-x:clip;max-width:104rem;margin:auto;padding:24px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.shop{display:grid;gap:48px;min-width:0}
+.shop>*{min-width:0}
+.pick{display:grid;gap:16px;align-content:start}
+.pay{display:grid;gap:16px;margin-top:16px}
+@media (min-width:52rem){
+main{padding-inline:32px}
+.shop{grid-template-columns:minmax(0,1fr) minmax(20rem,24rem);align-items:start}
+aside{position:sticky;top:min(24px,calc(100vh - var(--tall,0px)))}
+}
+@media (min-width:52rem) and (min-height:20rem){
+.pay{will-change:transform;position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0 -12px;padding:8px 12px 16px}
+}
+
+/* The name */
+h1{font-size:clamp(3rem,min(11vw,22vh),9.5rem);font-weight:700;font-stretch:106%;line-height:.9;letter-spacing:-.035em;margin:0 0 8px -.05em;overflow-wrap:normal;cursor:default;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+h2{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:680;font-stretch:98%;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+
+/* Segmented control */
+legend{font-weight:600;line-height:1.25;margin-bottom:8px}
+.seg{position:relative;display:flex;flex-wrap:wrap;max-width:28rem;padding-inline:5px;background:var(--well);border-radius:18px}
+.seg label{position:relative;flex:1 1 auto;min-height:52px;display:grid;place-items:center;padding-inline:8px;font-weight:600;line-height:1.25;cursor:pointer;border-radius:13px;transition:color var(--tint)}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg label:has(:checked){color:var(--on-accent)}
+.seg label:has(:focus-visible){outline:3px solid var(--text);outline-offset:3px}
+.pill{position:absolute;left:0;top:0;border-radius:13px;background:var(--accent-small);transition:transform var(--move) var(--spring),width var(--move) var(--spring),height var(--move) var(--spring)}
+
+/* Rows, with one highlight that moves */
+.rows{position:relative;margin-inline:-12px}
+.hl{position:absolute;left:0;top:0;border-radius:26px;background:var(--raise);opacity:0;pointer-events:none;transition:transform var(--move) var(--spring),width var(--move) var(--spring),height var(--move) var(--spring),opacity var(--tint)}
+.hl.on{opacity:1}
+.hl.jump{transition:opacity var(--tint)}
+li{position:relative;container-type:inline-size}
+.row{min-height:88px;padding:12px;display:grid;gap:12px 16px;align-items:center}
+/* The wide copy holds the room, so the row never changes size */
+h3{display:grid;font-size:1.375rem;font-weight:620;line-height:1.25;letter-spacing:-.012em}
+h3 span,h3::after{grid-area:1/1}
+h3::after{content:attr(data-t);content:attr(data-t)/"";visibility:hidden;font-stretch:116%}
+h3 span{transition:font-stretch var(--move) var(--spring)}
+li.at h3 span{font-stretch:116%}
+#cart .row{gap:8px 16px}
+.act{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between}
+@container (min-width:34rem){.row{grid-template-columns:minmax(0,1fr) auto}.act{flex-wrap:nowrap}}
+@media (min-width:86rem){#list ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.top .small{grid-column:1/-1}
+
+/* Buttons */
+.btn{min-height:52px;padding:8px 20px;border:0;border-radius:18px;background:var(--raise);font-weight:600;line-height:1.25;cursor:pointer;transition:background-color var(--tint),color var(--tint),scale var(--move) var(--spring)}
+.btn:hover{background:var(--raise-hi)}
+li.at .btn{background:var(--raise-hi)}
+li.at .btn:not(.bad,[aria-disabled=true]):hover{background:var(--line)}
+.bad{color:var(--bad)}
+[aria-disabled=true]{color:var(--soft);cursor:default}
+.btn:active:not([aria-disabled=true]),.big:active:not([aria-disabled=true]),.go:active{scale:.965;transition-duration:120ms}
+
+/* How many */
+.step{display:flex;height:max(52px,2.5rem);border-radius:18px;background:var(--well);border:1px solid var(--edge);transition:border-color var(--tint)}
+.step button{position:relative;width:48px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:17px}
+.step button::before{content:"";position:absolute;inset:4px;border-radius:13px;transition:background-color var(--tint),scale var(--move) var(--spring)}
+.step button:not([aria-disabled=true]):hover::before{background:var(--raise-hi)}
+.step button:not([aria-disabled=true]):active::before{background:var(--raise-hi);scale:.965;transition-duration:120ms}
+.step svg{position:relative}
+.step button:focus-visible{z-index:1}
+.num{position:relative;width:max(44px,2.5em);display:grid;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.num input{width:100%;height:100%;padding:0;border:0;background:none;text-align:center;color:transparent;appearance:textfield;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{appearance:none;margin:0}
+.num input:focus{color:var(--text)}
+.num input:focus~.roll{visibility:hidden}
+.num .roll{position:absolute;inset:0;place-content:center;pointer-events:none}
+.step:has(input:focus){border-color:var(--accent-text)}
+.step:has(input:focus-visible){outline:3px solid var(--text);outline-offset:3px}
+.num input:focus-visible{outline:none}
+/* A value that steps */
+.roll{display:grid;white-space:nowrap;overflow:clip;text-align:end;font-variant-numeric:tabular-nums}
+.num .roll{text-align:center}
+.roll span{grid-area:1/1}
+
+/* Total and the big action */
+.total b{font-weight:inherit}
+.total{display:flex;justify-content:space-between;gap:16px;font-size:1.375rem;font-weight:620;line-height:1.25;letter-spacing:-.012em}
+.big{width:100%;min-height:88px;padding:16px 24px;border:0;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:start;background:var(--accent);color:var(--on-accent);font-size:1.375rem;font-weight:620;line-height:1.25;cursor:pointer;transition:background-color var(--tint),color var(--tint),scale var(--move) var(--spring)}
+.big span{transition:font-stretch var(--move) var(--spring)}
+.big[aria-disabled=true]{background:var(--raise);color:var(--soft);cursor:default}
+.big:not([aria-disabled=true]):hover{background:var(--accent-hi)}
+.big:not([aria-disabled=true]):is(:hover,:focus-visible,:active) span{font-stretch:130%}
+[dir=rtl] .big svg{scale:-1 1}
+#done:empty{display:none}
+#done:not(:empty){animation:rise 600ms var(--out) both}
+
+/* One column: the way to the cart while it is out of sight */
+.go{position:fixed;inset-inline:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:3;min-height:52px;padding:8px 20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--accent-small);color:var(--on-accent);font-weight:600;line-height:1.25;text-decoration:none;visibility:hidden;opacity:0;translate:0 24px;transition:translate var(--move) var(--spring),opacity var(--tint),visibility var(--tint),scale var(--move) var(--spring)}
+@media (max-width:51.99rem){.go.on{visibility:visible;opacity:1;translate:0 0}html:has(.go.on){scroll-padding-bottom:84px}}
+
+/* Arrive */
+@keyframes rise{from{opacity:0;translate:0 24px}}
+.in{animation:rise 600ms var(--out) calc(var(--i,0)*55ms) backwards}
+
+/* Without the font, weight does it. On a weak device, widths stay put. */
+.nofont :is(li.at h3 span,h3::after){font-weight:750}
+.nofont .big:is(:hover,:focus-visible) span{font-weight:800}
+.light :is(h3,.big) span{transition:none;font-stretch:100%!important}
+@media (prefers-reduced-motion:reduce){:root{--move:0s;--tint:0s}*,::before,::after{animation:none!important;transition-duration:0s!important}.btn,.big,.go,.step button::before{scale:1!important}}
+@media (forced-colors:active){.num .roll{display:none}.num input{color:FieldText}.pill{background:Highlight;forced-color-adjust:none}.btn,.big,.go{border:1px solid}.hl{border:1px solid}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="in" aria-label="Plant Shop">Plant Shop</h1>
+<div class="shop">
+<section class="pick" aria-label="Plants">
+<fieldset class="in" style="--i:1" id="light" data-g><legend>Light</legend>
+<div class="seg"><i class="pill"></i><label><input type="radio" name="light" value="" checked>All plants</label><label><input type="radio" name="light" value="Any">Any</label><label><input type="radio" name="light" value="Bright">Bright</label><label><input type="radio" name="light" value="Shade">Shade</label></div></fieldset>
+<div class="rows" id="list"><i class="hl"></i><ul></ul></div>
+<noscript>This shop needs JavaScript. Turn it on in your browser and load the page again.</noscript>
+</section>
+<aside class="in" style="--i:8" aria-labelledby="cart-title">
+<h2 id="cart-title" tabindex="-1" data-g>Cart</h2>
+<div class="rows" id="cart"><i class="hl"></i><ul></ul></div>
+<p id="empty">Your cart is empty.</p>
+<div class="pay" data-g>
+<p class="total">Total <b class="roll" id="total"></b></p>
+<button class="big" id="order" type="button"><span>Checkout</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p id="done" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<a class="go" href="#cart-title"><span></span><b class="roll"></b></a>
+<p class="said" role="status"></p>
+<script type="module">
+import { PLANTS, money, list, count, setCount, cart, total, order, changed } from './plants.js';
+const $ = (id) => document.getElementById(id), one = (q, el = document) => el.querySelector(q);
+const root = document.documentElement, main = one('main'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const spring = getComputedStyle(root).getPropertyValue('--spring').trim(), easing = spring.startsWith('linear') ? spring : 'cubic-bezier(.22,1,.36,1)';
+const quiet = () => still.matches;
+if (navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) root.classList.add('light');
+
+/* Parts glide to their new place. Places are kept relative to the part around them, so scrolling doesn't count. */
+const flying = new Map(); let last = new Map();
+const now = () => {
+  const home = main.getBoundingClientRect(), rects = new Map(), places = new Map();
+  for (const el of main.querySelectorAll('[data-g]')) { const r = el.getBoundingClientRect(); if (r.width) rects.set(el, r); }
+  for (const [el, r] of rects) { const p = rects.get(el.parentElement.closest('[data-g]')) || home; places.set(el, { x: r.left - p.left, y: r.top - p.top, w: r.width }); }
+  return places;
+};
+const land = () => { for (const a of flying.values()) a.cancel(); flying.clear(); };
+const fly = (from) => {
+  land(); const to = last = now();
+  if (quiet() || root.classList.contains('light')) return;
+  for (const [el, b] of to) {
+    const a = from.get(el); if (!a) continue;
+    const x = a.x - b.x, y = a.y - b.y, wider = b.w - a.w > 1 && !el.matches('li');
+    if (Math.abs(x) < 1 && Math.abs(y) < 1 && !wider) continue;
+    const start = { transform: `translate(${x}px,${y}px)` }, end = { transform: 'none' };
+    if (wider) { start.clipPath = `inset(-8px ${b.w - a.w}px -8px -8px)`; end.clipPath = 'inset(-8px -8px -8px -8px)'; }
+    const move = el.animate([start, end], { duration: 500, easing }); flying.set(el, move);
+    move.onfinish = () => { if (flying.get(el) === move) flying.delete(el); };
+  }
+};
+
+/* A value slides out the way it changes, the new one slides in */
+const roll = (box, text, n) => {
+  const old = box.lastElementChild, was = +box.dataset.n; if (old?.textContent === text) return;
+  box.dataset.n = n; const next = document.createElement('span'); next.textContent = text; box.replaceChildren(...(old ? [old, next] : [next]));
+  if (!old) return; if (quiet()) return old.remove();
+  const d = n > was ? 100 : -100; old.ariaHidden = 'true';
+  next.animate([{ transform: `translateY(${d}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing });
+  old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-d}%)`, opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => old.remove();
+};
+
+/* One highlight for both lists: it follows the pointer, or else the focus */
+let at = null;
+const light = (li) => {
+  if (at !== li) { at?.classList.remove('at'); li?.classList.add('at'); }
+  const box = li?.closest('.rows');
+  for (const rows of document.querySelectorAll('.rows')) {
+    const hl = one('.hl', rows), on = rows === box;
+    if (on) {
+      if (!hl.classList.contains('on')) { hl.classList.add('jump'); place(hl, li); hl.offsetWidth; hl.classList.remove('jump'); } else place(hl, li);
+    }
+    hl.classList.toggle('on', on);
+  }
+  at = li;
+};
+const place = (el, over, inset = 0) => { const x = over.offsetLeft, y = over.offsetTop + inset, w = over.offsetWidth, h = over.offsetHeight - 2 * inset; el.style.cssText = `transform:translate(${x}px,${y}px);width:${w}px;height:${h}px`; };
+const focused = () => document.activeElement?.closest('.rows li') || null;
+main.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') light(e.target.closest('.rows li') || focused()); });
+main.addEventListener('pointerleave', () => light(focused()));
+main.addEventListener('pointerdown', (e) => light(e.target.closest('.rows li') || focused()));
+document.addEventListener('focusin', () => light(focused()));
+
+/* The plants: made once, then only what changed changes */
+const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const make = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild; };
+const shelf = new Map(PLANTS.map((p, i) => [p.id, make(`<li class="in" style="--i:${i + 2}" data-g><div class="row"><div><h3 data-t="${p.name}"><span>${p.name}</span></h3><p class="small"><b>${money(p.price)}</b>, light: ${p.light}, ${p.stock ? p.stock + ' in stock' : '<b>out of stock</b>'}</p><p class="small">${p.note}</p></div><div class="act" data-g><button class="btn" type="button" data-add="${p.id}" aria-label="Add to cart: ${p.name}">Add to cart</button></div></div></li>`)]));
+const basket = new Map();
+const line = (p) => make(`<li class="in" data-g><div class="row"><div class="top"><h3 data-t="${p.name}"><span>${p.name}</span></h3><b class="roll" data-price></b><p class="small">${money(p.price)} each, ${p.stock} in stock</p></div><div class="act" data-g><div class="step" role="group" aria-label="How many ${p.name}"><button type="button" data-less="${p.id}" aria-label="One less ${p.name}">${icon('M6 12h12')}</button><div class="num"><input type="number" min="1" max="${p.stock}" data-count="${p.id}" aria-label="How many ${p.name}"><span class="roll" aria-hidden="true"></span></div><button type="button" data-more="${p.id}" aria-label="One more ${p.name}">${icon('M6 12h12M12 6v12')}</button></div><button class="btn bad" type="button" data-remove="${p.id}" aria-label="Remove ${p.name}">Remove</button></div></div></li>`);
+const off = (b, yes) => b.setAttribute('aria-disabled', yes), dead = (b) => b.ariaDisabled === 'true' || b.getAttribute('aria-disabled') === 'true';
+
+const pill = one('.pill'), picked = () => one('#light input:checked');
+const slide = () => place(pill, picked().parentElement, 5);
+const fill = () => { const ids = new Set(list(picked().value).map((p) => p.id)), ul = one('#list ul'); ul.replaceChildren(...[...shelf].filter(([id]) => ids.has(id)).map(([, li]) => li)); };
+const draw = () => {
+  const from = now(), items = cart(), ids = new Set(items.map((p) => p.id)), ul = one('#cart ul');
+  for (const [id, li] of shelf) { const p = PLANTS.find((x) => x.id === id); off(one('button', li), count(id) >= p.stock); }
+  for (const [id, li] of basket) if (!ids.has(id)) {
+    if (li.contains(document.activeElement)) (one('[data-remove]', li.nextElementSibling || li.previousElementSibling || li) ?? $('cart-title')).focus({ preventScroll: true });
+    if (li.contains(document.activeElement)) $('cart-title').focus({ preventScroll: true });
+    if (at === li) at = null; li.remove(); basket.delete(id);
+  }
+  items.forEach((p, i) => {
+    let li = basket.get(p.id); if (!li) basket.set(p.id, li = line(p));
+    if (ul.children[i] !== li) ul.insertBefore(li, ul.children[i] || null);
+    const input = one('input', li); if (!input.dataset.typing) input.value = p.count;
+    roll(one('.num .roll', li), '' + p.count, p.count); roll(one('[data-price]', li), money(p.price * p.count), p.count);
+    off(one('[data-less]', li), p.count <= 1); off(one('[data-more]', li), p.count >= p.stock);
+  });
+  const n = items.reduce((sum, p) => sum + p.count, 0);
+  $('empty').hidden = n > 0; off($('order'), !n); roll($('total'), money(total()), total());
+  one('.go span').textContent = `Go to cart, ${n} ${n === 1 ? 'plant' : 'plants'}`; roll(one('.go .roll'), money(total()), total());
+  go(); fly(from); light(at?.isConnected ? at : focused());
+};
+const say = (id) => { one('.said').textContent = `${PLANTS.find((p) => p.id === id).name}, ${count(id)} in your cart`; };
+const more = (id, n) => { $('done').textContent = ''; setCount(id, count(id) + n); say(id); };
+
+$('light').onchange = () => { const from = now(); fill(); slide(); fly(from); light(at?.isConnected ? at : null); };
+$('list').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b && !dead(b)) more(b.dataset.add, 1); };
+$('cart').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b || dead(b)) return; const d = b.dataset;
+  if (d.remove) setCount(d.remove, 0); else more(d.less || d.more, d.less ? -1 : 1);
+};
+$('cart').oninput = (e) => { e.target.dataset.typing = 1; };
+$('cart').onchange = (e) => { delete e.target.dataset.typing; setCount(e.target.dataset.count, Math.round(+e.target.value) || 1); };
+$('cart').addEventListener('focusout', (e) => { const d = e.target.dataset; if (d.typing) { delete d.typing; e.target.value = count(d.count); } });
+$('order').onclick = () => { if (dead($('order'))) return; order(); $('done').textContent = 'Thank you. This is an example, so nothing was ordered.'; };
+
+/* The way to the cart, while the cart is out of sight */
+let seen = true; const go = () => one('.go').classList.toggle('on', !seen && basket.size > 0);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { rootMargin: '0px 0px -72px 0px' }).observe(one('aside'));
+one('.go').onclick = (e) => { e.preventDefault(); $('cart-title').scrollIntoView(); $('cart-title').focus({ preventScroll: true }); };
+
+/* When the shape changes, parts glide. Slow dragging is followed directly. */
+const shape = () => [innerWidth >= 16 * 52, ...[...document.querySelectorAll('.row')].map((r) => getComputedStyle(r).gridTemplateColumns.split(' ').length), one('#list ul').offsetWidth && getComputedStyle(one('#list ul')).gridTemplateColumns.split(' ').length].join();
+let was;
+const settle = () => { for (const el of [pill, ...document.querySelectorAll('.hl')]) { el.style.transition = 'none'; } slide(); light(at); pill.offsetWidth; for (const el of [pill, ...document.querySelectorAll('.hl')]) el.style.transition = ''; };
+const resized = () => {
+  const is = shape();
+  if (is !== was) { const from = new Map(last); for (const [el] of flying) { const a = from.get(el), m = new DOMMatrix(getComputedStyle(el).transform); if (a) from.set(el, { ...a, x: a.x + m.e, y: a.y + m.f }); } was = is; fly(from); }
+  else if (!flying.size) last = now();
+  settle(); measure();
+};
+
+/* The name: letters near the pointer get wider and bolder, the others make room */
+const h1 = one('h1'); let letters, waves = [], finger = null, ticking = 0, late = 0;
+h1.innerHTML = h1.textContent.split(' ').map((w) => `<span aria-hidden="true">${[...w].map((c) => `<span>${c}</span>`).join('')}</span>`).join(' ');
+const measure = () => { if (!ticking) letters = [...h1.querySelectorAll('span span')].map((el) => { const r = el.getBoundingClientRect(), h = h1.getBoundingClientRect(); return { el, x: r.left - h.left + r.width / 2, y: r.top - h.top + r.height / 2, w: r.width, v: 0, s: 0 }; }); };
+const step = (t) => {
+  const dt = Math.min(.032, (t - ticking) / 1000 || .016), size = parseFloat(getComputedStyle(h1).fontSize); ticking = t;
+  late = dt > .03 ? late + 1 : 0; if (late > 20) { root.classList.add('light'); rest(); return; }
+  waves = waves.filter((w) => (w.at += dt * size * 9) < h1.offsetWidth + size * 2);
+  let sum = 0, width = 0, busy = waves.length > 0;
+  for (const l of letters) {
+    const near = (p, r = 0) => Math.exp(-(((Math.hypot(l.x - p.x, (l.y - p.y) * .6) - r) / (size * .7)) ** 2));
+    l.to = Math.max(finger ? near(finger) : 0, ...waves.map((w) => near(w, w.at))); sum += l.to * l.w; width += l.w;
+  }
+  for (const l of letters) {
+    const to = l.to - sum / width; for (let i = 0; i < 2; i++) { l.s += ((to - l.v) * 574 - l.s * 27) * dt / 2; l.v += l.s * dt / 2; }
+    if (Math.abs(to - l.v) > .004 || Math.abs(l.s) > .02) busy = true;
+  }
+  for (const l of letters) l.el.style.fontVariationSettings = `"wdth" ${(106 + 34 * l.v).toFixed(1)},"wght" ${(700 + 150 * l.v).toFixed(0)}`;
+  if (busy) requestAnimationFrame(step); else { ticking = 0; if (!finger) rest(); }
+};
+const rest = () => { ticking = 0; waves = []; for (const l of letters) { l.el.style.fontVariationSettings = ''; l.v = l.s = 0; } };
+const wake = () => { if (!ticking && letters && !quiet() && !root.classList.contains('light')) { ticking = performance.now(); requestAnimationFrame(step); } };
+const spot = (e) => { const r = h1.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+h1.onpointermove = (e) => { finger = spot(e); wake(); };
+h1.onpointerleave = h1.onpointercancel = () => { finger = null; wake(); };
+h1.onpointerup = (e) => { if (e.pointerType !== 'mouse') finger = null; };
+h1.onclick = (e) => { if (waves.length < 3) waves.push({ ...spot(e), at: 0 }); wake(); };
+
+fill(); changed(draw); was = shape(); settle();
+addEventListener('resize', resized); addEventListener('scrollend', () => { if (!flying.size) last = now(); });
+new ResizeObserver(() => root.style.setProperty('--tall', one('aside').offsetHeight + 'px')).observe(one('aside'));
+document.fonts.load('700 1em "Google Sans Flex"').catch(() => []).then((f) => {
+  root.classList.toggle('nofont', !f.length); last = now(); settle(); measure();
+  if (matchMedia('(hover:none)').matches) { waves.push({ x: 0, y: 0, at: 0 }); wake(); }
+});
+</script>
+</body>
+</html>

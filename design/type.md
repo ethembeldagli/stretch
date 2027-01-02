@@ -10,6 +10,7 @@ Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load 
 | Button, label | 1rem | 600 | 100 | 1.25 | 0 |
 | Small | 0.875rem | 450 | 100 | 1.5 | 0 |
 
-- Display is for a name or a landing page. A working screen starts with a Heading.
-- Sentence case everywhere. Left aligned. Lines of text at most 38rem wide.
+- Display is for a name or a landing page. A working screen starts with a Heading, and its sections with a Title. The big action's label and big numbers use Heading.
+- Sentence case everywhere, also for old text: "New Game" becomes "New game", the words stay. Left aligned. Lines of text at most 38rem wide.
+- At 200% text size, big type also stops at the width of the screen, such as `min(3rem, 25vw)`, so no word runs off.
 - Fixed-width digits only for numbers that line up in a column or change in place.

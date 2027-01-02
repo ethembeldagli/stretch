@@ -148,6 +148,18 @@ const start = location.hash.slice(1); open(Object.hasOwn(toys, start) ? start : 
   cut.onpointermove = (e) => { if (from !== null) to((e.clientX - from) / box.clientWidth * 100); };
   cut.onpointerup = cut.onpointercancel = cut.onlostpointercapture = () => { from = null; box.classList.remove('is-drag'); if (at < 6) to(0); if (at > 94) to(100); };
   cut.onkeydown = (e) => { const d = { ArrowLeft: at - 10, ArrowRight: at + 10, Home: 0, End: 100 }[e.key]; if (d === undefined) return; e.preventDefault(); e.stopPropagation(); to(d); };
+  // which app is shown; each keeps its own data
+  const apps = $('#apps'), MADE = { '': 'Redesigned by Claude, which also helped make Stretch.', other: 'Redesigned by a fresh AI that got the plain app and the Stretch prompt, with the guides it links to.' };
+  const pick = (b) => { const p = 'example/' + b.dataset.app; for (const o of apps.querySelectorAll('button')) o === b ? o.setAttribute('aria-current', 'true') : o.removeAttribute('aria-current'); for (const [pane, file] of [[old, 'before.html'], [now, 'after.html']]) { pane.firstChild.contentWindow.location.replace(p + file); $('#alone-' + file.slice(0, -5)).href = p + file; } $('#by').textContent = MADE[b.dataset.app] ?? MADE.other; };
+  apps.onclick = (e) => { const b = e.target.closest('button'); if (b && !b.hasAttribute('aria-current')) pick(b); }; $('#by').textContent = MADE[''];
+  // the fresh AI's apps only know the system's dark or light, so the page's own choice is passed in from here
+  const sun = matchMedia('(prefers-color-scheme:light)'), frame = now.firstChild, rules = new WeakMap();
+  const skin = () => {
+    const light = (document.documentElement.dataset.theme || (sun.matches ? 'light' : 'dark')) === 'light', doc = frame.contentDocument; if (!doc || !/example\/\w+\//.test(doc.URL)) return;
+    for (const sheet of doc.styleSheets) { let list; try { list = sheet.cssRules; } catch { continue; } for (const r of list) { if (!r.media) continue; const was = rules.get(r) ?? r.media.mediaText; if (!/prefers-color-scheme/.test(was)) continue; rules.set(r, was); r.media.mediaText = was.replace(/\(prefers-color-scheme:\s*(\w+)\)/g, (_, k) => (k === 'light') === light ? '(min-width:0)' : '(max-width:0)'); } }
+    for (const m of doc.querySelectorAll('meta[name=color-scheme]')) m.content = light ? 'light' : 'dark'; doc.documentElement.style.colorScheme = light ? 'light' : 'dark';
+  };
+  frame.addEventListener('load', skin); sun.addEventListener('change', skin); new MutationObserver(skin).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   new IntersectionObserver(([e], me) => { if (!e.isIntersecting) return; me.disconnect(); if (!still()) { go = springy([100], put); go(at); } }, { threshold: .45 }).observe(box); // it opens by itself, once
 }
 

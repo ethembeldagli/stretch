@@ -95,7 +95,7 @@ Ponytail decides how much code you write. This page decides how it looks. Everyt
 
 **Replacing the design of something that exists**, when I give you an app, a website, code or a screenshot:
 1. Look at all of it first. List the screens, the parts on them, and every state, such as empty, loading and error.
-2. Keep what it does. Features, text, links, data, settings, saved files and the names other code relies on stay the same. Only the look, the layout and the motion change. Ask before you remove or rename anything people use.
+2. Keep what it does. Features, text, links, data, settings, saved files and the names other code relies on stay the same. Only the look, the layout, the motion and the capitals change. An empty state, an error text or a short toast may be added; new features and settings may not, even if a guide suggests them. Ask before you remove or rename anything people use.
 3. Use the language I chose, and add no new dependency unless it is needed. Change the shared colours, type and spacing first, then the shared parts, then each screen.
 4. Match each old part to one from "Which part to use" by what it does, not by how it looked. A dropdown with three choices becomes a segmented control.
 5. Keep the brand: its name, its logo, and its main colour as the accent.
@@ -113,23 +113,25 @@ Use these roles and never a raw colour in a component.
 | Role | Dark | Light | Use |
 |---|---|---|---|
 | bg | #111214 | #f3f4f6 | The page |
-| raise | #1b1d20 | #ffffff | Cards, normal buttons, the highlighted row |
+| raise | #1b1d20 | #ffffff | Cards, normal buttons, the highlighted row (a button inside that row moves to raise-hi) |
 | raise-hi | #25282c | #e9ebef | Hover on raise, buttons on a card |
 | well | #08090a | #e2e5ea | Anything you put a value into: fields, tracks, segmented controls |
-| line | #33373d | #cdd2d9 | The chosen tab, quiet dividers |
+| line | #33373d | #cdd2d9 | The chosen tab (tabs change the page), a chosen part that repeats in every row, hover on raise-hi, quiet dividers |
 | edge | #6f757f | #7b818b | Outline of fields and switches |
 | text | #f5f6f7 | #111214 | Text |
 | soft | #9a9fa8 | #5a606a | Secondary text |
 | accent | #3d6fff | #2f62f5 | The one big action, slider fill, progress |
-| accent-hi | #5583ff | #2453dc | Hover on accent |
-| accent-small | #3566f6 | #2f62f5 | Accent behind normal size text: buttons, chosen segment, switch |
-| accent-text | #7c9dff | #2453dc | Links and focused field outline |
+| accent-hi | #5583ff | #2453dc | Hover on the big action only, where the label is large |
+| accent-small | #3566f6 | #2f62f5 | Accent behind normal size text: buttons, the chosen part of a segmented control (it sets a value), switch |
+| accent-text | #7c9dff | #2453dc | Links, outline of a focused field |
 | on-accent | #ffffff | #ffffff | Text on accent |
 | bad | #ff6b5e | #c0281c | Errors and destructive actions, always with words |
 
 - Support dark and light and follow the system setting, unless I ask for one.
 - If my brand has a colour, replace the accent group only. Keep text on accent-small and accent-text at 4.5:1 or better, and text on accent at 3:1 or better.
-- One accent per screen. Charts may use tints of it, plus soft and line.
+- Hover on accent-small: the same colour with 12% black mixed in.
+- One accent per screen. Charts may use tints of it, plus soft and line: bars have 8 px corners at the top, the value above and the label below.
+- When the same control repeats in every row, its chosen part is line with text on it, not accent. A list full of blue has no main thing.
 
 ## Type
 Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load it from the project's files or from Google Fonts. Where it can't load, use the system font and show emphasis with weight only.
@@ -143,14 +145,15 @@ Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load 
 | Button, label | 1rem | 600 | 100 | 1.25 | 0 |
 | Small | 0.875rem | 450 | 100 | 1.5 | 0 |
 
-- Display is for a name or a landing page. A working screen starts with a Heading.
-- Sentence case everywhere. Left aligned. Lines of text at most 38rem wide.
+- Display is for a name or a landing page. A working screen starts with a Heading, and its sections with a Title. The big action's label and big numbers use Heading.
+- Sentence case everywhere, also for old text: "New Game" becomes "New game", the words stay. Left aligned. Lines of text at most 38rem wide.
+- At 200% text size, big type also stops at the width of the screen, such as `min(3rem, 25vw)`, so no word runs off.
 - Fixed-width digits only for numbers that line up in a column or change in place.
 
 ## Space and shape
 - Spacing: 4, 8, 12, 16, 24, 32, 48, 72 px. Group by space first, by surface second, by a line last.
-- Corners: 26 px for cards, rows and the big action, 18 px for controls, 13 px for a part inside a control. A nested corner is the outer one minus the padding between them. Tabs are fully round.
-- Controls are 52 px tall, the big action is 88 px, rows are at least 88 px. Nothing you press is smaller than 44 px.
+- Corners: 26 px for cards, rows and the big action, 18 px for controls, 13 px for a part inside a control. Any other nested corner is the outer one minus the padding between them. Tabs are fully round.
+- Controls are 52 px tall, the big action is 88 px, rows are at least 88 px. Nothing you press is smaller than 44 px on a touch screen. The choices inside a control have 5 px around them, so they are 42 px tall with a mouse and 44 px on touch, where the control grows to 54 px. A table row is 64 px.
 - Depth comes from the surface colours. No shadows, gradients, glows, glass or textures.
 
 ## Motion
@@ -158,15 +161,15 @@ Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load 
 - Spring: 500 ms, for anything that moves or changes size. In CSS use `linear()` sampled from `1 - e^(-7.5t) * (cos 11t + 0.68 sin 11t)` for t from 0 to 0.9, with `cubic-bezier(.22,1,.36,1)` as the fallback. In SwiftUI, Compose or Flutter use a spring that overshoots by about 12% once.
 - Ease out: `cubic-bezier(.22,1,.36,1)`, 600 ms, for things that appear. 200 ms for colour.
 - On hover or focus the label of the big action goes from width 100 to 130 and a row's title goes from 100 to 116. The container never changes size, so leave room for the wider word.
-- The name in Display type is alive: letters near the pointer get wider and bolder while the others make room. Without a mouse, a wave runs through the word when it appears, letters follow a finger, and a tap sends a wave out from it. After a few waves it rests.
+- The name in Display type is alive: letters near the pointer get wider and bolder while the others make room. Without a mouse, a wave runs through the word when it appears, letters follow a finger, and a tap sends a wave out from it. After a few waves it rests. Widths run from 40 to 151 and weights from 300 to 1000, and the whole word keeps its length.
 - Pressed: scale to 0.965 in 120 ms, then spring back.
-- One moving highlight, not many. The chosen pill slides to the next choice, and one row highlight follows the pointer or the focus.
+- One moving highlight in each group, not many. The chosen pill slides to the next choice, and one row highlight follows the pointer or the focus.
 - A value that steps slides out in the direction of the change while the new one slides in.
 - On first load, the main parts rise 24 px and fade in, 55 ms apart.
-- Scrolling, on pages people browse: the name rolls with the movement, headings grow from narrow to full width as they come up, each line as one piece, parts spring in from below and pull apart a little while the page moves fast, but never out of their box, and one big sentence may widen line by line in the middle of the screen. A bar at the top is solid, leaves on the way down and returns on the way up, so it never covers a control. On the web, `scroll.js` does this.
-- The scrolling itself always stays the system's own: never slow it, catch it or move it sideways. Nothing people need is hidden until they scroll past it, and nothing around a moving part shifts. Working screens, such as forms, tables, chats and editors, keep still.
+- Scrolling, on pages people browse: the name rolls with the movement, headings grow from narrow to full width as they come up, each line as one piece, parts spring in from below and pull apart a little while the page moves fast, but never out of their box, and one big sentence may widen line by line in the middle of the screen. A bar at the top is solid, leaves on the way down and returns on the way up, so it never covers a control.
+- The scrolling itself always stays the system's own: never slow it, catch it or move it sideways. Nothing people need is hidden until they scroll past it, and nothing around a moving part shifts. Working screens, such as forms, tables, chats and editors, keep still while you scroll; sorting, choosing and resizing still move.
 - With reduced motion on, all of this happens at once without movement.
-- On a weak device, or when frames come late, use the light version by itself: keep the pill, the highlight and the fades, drop the moving font widths and the gliding layout. It looks the same when it stands still.
+- On a weak device, or when two moves in a row run under about 40 frames a second, use the light version by itself: keep the pill, the highlight and the fades, drop the moving font widths and the gliding layout. It looks the same when it stands still.
 
 ## Which part to use
 - **Big action**: 88 px, accent, label left and icon right. At most one per screen, and only if the screen has one obvious thing to do.
@@ -174,9 +177,14 @@ Font: Google Sans Flex, variable in width and weight. Fallback: system-ui. Load 
 - **Buttons side by side**: the same height and width, 8 px apart, each on its own surface. Never pair a filled button with bare text. The main one comes last.
 - **Segmented control**: 2 to 4 short choices, all visible. **Stepper**: 5 or more choices in an order. **Select**: 5 or more choices without an order. **Slider**: a range where the exact number matters less. **Switch**: on or off, takes effect at once.
 - **Row**: title and one short line on the left, one control or value on the right. Rows have no dividers and no boxes; the highlight shows where you are. Use rows for settings, files and lists. Use a table when people compare columns.
+- **List of products**: rows too, with the name, then price and stock, then one line about it, and the button on the right, also on a phone when it fits. In a cart, the row has a stepper that turns minus off at 1, and Remove.
+- If the main action ends up far below a list on a phone, keep a bar at the bottom that says what is waiting and goes there.
 - **Card**: for a thing of its own. Don't put every piece of text in a card, and don't nest more than one level.
 - **Field**: the label is above it and always visible. Help or the error goes below it.
 - **Dialog**: only for a decision that must be made now. **Toast**: one short line to confirm something that happened.
+- **Sizes**: buttons have 22 px at the sides. Switch 56 by 34 px with a 22 px knob. Slider track 14 px, 22 px when used, well with an accent fill and no knob, its number beside it. Cards have 24 px inside, rows 24 px at the sides and 16 px on a phone. Something turned off is at 38% opacity.
+- **Table**: headings are small, soft and 600. A pressed heading sorts and shows an arrow. Numbers line up at the end. Too narrow for its columns: each row becomes a block with its labels, and sorting stays possible.
+- **Toast**: text colour behind, bg colour for its words, bottom centre, 4 seconds, never over the main action. **Dialog**: raise, with black at 60% behind it, and the safe answer focused first.
 - Also design the empty, loading, error and long text states.
 
 ## Any shape, any size
@@ -202,13 +210,13 @@ How:
 - Never trade away safety, accessibility or correct results for speed. Don't claim it is fast without a number; say what you measured and on what.
 
 ## Every platform
-- **Phone**: one column, 16 px margins, controls below their label when the row is narrower than 34rem, main button full width near the bottom, safe areas respected. Hover effects happen on press or focus instead.
+- **Phone**: one column, 16 px margins, wide controls below their label when the row is narrower than 34rem (a switch stays on the right), main button full width near the bottom, safe areas respected. Hover effects happen on press or focus instead.
 - **Desktop and dashboards**: use the width. A list beside its details, or a few columns. Density comes from fewer words, not from smaller controls.
-- **TV and controller**: everything at least 25% larger, full use by direction keys, the focused item always visible.
+- **TV**: everything at least 25% larger. **TV and controller**: full use by direction keys, the focused item always visible.
 - **Native apps**: use the platform's own controls and behaviour underneath, and give them these colours, corners, type and motion.
 
 ## Always
-- Use real buttons, links and inputs. Everything works by keyboard alone, and by controller where one makes sense. Focus is a 3 px outline in the text colour with a 3 px gap.
+- Use real buttons, links and inputs. Everything works by keyboard alone, and by controller where one makes sense. Focus is a 3 px outline in the text colour with a 3 px gap, shown for keys and controllers, not after a click or tap. A field shows focus with a 3 px accent-text outline and no gap instead.
 - Body text has at least 4.5:1 contrast. Colour is never the only sign.
 - It works at 320 px wide, at 200% text size, with long words and in right-to-left languages.
 - Words are plain and short. A button says what it does: "Save changes", not "Submit". An error says what to do next.

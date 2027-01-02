@@ -7,7 +7,7 @@ For websites and web apps, whatever makes the pages: Node, Python, PHP, Ruby, Go
 ## Start
 - Use the ready-made files: `stretch.css`, `stretch.js` and `fonts/`. Add `class="st"` to the body and call `init()` once the page is there. The README lists every class.
 - If you can't add files, build the parts from the values in PROMPT.md as CSS variables.
-- Plain HTML first. Every form and link must work before the script loads.
+- Plain HTML first. Where the server makes the page, every form and link works before the script loads.
 
 ## How to do it here
 | Design | Here |

@@ -29,10 +29,11 @@
   <p class="st-lines" data-scroll="lines"><span>Words</span> <span>get wider</span> <span>when they</span> <span>matter.</span></p>
 
   <section id="example">
-    <h2 class="st-heading" data-scroll="words">Same app, before and after</h2><p class="st-soft">A small app for shared bills. Claude redesigned the plain one by following the Stretch prompt. Drag the line to compare, and use both: pay a bill in one and it changes in the other.</p>
-    <fieldset class="st-seg" id="sides"><legend class="st-hide">Show</legend><label><input type="radio" name="side" value="100">Before</label><label><input type="radio" name="side" value="50" checked>Both</label><label><input type="radio" name="side" value="0">After</label></fieldset>
+    <h2 class="st-heading" data-scroll="words">Same app, before and after</h2><p class="st-soft">Four small apps, each plain and then moved to Stretch. Drag the line to compare, and use both: change something in one and it changes in the other.</p>
+    <div class="line between"><div class="st-tabs" role="group" aria-label="App" id="apps"><button aria-current="true" data-app="">Bills</button><button data-app="orders/">Orders</button><button data-app="plants/">Plant shop</button><button data-app="game/">Game menu</button></div>
+    <fieldset class="st-seg" id="sides"><legend class="st-hide">Show</legend><label><input type="radio" name="side" value="100">Before</label><label><input type="radio" name="side" value="50" checked>Both</label><label><input type="radio" name="side" value="0">After</label></fieldset></div>
     <div class="wipe" id="wipe"><div class="pane new"><iframe src="example/after.html" title="The app after, with Stretch"></iframe></div><div class="pane old"><iframe src="example/before.html" title="The app before, plain"></iframe></div><button id="cut" role="slider" aria-label="Line between before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
-    <p class="st-small st-soft">Both versions were made for this page, and the bills are made up. Nothing you type leaves this device. Underneath they run <a href="https://github.com/ethembeldagli/stretch/tree/main/example">the same code</a>. Open <a href="example/before.html">before</a> or <a href="example/after.html">after</a> on its own.</p>
+    <p class="st-small st-soft"><span id="by"></span> Everything in them is made up, and nothing you type leaves this device. Both versions run <a href="https://github.com/ethembeldagli/stretch/tree/main/example">the same code underneath</a>. Open <a id="alone-before" href="example/before.html">before</a> or <a id="alone-after" href="example/after.html">after</a> on its own.</p>
   </section>
 
   <section id="play">

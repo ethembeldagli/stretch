@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>Game menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@98..140,450..850&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#111214;--raise:#1b1d20;--raise-hi:#25282c;--well:#08090a;--line:#33373d;--edge:#6f757f;--text:#f5f6f7;--soft:#9a9fa8;
+  --accent:#3d6fff;--accent-hi:#5583ff;--accent-small:#3566f6;--on-accent:#fff;--bad:#ff6b5e;--scrim:#08090aa8;
+  --out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.22,1,.36,1);--moves:500ms;--tint:200ms;
+  --display:clamp(min(3rem,25vw),min(11vw,22vh),9.5rem);--pad:16px;--side:max(20rem,calc(var(--display)*3.65));--flip:1;
+}
+@media (prefers-color-scheme:light){:root{
+  color-scheme:light;
+  --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;--text:#111214;--soft:#5a606a;
+  --accent:#2f62f5;--accent-hi:#2453dc;--accent-small:#2f62f5;--bad:#c0281c;--scrim:#11121499;
+}}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.069,0.23,0.431,0.631,0.806,0.941,1.035,1.091,1.115,1.115,1.101,1.079,1.055,1.033,1.015,1.001,0.992,0.988,0.986,0.987,0.989,0.992,0.995,0.997,0.999,1,1.001,1.002,1.002,1)}}
+[dir=rtl]{--flip:-1}
+
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:450 1rem/1.5 "Google Sans Flex",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--text);-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+button,input{font:inherit;font-variation-settings:inherit;color:inherit;margin:0}
+button{border:0;cursor:pointer;touch-action:manipulation}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] svg{scale:-1 1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Page: one column, two when it is wide, three when it is very wide */
+main{position:relative;max-width:104rem;margin:auto;display:flex;flex-direction:column;
+  padding:max(24px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
+.side{display:contents}
+h1{font-size:var(--display);font-weight:700;line-height:.9;letter-spacing:-.035em;font-variation-settings:"wdth" 106;white-space:nowrap;cursor:default;align-self:start;touch-action:pan-y pinch-zoom}
+#name{direction:ltr;margin-inline-start:-.05em}
+h1 span{display:inline-block}
+h2{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:680;line-height:1.1;letter-spacing:-.02em;font-variation-settings:"wdth" 98;padding-inline:var(--in);margin-bottom:12px}
+.save{color:var(--soft);margin:12px 0 24px}
+section{--in:16px;margin-top:48px;min-width:0}
+.hint{order:9;margin-top:24px;min-height:3em;font-size:.875rem;color:var(--soft);visibility:hidden}
+[data-input=keys] .hint,[data-input=pad] .hint{visibility:visible}
+@media (min-width:40em){main{--pad:32px;padding-block:48px}section{--in:24px}}
+@media (min-width:60em),(min-width:40em) and (max-height:30em){
+  main{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:24px;align-items:start;padding-block:0}
+  .side{display:flex;flex-direction:column;grid-row:1/3;padding-block:48px 24px}
+  section{margin-top:48px}
+  .keys{grid-column:2;margin-bottom:48px}
+  .hint{margin-top:auto;padding-top:24px}
+}
+@media (min-width:40em) and (max-height:30em){.side{padding-block:24px 16px}section{margin-top:24px}.save{margin:8px 0 16px}}
+/* It stays in view only where all of it fits */
+@media (min-width:60em) and (min-height:30em),(min-width:40em) and (min-height:20em) and (max-height:30em){.side{position:sticky;top:0;min-height:100vh;min-height:100dvh}}
+@media (min-width:104em){main{grid-template-columns:var(--side) minmax(0,1fr) 20rem}.keys{grid-column:3;grid-row:1}}
+
+/* Buttons */
+.btn{min-height:52px;padding:8px 24px;border-radius:18px;background:var(--raise);font-weight:600;line-height:1.25;transition:background-color var(--tint),scale var(--moves) var(--spring)}
+.btn.bad{color:var(--bad)}
+.btn.plain{text-align:start;background:none;padding-inline:var(--in)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:12px;margin-top:12px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:88px;padding:16px 24px;border-radius:26px;background:var(--accent);color:var(--on-accent);
+  font-size:min(clamp(1.75rem,4vw,2.25rem),11vw);font-weight:680;line-height:1.1;letter-spacing:-.02em;text-align:start;transition:background-color var(--tint),scale var(--moves) var(--spring)}
+.big span{min-width:0;transition:font-variation-settings var(--moves) var(--spring),font-weight var(--tint)}
+.big svg{width:32px;height:32px;fill:currentColor}
+.big:focus-visible span,[data-input=pad] .big:focus span{font-variation-settings:"wdth" 130}
+button:active,button.press{scale:.965;transition-duration:var(--tint),120ms}
+@media (hover:hover){
+  .btn:hover{background:var(--raise-hi)}
+  .btn.plain:hover{background:var(--raise)}
+  dialog .btn:hover{background:var(--line)}
+  dialog .btn.bad:hover{background:var(--bad);color:var(--raise)}
+  .big:hover{background:var(--accent-hi)}
+  .big:hover span{font-variation-settings:"wdth" 130}
+}
+@media (hover:none){.big:active span{font-variation-settings:"wdth" 130}}
+
+/* Focus: one look, also when a controller moves it */
+:focus{outline:0}
+:focus-visible,[data-input=pad] :focus,.step:has(:focus-visible),.seg:has(:focus-visible),[data-input=pad] :is(.step,.seg):focus-within{outline:3px solid var(--text);outline-offset:3px}
+.step input,.seg input,.step input:focus,.seg input:focus{outline:0!important}
+
+/* Settings: rows with one highlight that moves */
+.rows{position:relative;container-type:inline-size;margin-bottom:12px}
+.here{position:absolute;inset:0 0 auto;border-radius:26px;background:var(--raise);opacity:0;transition:opacity var(--tint)}
+.here.on{opacity:1}
+.here.go{transition:opacity var(--tint),translate var(--moves) var(--spring),height var(--moves) var(--spring)}
+.row{position:relative;min-height:88px;padding:18px var(--in);display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.row>:first-child{font-size:min(1.375rem,11vw);font-weight:620;line-height:1.25;letter-spacing:-.012em;min-width:0;transition:font-variation-settings var(--moves) var(--spring),font-weight var(--tint)}
+.row.on>:first-child{font-variation-settings:"wdth" 116}
+label.row{cursor:pointer}
+.ctl{width:17rem;flex:none}
+@container (max-width:33.99rem){.row:not(label){flex-direction:column;align-items:stretch}.ctl{width:100%}}
+
+.step,.seg{position:relative;display:grid;min-height:52px;padding:4px;border-radius:18px;background:var(--well);font-weight:600;line-height:1.25;text-align:center}
+.step{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.step input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.step button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;background:var(--raise);transition:background-color var(--tint),color var(--tint),scale var(--moves) var(--spring)}
+.row.on .step button{background:var(--raise-hi)}
+.step button:disabled,.row.on .step button:disabled{background:none;color:var(--edge);pointer-events:none;scale:1}
+@media (hover:hover){.row.on .step button:hover:enabled{background:var(--line)}}
+.step .val{display:grid;overflow:hidden;padding-block:8px}
+.step .val span{grid-area:1/1}
+
+.seg{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/var(--n));border-radius:14px;background:var(--accent-small);translate:calc(var(--i)*100%*var(--flip)) 0;transition:translate var(--moves) var(--spring)}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:4px;border-radius:14px;cursor:pointer;color:var(--soft);transition:color var(--tint)}
+.seg label:has(:checked){color:var(--on-accent)}
+@media (hover:hover){.seg label:hover:not(:has(:checked)){color:var(--text)}}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+/* Very large text: everything goes under each other */
+@container (max-width:13rem){label.row{flex-direction:column;align-items:flex-start}.seg{grid-template-columns:1fr}.seg label{min-height:3rem}.seg::before{top:4px;bottom:auto;width:calc(100% - 8px);height:calc((100% - 8px)/var(--n));translate:0 calc(var(--i)*100%)}}
+
+.slide{display:grid;grid-template-columns:minmax(0,1fr) 2.25rem;align-items:center;gap:12px}
+.slide output{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;height:52px}
+.track i{position:absolute;inset:20px 0;border-radius:6px}
+.track i:first-child{background:var(--well);border:1px solid var(--edge)}
+.track .fill{inset-inline-end:auto;width:calc(14px + (100% - 28px)*var(--v));background:var(--accent)}
+.track input{position:absolute;inset:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:none;border-radius:18px;cursor:pointer;touch-action:pan-y pinch-zoom}
+.track input::-webkit-slider-runnable-track{height:52px;background:none}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:12px;border:0;border-radius:50%;background:var(--text);transition:scale var(--moves) var(--spring)}
+.track input::-moz-range-track{height:52px;background:none}
+.track input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--text);transition:scale var(--moves) var(--spring)}
+.track input:active::-webkit-slider-thumb{scale:.9}
+.track input:active::-moz-range-thumb{scale:.9}
+
+.switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:64px;height:36px;border-radius:18px;background:var(--well);border:2px solid var(--edge);cursor:pointer;transition:background-color var(--tint),border-color var(--tint)}
+.switch::before{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:translate var(--moves) var(--spring),background-color var(--tint)}
+.switch:checked{background:var(--accent-small);border-color:var(--accent-small)}
+.switch:checked::before{translate:calc(28px*var(--flip)) 0;background:var(--on-accent)}
+
+/* Keys */
+table{width:100%;border-spacing:0;padding:12px var(--in);border-radius:26px;background:var(--raise)}
+th,td{height:52px;padding:4px 0;text-align:start;font-weight:600;line-height:1.25}
+td{text-align:end;padding-inline-start:12px}
+kbd{display:inline-grid;place-items:center;min-width:36px;min-height:36px;margin:2px 0;padding:4px 12px;border-radius:13px;background:var(--raise-hi);font:inherit}
+
+/* Dialog and toast */
+dialog{position:fixed;inset:0;margin:auto;width:min(28rem,100% - 32px);max-height:calc(100% - 32px);overflow:auto;padding:24px;border:0;border-radius:26px;background:var(--raise);color:inherit}
+dialog::backdrop{background:var(--scrim,#08090aa8)}
+dialog[open]{animation:rise 600ms var(--out)}
+dialog[open]::backdrop{animation:fade 200ms}
+dialog h2{padding:0;margin:0}
+dialog p{margin-top:8px;color:var(--soft)}
+dialog p:empty{display:none}
+dialog .two{margin-top:24px}
+dialog .btn{background:var(--raise-hi)}
+.toast{position:fixed;z-index:1;bottom:max(24px,env(safe-area-inset-bottom));inset-inline:max(16px,(100vw - 104rem)/2 + 16px) 16px;max-width:24rem;padding:16px 24px;border-radius:18px;background:var(--text);color:var(--bg);font-weight:600;line-height:1.25;pointer-events:none;opacity:0;translate:0 24px;transition:opacity var(--tint),translate var(--moves) var(--spring)}
+.toast.on{opacity:1;translate:0}
+@media (min-width:40em){.toast{inset-inline-start:max(32px,(100vw - 104rem)/2 + 32px)}}
+
+body:has(.toast.on) .hint{visibility:hidden}
+
+/* Motion */
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@keyframes fade{from{opacity:0}}
+[data-part=top]{animation:rise 600ms var(--out) backwards;animation-delay:calc(var(--k)*55ms)}
+.light .row>*,.light .big span{transition:none}
+.plainfont :is(.row.on>:first-child){font-weight:800}
+.plainfont .big:is(:hover,:focus-visible) span{font-weight:850}
+@media (prefers-reduced-motion:reduce){*,::before,::after,::backdrop,.track input::-webkit-slider-thumb{animation:none!important;transition:none!important}button:active,button.press{scale:1}}
+@media (forced-colors:active){.seg::before,.switch:checked,.track .fill{forced-color-adjust:none;background:Highlight}.seg label:has(:checked){forced-color-adjust:none;color:HighlightText}.here{display:none}.switch::before{forced-color-adjust:none;background:ButtonText}.btn,.big,.step,.seg,dialog,.toast{border:1px solid}}
+</style>
+</head>
+<body>
+<main>
+  <div class="side">
+    <h1 data-part="top" style="--k:0"><span class="sr">Paused</span><span id="name" aria-hidden="true"></span></h1>
+    <p class="save" id="save" data-part="top" style="--k:1"></p>
+    <div data-part="top" data-open="26" style="--k:2"><button class="big" id="continue" aria-describedby="save"><span>Continue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+    <div class="two" data-part="top" data-open="18" style="--k:3"><button class="btn" id="new">New game</button><button class="btn" id="quit">Quit game</button></div>
+    <p class="hint" id="hint"></p>
+  </div>
+  <section aria-labelledby="h-set" data-part="top" data-open style="--k:4">
+    <h2 id="h-set">Settings</h2>
+    <div class="rows" id="rows">
+      <div class="here" id="here"></div>
+      <div class="row" data-part><label for="quality">Graphics quality</label>
+        <div class="ctl step" data-part><button tabindex="-1" aria-hidden="true" id="less"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="val" id="val" aria-hidden="true"></div><button tabindex="-1" aria-hidden="true" id="more"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><input type="range" id="quality" min="0" step="1"></div></div>
+      <div class="row" data-part><span id="l-dif">Difficulty</span><div class="ctl seg" id="difficulty" role="radiogroup" aria-labelledby="l-dif" data-part></div></div>
+      <div class="row" data-part><label for="music">Music volume</label><div class="ctl slide" data-part><div class="track"><i></i><i class="fill"></i><input type="range" id="music" min="0" max="100"></div><output for="music"></output></div></div>
+      <div class="row" data-part><label for="effects">Effects volume</label><div class="ctl slide" data-part><div class="track"><i></i><i class="fill"></i><input type="range" id="effects" min="0" max="100"></div><output for="effects"></output></div></div>
+      <label class="row" data-part><span>Fullscreen</span><input class="switch" type="checkbox" role="switch" id="fullscreen"></label>
+      <label class="row" data-part><span>Subtitles</span><input class="switch" type="checkbox" role="switch" id="subtitles"></label>
+      <label class="row" data-part><span>Camera shake</span><input class="switch" type="checkbox" role="switch" id="shake"></label>
+    </div>
+    <button class="btn plain" id="reset" data-part>Reset to defaults</button>
+  </section>
+  <section class="keys" aria-labelledby="h-keys" data-part="top" data-open style="--k:5"><h2 id="h-keys">Keys</h2><table id="keys" aria-labelledby="h-keys"></table></section>
+</main>
+<dialog id="ask" aria-labelledby="ask-q" aria-describedby="ask-more"><h2 id="ask-q"></h2><p id="ask-more"></p><div class="two"><button class="btn" id="no" autofocus>Cancel</button><button class="btn bad" id="yes"></button></div></dialog>
+<p class="toast" id="said" role="status"></p>
+
+<script type="module">
+import { SAVE, QUALITY, DIFFICULTY, KEYS, get, set, reset, changed } from './game.js';
+const $ = (id) => document.getElementById(id), root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion:reduce)'), rtl = () => getComputedStyle(root).direction === 'rtl';
+const SPRING = getComputedStyle(root).getPropertyValue('--spring').trim(), SPRINGY = { duration: 500, easing: SPRING };
+const light = () => still.matches || root.classList.contains('light');
+
+// What is on the page
+$('save').textContent = `${SAVE.place}, ${SAVE.hours} hours`;
+$('quality').max = QUALITY.length - 1;
+$('difficulty').style.setProperty('--n', DIFFICULTY.length);
+$('difficulty').innerHTML = DIFFICULTY.map((t) => `<label><input type="radio" name="difficulty" value="${t}">${t}</label>`).join('');
+$('keys').innerHTML = KEYS.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b.split(' ').map((k) => `<kbd>${k}</kbd>`).join(' ')}</td></tr>`).join('');
+
+// Settings: what people do goes to game.js, what game.js says is shown
+const SLIDERS = ['music', 'effects'], SWITCHES = ['fullscreen', 'subtitles', 'shake'];
+$('quality').oninput = (e) => set('quality', QUALITY[+e.target.value]);
+document.querySelector('.step').onmousedown = (e) => { e.preventDefault(); $('quality').focus({ preventScroll: true, focusVisible: false }); };
+$('less').onclick = () => adjust($('quality'), -1, 1, true); $('more').onclick = () => adjust($('quality'), 1, 1, true);
+$('difficulty').oninput = (e) => set('difficulty', e.target.value);
+for (const id of SLIDERS) $(id).oninput = (e) => set(id, +e.target.value);
+for (const id of SWITCHES) $(id).oninput = (e) => set(id, e.target.checked);
+let shown = -1;
+function showQuality(i) {
+  if (i === shown) return;
+  const box = $('val'), old = box.lastElementChild, now = document.createElement('span'), by = Math.sign(i - shown) * (rtl() ? -1 : 1);
+  now.textContent = QUALITY[i]; box.replaceChildren(...(old && !still.matches ? [old, now] : [now]));
+  if (old && !still.matches) {
+    old.getAnimations().forEach((a) => a.cancel());
+    old.animate([{}, { translate: `${-60 * by}%`, opacity: 0 }], { ...SPRINGY, fill: 'forwards' }).onfinish = () => old.remove();
+    now.animate([{ translate: `${60 * by}%`, opacity: 0 }, {}], SPRINGY);
+  }
+  shown = i; $('quality').value = i; $('quality').setAttribute('aria-valuetext', QUALITY[i]);
+  $('less').disabled = i <= 0; $('more').disabled = i >= QUALITY.length - 1;
+}
+changed(() => {
+  showQuality(QUALITY.indexOf(get('quality')));
+  const i = DIFFICULTY.indexOf(get('difficulty')); $('difficulty').style.setProperty('--i', i); $('difficulty').querySelectorAll('input')[i].checked = true;
+  for (const id of SLIDERS) { const e = $(id), v = get(id); e.value = v; e.parentElement.style.setProperty('--v', v / 100); e.closest('.slide').querySelector('output').textContent = v; }
+  for (const id of SWITCHES) $(id).checked = get(id);
+});
+
+// Messages and questions
+let hide;
+function say(text) { const t = $('said'); t.textContent = text; t.classList.add('on'); clearTimeout(hide); hide = setTimeout(() => { t.classList.remove('on'); hide = setTimeout(() => { t.textContent = ''; }, 500); }, 5000); }
+function ask(question, more, yes, then) { $('ask-q').textContent = question; $('ask-more').textContent = more; $('yes').textContent = yes; $('yes').onclick = () => { $('ask').close(); then(); }; $('ask').showModal(); }
+$('no').onclick = () => $('ask').close();
+$('continue').onclick = () => say('The game would continue here.');
+$('new').onclick = () => ask('Start a new game?', 'Your saved game will be replaced.', 'Start new game', () => say('A new game would start here.'));
+$('quit').onclick = () => ask('Quit the game?', '', 'Quit game', () => say('The game would close here.'));
+$('reset').onclick = () => { reset(); say('Settings are back to the defaults.'); };
+
+// The one highlight: follows the pointer, or the focus
+const rows = $('rows'), here = $('here'); let at;
+function point(row, jump) {
+  if (row === at && !jump) return;
+  at?.classList.remove('on'); row?.classList.add('on');
+  if (row) { const top = row.offsetTop, h = row.offsetHeight; here.classList.toggle('go', !!at && !jump && !still.matches); here.style.translate = `0 ${top}px`; here.style.height = `${h}px`; }
+  here.classList.toggle('on', !!row); at = row;
+}
+const focused = () => rows.contains(document.activeElement) ? document.activeElement.closest('.row') : null;
+// While keys or a controller are in use, a page that scrolls under a resting mouse changes nothing
+for (const type of ['pointerover', 'pointermove']) rows.addEventListener(type, (e) => { const r = e.target.closest('.row'); if (r && e.pointerType === 'mouse' && (root.dataset.input === 'pointer' || e.movementX || e.movementY)) point(r); });
+rows.addEventListener('pointerleave', () => point(focused()));
+rows.addEventListener('focusin', () => point(focused()));
+rows.addEventListener('focusout', (e) => { if (!rows.contains(e.relatedTarget)) point(null); });
+
+// Moving with the arrow keys and with a controller
+const boxOf = (e) => (e.closest('.row') || e).getBoundingClientRect();
+function stops() { return [...($('ask').open ? $('ask') : document.querySelector('main')).querySelectorAll('button:not([tabindex="-1"]),input')].filter((e) => e.type !== 'radio' || e.checked); }
+function go(e, held) {
+  e.focus({ preventScroll: true, focusVisible: true });
+  const r = boxOf(e), s = scrollY, h = innerHeight, behavior = held || still.matches ? 'auto' : 'smooth';
+  if ($('ask').open) return e.scrollIntoView({ block: 'nearest' });
+  const above = e.id === 'quality' ? 72 : e.closest('.side') ? s : 24; // also show the heading, or the name
+  if (e.closest('.side') && getComputedStyle(e.closest('.side')).position === 'sticky') return;
+  if (r.top < above) scrollTo({ top: s + r.top - above, behavior }); else if (r.bottom > h - 24) scrollTo({ top: s + Math.min(r.bottom - h + 24, r.top - 24), behavior });
+}
+function adjust(e, by, step, pointer) {
+  if (!pointer && rtl()) by = -by;
+  if (e.type === 'radio') { const all = [...$('difficulty').querySelectorAll('input')], next = all[all.indexOf(e) + by]; if (!next) return; next.checked = true; next.focus(); e = next; }
+  else { const was = e.value; e.value = +was + by * step; if (e.value === was) return; }
+  e.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function move(x, y, held, step) {
+  const all = stops(), now = document.activeElement, n = all.indexOf(now);
+  if (n < 0) return go($('ask').open ? $('no') : $('continue'));
+  if (x && (now.type === 'range' || now.type === 'radio')) return adjust(now, x, now.id === 'quality' ? 1 : step);
+  const a = boxOf(now); let best, least = Infinity;
+  for (const e of all) {
+    if (e === now) continue;
+    const b = boxOf(e), dx = (b.left + b.right - a.left - a.right) / 2, dy = (b.top + b.bottom - a.top - a.bottom) / 2;
+    const gap = y ? (y > 0 ? b.top - a.bottom : a.top - b.bottom) : (x > 0 ? b.left - a.right : a.left - b.right);
+    if (gap < -2 || (y && (b.right <= a.left || b.left >= a.right))) continue;
+    const far = gap + (y ? Math.abs(rtl() ? b.right - a.right : b.left - a.left) / 1000 : Math.abs(dy) * 2); if (far < least) { least = far; best = e; }
+  }
+  best ||= y ? all[n + y] : null;
+  if (best) go(best, held); else if (y && !$('ask').open) scrollBy({ top: y * 160, behavior: held || still.matches ? 'auto' : 'smooth' });
+}
+function back() { if ($('ask').open) $('ask').close(); else go($('continue')); }
+
+const PAD = [[/054c|playstation|dualsense|dualshock/i, 'Cross', 'Circle'], [/057e|nintendo|joy-con/i, 'B', 'A'], [/./, 'A', 'B']];
+function using(what, pad = '') {
+  if (root.dataset.input === what) return; root.dataset.input = what;
+  const [, ok, no] = PAD.find(([id]) => id.test(pad || '.'));
+  if (what === 'keys') $('hint').textContent = 'Arrow keys move and change a setting. Enter presses. Esc goes to Continue.';
+  if (what === 'pad') $('hint').textContent = `The D-pad moves and changes a setting. ${ok} presses. ${no} goes to Continue.`;
+}
+addEventListener('pointerdown', () => using('pointer'), true);
+addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) using('pointer'); }, { passive: true });
+const ARROW = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  const now = document.activeElement;
+  if (ARROW[e.key]) { e.preventDefault(); using('keys'); move(...ARROW[e.key], e.repeat, 1); }
+  else if (e.key === 'Escape') { if (!$('ask').open) { using('keys'); back(); } }
+  else if (e.key === 'Tab') using('keys');
+  else if (e.key === 'Enter' && now.type === 'checkbox') { if (!e.repeat) now.click(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && now.tagName === 'BUTTON') now.classList.add('press');
+});
+const unpress = () => document.querySelectorAll('.press').forEach((e) => e.classList.remove('press'));
+addEventListener('keyup', unpress); addEventListener('blur', unpress);
+
+// The controller is read only while one is connected and this page is in front
+let reading = 0, held = {}, next = 0, last = '';
+const pads = () => [...(navigator.getGamepads?.() || [])].filter((p) => p?.connected);
+function read(t) {
+  const all = pads(); if (!all.length || document.hidden || !document.hasFocus()) { reading = 0; held = {}; last = ''; unpress(); return; }
+  reading = requestAnimationFrame(read);
+  const down = (i) => all.some((p) => p.buttons[i]?.pressed), axis = (i) => all.reduce((m, p) => Math.abs(p.axes[i] || 0) > Math.abs(m) ? p.axes[i] : m, 0);
+  const lx = axis(0), ly = axis(1), flat = Math.abs(lx) > Math.abs(ly);
+  const x = down(15) || (flat && lx > .5) ? 1 : down(14) || (flat && lx < -.5) ? -1 : 0, y = x ? 0 : down(13) || (!flat && ly > .5) ? 1 : down(12) || (!flat && ly < -.5) ? -1 : 0;
+  const way = x || y ? `${x},${y}` : '', active = all.find((p) => p.buttons.some((b) => b.pressed) || p.axes.some((a) => Math.abs(a) > .5)) || all[0];
+  if (way && (way !== last || t >= next)) { using('pad', active.id); move(x, y, way === last, 5); next = t + (way === last ? 110 : 400); } last = way;
+  const ok = down(0), no = down(1), now = document.activeElement;
+  if (ok && !held.ok) { using('pad', active.id); if (stops().includes(now)) { if (now.tagName === 'BUTTON') now.classList.add('press'); } else { go($('continue')); held.skip = true; } }
+  if (!ok && held.ok) { unpress(); if (!held.skip && stops().includes(now) && (now.tagName === 'BUTTON' || now.type === 'checkbox')) now.click(); held.skip = false; }
+  if (no && !held.no) { using('pad', active.id); back(); }
+  held.ok = ok; held.no = no;
+  const ry = axis(3); if (Math.abs(ry) > .2 && !$('ask').open) { using('pad', active.id); scrollBy(0, ry * 16); }
+}
+const listen = () => { if (!reading && pads().length) reading = requestAnimationFrame(read); };
+for (const e of ['gamepadconnected', 'focus', 'pageshow']) addEventListener(e, listen); document.addEventListener('visibilitychange', listen);
+
+// The name: letters near the pointer get wider and bolder, the others make room
+const name = $('name'); name.innerHTML = [...'Paused'].map((c) => `<span>${c}</span>`).join('');
+const letters = [...name.children], size = letters.map(() => 0); let want = letters.map(() => 0), wave, moving = 0;
+function shape(t) {
+  if (wave) { const p = (t - (wave.t ??= t)) / 90; want = letters.map((_, i) => Math.max(0, 1 - Math.abs(Math.abs(i - wave.from) - p + 1) / 1.5)); if (p > letters.length + 3) { wave = null; want = letters.map(() => 0); } }
+  let rest = !wave; size.forEach((s, i) => { const d = want[i] - s; if (Math.abs(d) > .004) rest = false; size[i] = Math.abs(d) > .004 ? s + d * .2 : want[i]; });
+  const mid = size.reduce((a, b) => a + b) / size.length;
+  letters.forEach((l, i) => { const d = size[i] - mid; l.style.fontVariationSettings = `"wdth" ${(106 + Math.max(-8, d * 34)).toFixed(1)}`; l.style.fontWeight = Math.round(700 + d * 150); });
+  moving = rest ? 0 : requestAnimationFrame(shape);
+}
+const play = () => { if (!light() && !moving) moving = requestAnimationFrame(shape); };
+const h1 = document.querySelector('h1');
+h1.addEventListener('pointermove', (e) => { if (light()) return; const b = letters.map((l) => l.getBoundingClientRect()), em = parseFloat(getComputedStyle(h1).fontSize); wave = null; want = b.map((r) => Math.max(0, 1 - Math.abs(e.clientX - (r.left + r.right) / 2) / em)); play(); });
+for (const e of ['pointerleave', 'pointercancel']) h1.addEventListener(e, () => { if (!wave) { want = letters.map(() => 0); play(); } });
+h1.addEventListener('click', (e) => { const i = letters.findIndex((l) => l.contains(e.target)); wave = { from: Math.max(0, i) }; play(); });
+
+// A weak device gets the light version: no moving font widths, no gliding
+if (navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) root.classList.add('light');
+function watch() { const gaps = []; let was; requestAnimationFrame(function f(t) { if (was && t - was < 250) gaps.push(t - was); was = t; if (gaps.length < 30 && !document.hidden) return requestAnimationFrame(f); if (gaps.length >= 30 && gaps.sort((a, b) => a - b)[15] > 28) root.classList.add('light'); }); }
+
+// When the shape changes, parts glide to their new place
+const parts = [...document.querySelectorAll('[data-part]')], above = parts.map((p) => parts.indexOf(p.parentElement.closest('[data-part]'))), running = []; let places, lastY = scrollY;
+function measure() {
+  const stuck = getComputedStyle(document.querySelector('.side')).position === 'sticky', s = scrollY;
+  return parts.map((p) => { let x = 0, y = 0; for (let e = p; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: p.offsetWidth, h: p.offsetHeight, fixed: stuck && p.closest('.side') ? y - s : null }; });
+}
+const seen = (p, s) => p.fixed ?? p.y - s;
+function reshape() {
+  const old = places, oldY = lastY; places = measure();
+  const mark = parts.findIndex((p, i) => above[i] >= 0 && !p.matches('.ctl') && old[i].y + old[i].h > oldY && old[i].y < oldY + innerHeight);
+  const jumped = old.some((o, i) => Math.abs(o.x - places[i].x) > 40 || Math.abs(o.y - places[i].y) > 40);
+  if (oldY > 0 && jumped && mark >= 0) { scrollTo({ top: places[mark].y - (old[mark].y - oldY), behavior: 'instant' }); places = measure(); }
+  lastY = scrollY; if (at) point(at, true);
+  if (light() || !jumped) return;
+  const gone = parts.map((p, i) => [old[i].x - places[i].x, seen(old[i], oldY) - seen(places[i], lastY)]), from = parts.map((p) => getComputedStyle(p).translate);
+  parts.forEach((p, i) => {
+    const up = gone[above[i]] || [0, 0], dx = gone[i][0] - up[0], dy = gone[i][1] - up[1]; if (Math.abs(dx) <= 40 && Math.abs(dy) <= 40) return;
+    const [cx, cy] = running[i]?.playState === 'running' ? from[i].split(' ').map(parseFloat) : [0, 0]; running[i]?.cancel();
+    const a = { translate: `${dx + (cx || 0)}px ${dy + (cy || 0)}px` }, b = { translate: '0px 0px' }, more = places[i].w - old[i].w;
+    if (p.dataset.open !== undefined && more > 40) { const out = +p.dataset.open ? 0 : -12, r = +p.dataset.open || 26; a.clipPath = `inset(${out}px ${rtl() ? out : more}px ${out}px ${rtl() ? more : out}px round ${r}px)`; b.clipPath = `inset(${out}px round ${r}px)`; }
+    running[i] = p.animate([a, b], SPRINGY);
+  });
+  watch();
+}
+addEventListener('scroll', () => { lastY = scrollY; }, { passive: true });
+places = measure(); addEventListener('resize', reshape);
+document.fonts.ready.then(() => { root.classList.toggle('plainfont', ![...document.fonts].some((f) => f.status === 'loaded')); places = measure(); if (!matchMedia('(hover:hover)').matches) { wave = { from: 0 }; play(); } });
+watch(); listen();
+</script>
+</body>
+</html>
