@@ -10,13 +10,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d6fff'/%3E%3Cpath d='M7 16h18M11 11l-5 5 5 5M21 11l5 5-5 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/GoogleSansFlex-Latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stretch.css"><link rel="stylesheet" href="site/site.css">
-<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t;if(localStorage.motion)document.documentElement.dataset.motion=localStorage.motion}catch{}</script>
 </head>
 <body class="st">
 <a class="st-btn st-skip" href="#play">Skip to the playground</a>
 <div class="st-progress reading" aria-hidden="true"><i></i></div>
 <header class="wrap top">
-  <nav class="st-tabs" aria-label="Sections"><a href="#play" aria-current="true">Play</a><a href="#guides">Guides</a><a href="#use">Use it</a></nav>
+  <nav class="st-tabs" aria-label="Sections"><a href="#play">Play</a><a href="#guides">Guides</a><a href="#use">Use it</a></nav>
   <div class="line"><a class="st-btn is-quiet" href="https://github.com/ethembeldagli/stretch">GitHub</a><button class="st-btn is-icon" id="theme" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button></div>
 </header>
 <main class="wrap">
@@ -80,6 +80,16 @@
     <div class="toy wide" id="keys" role="tabpanel" aria-labelledby="t-keys" hidden>
       <div class="stack"><p class="st-soft">Move with the arrow keys, a stick or the D-pad. Press a tile to light it and the ones beside it. Turn them all on.</p><div class="tiles" id="tiles" data-scroll="parts"></div><div class="line"><span class="st-num" id="count"></span><button class="st-btn is-quiet" id="again">Start again</button></div></div>
       <div class="stack"><h3 class="st-title">Keyboard</h3><div class="caps" id="kcaps"></div><h3 class="st-title">Controller</h3><div class="caps" id="pcaps"></div><p class="st-small st-soft" id="padname">Connect one and press any button.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2 class="st-heading" data-scroll="words">Why pick it</h2><p class="st-soft">Most design systems are parts you install and learn. This one is a page you give to your AI.</p>
+    <div class="st-rows why" data-scroll="parts">
+      <div class="st-row"><div><h3 class="st-title">Nothing to install</h3><p>Every colour, size and movement is in one prompt. Paste it and say what you want.</p></div></div>
+      <div class="st-row"><div><h3 class="st-title">Works in any language</h3><p>The same look in HTML, SwiftUI, Compose, Flutter, Qt and more, not only in one framework.</p></div></div>
+      <div class="st-row"><div><h3 class="st-title">It feels alive</h3><p>Words, buttons and layouts all move on the same spring. Weak devices get a lighter version by themselves.</p></div></div>
+      <div class="st-row"><div><h3 class="st-title">When to pick something else</h3><p>Stretch is new, and your AI builds the bigger parts from guides. If you need finished data tables and date pickers today, Material 3, Fluent or shadcn/ui have them ready.</p></div></div>
     </div>
   </section>
 

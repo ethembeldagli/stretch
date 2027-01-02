@@ -14,7 +14,8 @@ const detent = new WeakMap();
 addEventListener('input', (e) => { if (e.target.type !== 'range') return; const r = e.target, n = Math.round((r.value - r.min) / ((r.max || 100) - r.min) * 20); if (detent.get(r) !== n) { detent.set(r, n); tick(.7 + n / 25); } });
 addEventListener('change', (e) => { if (e.target.type !== 'range') tick(e.target.checked === false ? .8 : 1.1); });
 addEventListener('click', (e) => e.target.closest('button,a') && tick());
-$('#light').checked = light(); $('#light').onchange = (e) => { root.dataset.motion = e.target.checked ? 'light' : 'full'; };
+const motion = () => { $('#light').checked = light(); }; motion(); new MutationObserver(motion).observe(root, { attributes: true, attributeFilter: ['data-motion'] }); // it can also switch by itself
+$('#light').onchange = (e) => { root.dataset.motion = e.target.checked ? 'light' : 'full'; store('motion', root.dataset.motion); };
 
 /* ---------- a few numbers on one spring ---------- */
 function springy(start, draw) {
@@ -91,7 +92,7 @@ const toys = {
   moves() {
     const a = $('#actor'), say = (t) => { $('#what').textContent = t; };
     const M = [
-      ['Rise', 'Parts appear one after another', 'Once, when a screen opens. 24 px up, 55 ms apart.', () => { a.className = 'st-in'; a.innerHTML = '<div class="st-btn">First</div><div class="st-btn">Then this</div><div class="st-btn is-main">And then this</div>'; [...a.children].forEach((c, i) => c.style.setProperty('--i', i)); }],
+      ['Rise', 'Parts appear one after another', 'Once, when a screen opens. 24 px up, 55 ms apart.', () => { a.className = 'st-in'; a.innerHTML = '<div class="st-btn hi">First</div><div class="st-btn hi">Then this</div><div class="st-btn is-main">And then this</div>'; [...a.children].forEach((c, i) => c.style.setProperty('--i', i)); }],
       ['Widen', 'The word grows, the button stays', 'The label goes from width 100 to 130. Point at it, too.', () => { a.innerHTML = '<button class="st-hero"><span>Continue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; const s = a.querySelector('span'); requestAnimationFrame(() => requestAnimationFrame(() => { s.style.fontVariationSettings = '"wdth" 130'; setTimeout(() => { s.style.fontVariationSettings = ''; }, 800); })); }],
       ['Press', 'It gives a little, then springs back', 'Down to 96.5% in 120 ms, then back on the spring.', () => { a.innerHTML = '<button class="st-btn is-main" style="font-size:1.5rem;min-height:5.5rem;padding-inline:3rem">Press</button>'; a.firstChild.animate({ scale: [1, .93, .93] }, { duration: 200, easing: 'ease-out' }).finished.then(() => a.firstChild?.animate({ scale: [.93, 1] }, { duration: 500, easing: getComputedStyle(root).getPropertyValue('--spring') }), () => {}); }],
       ['Slide', 'One pill moves to the choice', 'Never two highlights. The same one travels.', () => { a.innerHTML = '<fieldset class="st-seg"><legend class="st-hide">Example</legend><label><input type="radio" name="mv" checked>Day</label><label><input type="radio" name="mv">Week</label><label><input type="radio" name="mv">Month</label></fieldset>'; init(a); const r = a.querySelectorAll('input'); [2, 0, 1].forEach((n, i) => setTimeout(() => r[n].isConnected && r[n].click(), 350 + i * 650)); }],
@@ -138,8 +139,8 @@ $('#theme').onclick = () => { root.dataset.theme = theme() === 'dark' ? 'light' 
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => own ? use(own) : paint());
 
 /* ---------- the prompt and the guides, always the newest files ---------- */
-const prompt = fetch('PROMPT.md').then((r) => r.ok ? r.text() : Promise.reject()); let text; prompt.then((t) => { text = t; }, () => {});
-document.addEventListener('click', (e) => { if (e.target.closest('[data-prompt]')) text ? copy(text, 'Prompt copied. Paste it into your AI chat.') : open2(); const s = e.target.closest('[data-say]'); if (s) copy(s.dataset.say, 'Copied. Paste it after the prompt.'); });
+const prompt = fetch('PROMPT.md').then((r) => r.ok ? r.text() : Promise.reject()); prompt.catch(() => {});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-prompt]')) prompt.then((t) => copy(t, 'Prompt copied. Paste it into your AI chat.'), open2); const s = e.target.closest('[data-say]'); if (s) copy(s.dataset.say, 'Copied. Paste it after the prompt.'); });
 const open2 = () => { location.href = 'PROMPT.md'; };
 fetch('GUIDES.md').then((r) => r.ok ? r.text() : Promise.reject()).then((md) => {
   const ALSO = { 'systems/android.md': 'one ui samsung pixel hyperos rom lineageos phone', 'systems/hyprland.md': 'linux', 'systems/kde.md': 'linux desktop', 'systems/gnome.md': 'linux desktop ubuntu', 'systems/ios.md': 'iphone ipad', 'systems/macos.md': 'apple mac', 'uses/browser.md': 'chrome zen', 'uses/watch.md': 'smartwatch apple wear', 'languages/qt.md': 'python c++', 'languages/compose.md': 'kotlin android', 'languages/slint.md': 'rust' };
@@ -156,9 +157,9 @@ fetch('GUIDES.md').then((r) => r.ok ? r.text() : Promise.reject()).then((md) => 
 
 /* the bar at the top, and the buttons beside the tabs leave while reading on */
 let before = scrollY, due = false; const bar = $('.reading'), head = $('.top');
-const read = () => { due = false; const y = scrollY; bar.style.setProperty('--p', y / Math.max(1, root.scrollHeight - innerHeight)); if (Math.abs(y - before) > 6) { head.classList.toggle('is-down', y > before && y > 160); before = y; } };
+const read = () => { due = false; const y = clamp(scrollY, 0, root.scrollHeight - innerHeight); bar.style.setProperty('--p', y / Math.max(1, root.scrollHeight - innerHeight)); if (Math.abs(y - before) > 6) { head.classList.toggle('is-down', y > before && y > 160); before = y; } };
 addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(read); } }, { passive: true });
 
-/* the section on screen is the chosen one at the top */
-const nav = $('.top .st-tabs'), seen = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) for (const a of nav.querySelectorAll('a')) a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }, { rootMargin: '-45% 0px -50%' });
+/* the section on screen is the chosen one at the top; none at the start of the page */
+const nav = $('.top .st-tabs'), here = new Set(), seen = new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? here.add(e.target.id) : here.delete(e.target.id); for (const a of nav.querySelectorAll('a')) here.has(a.hash.slice(1)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }, { rootMargin: '-45% 0px -50%' });
 for (const s of document.querySelectorAll('section')) seen.observe(s);

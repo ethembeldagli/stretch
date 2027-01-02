@@ -36,9 +36,10 @@ function pill(box) {
     if (quick) { i.offsetWidth; i.style.transition = ''; }
     const a = box.getBoundingClientRect(), b = to.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: quick || calm() ? 'instant' : 'smooth' });
   };
-  box.addEventListener('change', () => put());
+  const more = () => box.classList.toggle('is-more', box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 8); // fades the end while there is more to the side
+  box.addEventListener('scroll', more, { passive: true }); box.addEventListener('change', () => put());
   new MutationObserver(() => put()).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected'] });
-  new ResizeObserver(() => put(true)).observe(box); document.fonts?.ready.then(() => put(true));
+  new ResizeObserver(() => { put(true); more(); }).observe(box); document.fonts?.ready.then(() => { put(true); more(); });
 }
 
 // When the window or a container changes shape, the children of these boxes glide to their new place instead of jumping.
