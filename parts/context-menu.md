@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: it appears in place over 600 ms with ease out. Reduced motion shows it at once.
 - **Keyboard and screen reader**: the menu key or Shift and F10 opens it, and Escape closes it. Announce the item it belongs to.
 - **Common mistake**: hiding the only delete action behind a right click. Keyboard and touch users can't reach it.
+
+Exact code: [design/code/context-menu.html](../design/code/context-menu.html).

@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: when the avatar is a button, its label is the person's name and the action, such as "Open profile for Sam".
 - **Safety**: use only pictures the person gave me or that I have permission to show. Never pull a picture from another site.
 - **Common mistake**: a picture that has no alt text, or an avatar that is the only sign of who wrote a message.
+
+Exact code: [design/code/avatar.html](../design/code/avatar.html).

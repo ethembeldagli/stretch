@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: it rises 24 px and fades in over 600 ms with ease out. The page behind stays still. Reduced motion shows it at once.
 - **Keyboard and screen reader**: focus moves in, Tab stays inside, and Escape closes. Give it a title, and return focus to the button that opened it.
 - **Safety**: say in words what will happen and whether it can be undone. Common mistake: a question the screen could answer inline.
+
+Exact code: [design/code/dialog.html](../design/code/dialog.html).

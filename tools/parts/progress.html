@@ -1,0 +1,9 @@
+<style>
+.busy>i{width:40%;transform:none;animation:busy 1.2s var(--out) infinite}
+@keyframes busy{from{translate:-100% 0}to{translate:250% 0}}
+</style>
+<p id="a">Uploading 3 of 8 photos</p>
+<div class="st-progress" role="progressbar" aria-labelledby="a" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3"><i style="--p:.375"></i></div>
+<p id="b">Preparing your export</p>
+<!-- no amount known: no aria-valuenow -->
+<div class="st-progress busy" role="progressbar" aria-labelledby="b"><i></i></div>

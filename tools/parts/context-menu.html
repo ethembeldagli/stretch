@@ -1,0 +1,17 @@
+<div class="st-rows">
+  <div class="st-row" data-context><div><h3 class="st-title">Report.pdf</h3><p>Right-click, or use the button</p></div><button type="button" class="st-btn is-icon" aria-label="Actions for Report.pdf" data-menu="ctx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
+</div>
+<div class="st-menu" id="ctx" popover>
+  <button type="button">Rename</button>
+  <button type="button">Duplicate</button>
+  <button type="button" disabled>Move</button>
+  <button type="button" class="is-bad">Delete</button>
+</div>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  import { more } from "https://getstretch.ethembeldagli.dev/more.js";
+  init(); more();
+</script>
+<script>
+  document.querySelector("[data-context]").addEventListener("contextmenu", (e) => { e.preventDefault(); e.currentTarget.querySelector("[data-menu]").click(); });
+</script>

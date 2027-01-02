@@ -1,0 +1,16 @@
+<style>
+.check{display:flex;align-items:center;gap:var(--s3);min-height:2.75rem;cursor:pointer}
+.check input{flex:none;width:1.375rem;height:1.375rem;margin:0;accent-color:var(--accent-small)}
+.check:has(:disabled){opacity:.38}
+.error{color:var(--bad);font-size:var(--small)}
+</style>
+<fieldset>
+  <legend class="st-title">Send me</legend>
+  <label class="check"><input type="checkbox" id="all">Everything</label>
+  <label class="check"><input type="checkbox" checked>Order updates</label>
+  <label class="check"><input type="checkbox">Newsletter</label>
+  <label class="check"><input type="checkbox" disabled>Text messages</label>
+</fieldset>
+<label class="check"><input type="checkbox" aria-invalid="true" aria-describedby="e">I accept the terms</label>
+<p class="error" id="e">Tick this to continue.</p>
+<script>all.indeterminate = true;</script>

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Short windows**: keep the title and the back button visible, and let the rest scroll away.
 - **Keyboard and screen reader**: the back button says where it goes, such as "Back to orders". Focus order runs from the back button to the title and then the actions.
 - **Common mistake**: five icon-only buttons in a row. On a phone this becomes a cramped, unlabelled strip.
+
+Exact code: [design/code/top-bar.html](../design/code/top-bar.html).

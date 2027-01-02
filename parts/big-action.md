@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion and keys**: the spring runs on press and hover. Enter or Space presses it. Reduced motion drops the scale and the growing label.
 - **Screen reader**: read it as one button with its full label. Announce loading once.
 - **Common mistake**: a label that grows into the space of other parts. If the action charges money, put the amount in the label.
+
+Exact code: [design/code/big-action.html](../design/code/big-action.html).

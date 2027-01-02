@@ -1,0 +1,13 @@
+<style>
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.crumbs li{display:flex;align-items:center;gap:var(--s2);min-height:2.75rem}
+.crumbs li+li::before{content:"/";color:var(--soft)}
+.crumbs [aria-current]{font-weight:650}
+</style>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol class="crumb-list">
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Garden</a></li>
+    <li aria-current="page">Planting plan</li>
+  </ol>
+</nav>

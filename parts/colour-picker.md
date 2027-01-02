@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the marker follows the pointer while dragging and springs into place on release. Reduced motion jumps.
 - **Keyboard and screen reader**: arrows move the marker, and a text field takes a hex value. Read the colour name and value in words.
 - **Common mistake**: letting people pick text that can't be read on the background. Check text at 4.5:1.
+
+Exact code: [design/code/colour-picker.html](../design/code/colour-picker.html).

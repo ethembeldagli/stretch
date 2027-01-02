@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Review**: the last step shows a summary of what will happen, including any price or fee, before the final button.
 - **Keyboard and screen reader**: move focus to the new step's heading when the step changes.
 - **Common mistake**: a final button that says "Submit" and charges money without a summary first.
+
+Exact code: [design/code/steps-and-wizard.html](../design/code/steps-and-wizard.html).

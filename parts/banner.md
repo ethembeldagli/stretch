@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: announce the message once with a live region. The close button is reachable with Tab.
 - **Safety**: a banner about money, safety or data must say what to do, not only that there is a problem.
 - **Common mistake**: a banner that covers the big action or the top of a form.
+
+Exact code: [design/code/banner.html](../design/code/banner.html).

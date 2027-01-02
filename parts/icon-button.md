@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: press uses the spring. A tooltip fades in over 200 ms.
 - **Keyboard and screen reader**: use a real button with a text label, so a screen reader doesn't say only button. Show a tooltip on hover or focus.
 - **Common mistake**: no label at all, or a target smaller than 44 px.
+
+Exact code: [design/code/icon-button.html](../design/code/icon-button.html).

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the details slide in with the spring, and the list glides to its new width.
 - **Keyboard and screen reader**: arrow keys move through the list. Enter opens the item and moves focus to its details.
 - **Common mistake**: losing a draft in the details when the list updates, or resetting the selection after a resize.
+
+Exact code: [design/code/split-view.html](../design/code/split-view.html).

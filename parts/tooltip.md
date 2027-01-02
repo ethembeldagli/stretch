@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: fades in over 200 ms. Reduced motion shows it at once.
 - **Keyboard and screen reader**: it shows on focus, and is linked to the control as its description.
 - **Common mistake**: a disabled button explained only in a tooltip. Say why in words beside it.
+
+Exact code: [design/code/tooltip.html](../design/code/tooltip.html).

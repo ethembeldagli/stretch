@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: file rows rise in over 600 ms. Reduced motion shows everything at once.
 - **Keyboard and screen reader**: the choose button opens the file dialog with Enter or Space. Announce uploading and done.
 - **Safety**: check the file type on the server, not only in the browser. Common mistake: a drop-only area with no button.
+
+Exact code: [design/code/file-upload.html](../design/code/file-upload.html).

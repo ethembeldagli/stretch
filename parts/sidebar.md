@@ -11,3 +11,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: use a nav element with a label. Tab moves through the items, and the focus outline stays visible.
 - **Ready for the web**: `st-side` in `more.css` and `more.js`.
 - **Common mistake**: icons with no words. Show the label next to each item, or it is not clear what the item does.
+
+Exact code: [design/code/sidebar.html](../design/code/sidebar.html).

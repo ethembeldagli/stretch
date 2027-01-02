@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: on first load the card rises 24 px and fades in over 600 ms, with ease out. Cards glide to new places with the spring when the width changes.
 - **Keyboard and screen reader**: if the whole card is clickable, make it one link or button. Read the title first.
 - **Common mistake**: two links to the same place inside one card, so keyboard users stop twice for one thing.
+
+Exact code: [design/code/card.html](../design/code/card.html).

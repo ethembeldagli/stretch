@@ -1,0 +1,14 @@
+<style>
+.code{border-radius:var(--r-card);background:var(--raise);padding:var(--s3)}
+.code figcaption{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-left:var(--s2)}
+.code pre{margin:var(--s2) 0 0;padding:var(--s4);overflow-x:auto;border-radius:var(--r-inner);background:var(--well);font-size:var(--small)}
+.code .st-btn{background:var(--raise-hi)}
+</style>
+<figure class="code">
+  <figcaption>Terminal <button type="button" class="st-btn" id="copy">Copy</button></figcaption>
+  <pre tabindex="0"><code id="src">npm install
+npm run dev</code></pre>
+</figure>
+<script>
+  copy.onclick = () => navigator.clipboard.writeText(src.textContent).then(() => copy.textContent = "Copied");
+</script>

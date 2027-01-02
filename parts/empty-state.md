@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the empty message fades in once. No bounce.
 - **Screen reader**: the message is text in the page, read in order, not an image.
 - **Common mistake**: a dead end with no button, or the words "Nothing here" with no reason and no way forward.
+
+Exact code: [design/code/empty-state.html](../design/code/empty-state.html).

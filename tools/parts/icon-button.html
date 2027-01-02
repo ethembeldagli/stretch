@@ -1,0 +1,13 @@
+<style>
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.st-btn[aria-pressed=true]{color:var(--accent-text)!important}
+.spin{display:inline-block;width:1.25rem;height:1.25rem;border-radius:99rem;border:3px solid var(--line);border-top-color:var(--text);animation:spin .8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+</style>
+<div class="line">
+  <button type="button" class="st-btn is-icon" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="st-btn is-icon" aria-label="Favourite" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z"/></svg></button>
+  <button type="button" class="st-btn is-icon is-quiet" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="st-btn is-icon" aria-label="More" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+  <button type="button" class="st-btn is-icon" aria-label="Syncing" aria-busy="true"><i class="spin" aria-hidden="true"></i></button>
+</div>

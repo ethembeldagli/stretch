@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: Enter or Space opens, arrows move, and Escape closes and returns focus. Announce a menu with its item count.
 - **Ready for the web**: `st-menu` in `more.css` and `more.js`.
 - **Common mistake**: a delete action right under the safe one, so people tap it by accident.
+
+Exact code: [design/code/menu.html](../design/code/menu.html).

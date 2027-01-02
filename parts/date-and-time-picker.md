@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: arrows move by day, Page Up and Page Down by month, and Enter chooses. Read the full date in words.
 - **Ready for the web**: `data-date` on a date input, with `more.css` and `more.js`.
 - **Common mistake**: no time zone for a booking or deadline. Write the zone in words.
+
+Exact code: [design/code/date-and-time-picker.html](../design/code/date-and-time-picker.html).

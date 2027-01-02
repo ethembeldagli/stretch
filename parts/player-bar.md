@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Remote or controller**: the focused control is always visible and the bar can be reached by direction keys.
 - **Safety**: never start sound on its own. Pause other sound when this one starts.
 - **Common mistake**: a seek bar that is only a few pixels high, which is impossible to hit on a phone.
+
+Exact code: [design/code/player-bar.html](../design/code/player-bar.html).

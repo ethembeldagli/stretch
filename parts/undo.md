@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Safety**: never promise Undo for a payment, a sent message or a transfer unless the service can really reverse it. Say so when it cannot.
 - **Keep the data**: undo puts back the same text, order and place, not a blank copy.
 - **Common mistake**: an Undo that works only for the last item, or one that quietly fails.
+
+Exact code: [design/code/undo.html](../design/code/undo.html).

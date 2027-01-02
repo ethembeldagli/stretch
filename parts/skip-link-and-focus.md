@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Reduced motion**: focus moves at once. No sliding to the new place.
 - **Screen reader**: use real headings and landmarks, so people can jump between sections.
 - **Common mistake**: a skip link that is hidden until a mouse hovers, or a focus outline that is too pale to see on raise.
+
+Exact code: [design/code/skip-link-and-focus.html](../design/code/skip-link-and-focus.html).

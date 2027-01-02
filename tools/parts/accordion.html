@@ -1,0 +1,16 @@
+<style>
+.fold{border-radius:var(--r-card);background:var(--raise)}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:5.5rem;padding:var(--s3) var(--s5);cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary svg{flex:none;transition:rotate var(--move) var(--spring)}
+.fold[open] summary svg{rotate:180deg}
+.fold p{padding:0 var(--s5) var(--s5);max-width:38rem}
+</style>
+<details class="fold" open>
+  <summary><span class="st-title">Delivery</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <p>Orders leave within two working days.</p>
+</details>
+<details class="fold">
+  <summary><span class="st-title">Returns</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <p>Send it back within 30 days.</p>
+</details>

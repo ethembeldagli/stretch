@@ -1,0 +1,14 @@
+<style>
+.tip{position:relative;display:inline-block;align-self:flex-start;margin-top:var(--s2)}
+.tip [role=tooltip]{position:absolute;left:calc(100% + var(--s2));top:50%;translate:0 -50%;width:max-content;max-width:12rem;padding:var(--s2) var(--s3);border-radius:var(--r-inner);background:var(--raise-hi);font-size:var(--small);visibility:hidden;opacity:0;transition:opacity var(--fast),visibility var(--fast)}
+.tip:is(:hover,:focus-within):not(.is-off) [role=tooltip]{visibility:visible;opacity:1}
+</style>
+<span class="tip">
+  <button type="button" class="st-btn is-icon" aria-label="More" aria-describedby="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+  <span role="tooltip" id="t">Rename, move or delete</span>
+</span>
+<script>
+  const tip = document.querySelector(".tip");
+  addEventListener("keydown", (e) => { if (e.key === "Escape") tip.classList.add("is-off"); });
+  tip.onpointerleave = tip.onfocusout = () => tip.classList.remove("is-off");
+</script>

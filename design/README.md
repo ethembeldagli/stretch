@@ -9,6 +9,7 @@ These files are the source. Change something here, and every guide follows, beca
 | [type.md](type.md) | Font, sizes, weights and widths |
 | [shape.md](shape.md) | Spacing, corners and heights |
 | [motion.md](motion.md) | The spring and every animation |
+| [sound.md](sound.md) | Sounds and vibration |
 | [parts.md](parts.md) | Which part to use when |
 | [sizes.md](sizes.md) | Any window shape and size |
 | [speed.md](speed.md) | How light and fast it must be |
@@ -16,6 +17,8 @@ These files are the source. Change something here, and every guide follows, beca
 | [always.md](always.md), [never.md](never.md) | The rules |
 
 The working code is in [stretch.css](../stretch.css), [stretch.js](../stretch.js), [controls.js](../controls.js) and [scroll.js](../scroll.js).
+
+[code/](code/) holds exact working code for every part and all values in `values.json`, made from the CSS by `tools/code.py`.
 
 ## To change or add something
 1. Edit the file here, for example add an animation to `motion.md`. A new file is picked up by itself.

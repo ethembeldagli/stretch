@@ -1,3 +1,4 @@
+import { sounds, play } from '../sound.js';
 import { init, stretchy, toast, accent, contrast, light, restyle } from '../stretch.js';
 import { more } from '../more.js';
 import { controls } from '../controls.js';
@@ -8,13 +9,9 @@ const store = (k, v) => { try { localStorage[k] = v; } catch {} };
 const copy = (text, said) => navigator.clipboard.writeText(text).then(() => toast(said), () => toast('Copying is blocked here. Select the text and copy it by hand.'));
 init(); stretchy($('#name')); controls(); scroll();
 
-/* ---------- sound: a soft tick, only when switched on ---------- */
-let audio; const wantSound = $('#sound');
-const tick = (pitch = 1) => { if (!wantSound.checked) return; audio ??= new AudioContext(); const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(); o.frequency.setValueAtTime(900 * pitch, t); o.frequency.exponentialRampToValueAtTime(260 * pitch, t + .04); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0005, t + .07); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .08); };
-const detent = new WeakMap();
-addEventListener('input', (e) => { if (e.target.type !== 'range') return; const r = e.target, n = Math.round((r.value - r.min) / ((r.max || 100) - r.min) * 20); if (detent.get(r) !== n) { detent.set(r, n); tick(.7 + n / 25); } });
-addEventListener('change', (e) => { if (e.target.type !== 'range') tick(e.target.checked === false ? .8 : 1.1); });
-addEventListener('click', (e) => e.target.closest('button,a') && tick());
+/* ---------- sound: only when switched on ---------- */
+const wantSound = $('#sound'), tick = (pitch = 1) => play('tick', pitch);
+wantSound.checked = sounds(); wantSound.onchange = () => sounds(wantSound.checked);
 const motion = () => { $('#light').checked = light(); }; motion(); new MutationObserver(motion).observe(root, { attributes: true, attributeFilter: ['data-motion'] }); // it can also switch by itself
 $('#light').onchange = (e) => { root.dataset.motion = e.target.checked ? 'light' : 'full'; store('motion', root.dataset.motion); };
 
@@ -121,7 +118,7 @@ const toys = {
   },
   keys() {
     const box = $('#tiles'), N = 5; box.innerHTML = Array.from({ length: 20 }, (_, i) => `<button aria-pressed="false" aria-label="Tile ${i + 1}"></button>`).join(''); const all = [...box.children];
-    const show = () => { const n = all.filter((t) => t.ariaPressed === 'true').length; $('#count').textContent = n === 20 ? 'All of them. Nice.' : `${n} of 20 lit`; if (n === 20) { tick(1.6); all.forEach((t, i) => setTimeout(() => hit(t), i * 30)); } };
+    const show = () => { const n = all.filter((t) => t.ariaPressed === 'true').length; $('#count').textContent = n === 20 ? 'All of them. Nice.' : `${n} of 20 lit`; if (n === 20) { play('done'); all.forEach((t, i) => setTimeout(() => hit(t), i * 30)); } };
     const hit = (t) => { t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); }, flip = (i) => { const t = all[i]; t.ariaPressed = t.ariaPressed !== 'true'; hit(t); };
     box.onclick = (e) => { const i = all.indexOf(e.target); if (i < 0) return; flip(i); if (i % N) flip(i - 1); if (i % N < N - 1) flip(i + 1); if (i >= N) flip(i - N); if (i + N < 20) flip(i + N); show(); };
     // start from the solved board and undo random presses, so it can always be solved

@@ -1,0 +1,131 @@
+{
+ "about": "Every Stretch value. Made by tools/code.py, don't edit. px means a point or dp in native apps.",
+ "colours_dark": {
+  "bg": "#111214",
+  "raise": "#1b1d20",
+  "raise_hi": "#25282c",
+  "well": "#08090a",
+  "line": "#33373d",
+  "edge": "#6f757f",
+  "text": "#f5f6f7",
+  "soft": "#9a9fa8",
+  "accent": "#3d6fff",
+  "accent_hi": "#5583ff",
+  "accent_small": "#3566f6",
+  "accent_text": "#7c9dff",
+  "on_accent": "#ffffff",
+  "bad": "#ff6b5e"
+ },
+ "colours_light": {
+  "bg": "#f3f4f6",
+  "raise": "#ffffff",
+  "raise_hi": "#e9ebef",
+  "well": "#e2e5ea",
+  "line": "#cdd2d9",
+  "edge": "#7b818b",
+  "text": "#111214",
+  "soft": "#5a606a",
+  "accent": "#2f62f5",
+  "accent_hi": "#2453dc",
+  "accent_small": "#2f62f5",
+  "accent_text": "#2453dc",
+  "on_accent": "#ffffff",
+  "bad": "#c0281c"
+ },
+ "spacing_px": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48,
+  72
+ ],
+ "corners_px": {
+  "card": 26,
+  "control": 18,
+  "inner": 13,
+  "inner_padding": 5
+ },
+ "sizes_px": {
+  "control_height": 52,
+  "big_action_height": 88,
+  "row_min_height": 88,
+  "touch_target_min": 44,
+  "table_row_height": 64
+ },
+ "font": {
+  "family": "Google Sans Flex",
+  "fallback": "system-ui"
+ },
+ "type": {
+  "display": {
+   "size": "clamp(3rem, min(11vw, 22vh), 9.5rem)",
+   "weight": 700,
+   "width_percent": 106,
+   "line_height_ratio": 0.9,
+   "letter_spacing_em": -0.035
+  },
+  "heading": {
+   "size": "clamp(1.75rem, 4vw, 2.25rem)",
+   "weight": 680,
+   "width_percent": 98,
+   "line_height_ratio": 1.1,
+   "letter_spacing_em": -0.02
+  },
+  "title": {
+   "size_rem": 1.375,
+   "size_px": 22,
+   "weight": 620,
+   "width_percent": 100,
+   "line_height_ratio": 1.25,
+   "letter_spacing_em": -0.012
+  },
+  "body": {
+   "size_rem": 1,
+   "size_px": 16,
+   "weight": 450,
+   "width_percent": 100,
+   "line_height_ratio": 1.5,
+   "letter_spacing_em": 0
+  },
+  "button": {
+   "size_rem": 1,
+   "size_px": 16,
+   "weight": 600,
+   "width_percent": 100,
+   "line_height_ratio": 1.25,
+   "letter_spacing_em": 0
+  },
+  "small": {
+   "size_rem": 0.875,
+   "size_px": 14,
+   "weight": 450,
+   "width_percent": 100,
+   "line_height_ratio": 1.5,
+   "letter_spacing_em": 0
+  }
+ },
+ "spring": {
+  "stiffness": 574,
+  "damping_per_s": 27,
+  "mass": 1,
+  "duration_ms": 500,
+  "css_linear": "linear(0.0000,0.1021,0.3280,0.5822,0.8050,0.9684,1.0674,1.1112,1.1154,1.0963,1.0674,1.0383,1.0146,0.9984,0.9894,0.9863,0.9871,0.9899,0.9934,0.9967,0.9991,1.0007,1.0015,1.0016,1.0000)"
+ },
+ "ease_out_cubic_bezier": [
+  0.22,
+  1,
+  0.36,
+  1
+ ],
+ "timing_ms": {
+  "colour": 200,
+  "move": 500,
+  "appear": 600,
+  "press": 120,
+  "stagger": 55
+ },
+ "pressed_scale": 0.965
+}

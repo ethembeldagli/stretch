@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: Enter or Space opens a section. The header says expanded or collapsed.
 - **Safety**: if a closed section hides a fee, a deadline or a warning, show that line outside the accordion.
 - **Common mistake**: an error inside a closed section. Open the section that has the error and move focus to it.
+
+Exact code: [design/code/accordion.html](../design/code/accordion.html).

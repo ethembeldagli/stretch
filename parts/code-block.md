@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Screen reader**: the block is read as code, with the language named if known.
 - **Keyboard**: the block can be focused and scrolled with arrow keys.
 - **Common mistake**: a block that looks like code but cannot be selected, or a copy button that copies the line numbers too.
+
+Exact code: [design/code/code-block.html](../design/code/code-block.html).

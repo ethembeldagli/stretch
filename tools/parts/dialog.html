@@ -1,0 +1,12 @@
+<style>
+.st-dialog{position:static;display:block}
+</style>
+<!-- open it with showModal(), never with the open attribute; focus returns by itself -->
+<dialog class="st-dialog" open aria-labelledby="t">
+  <h2 class="st-title" id="t">Delete this album?</h2>
+  <p class="st-soft">Its 48 photos are removed for good.</p>
+  <form method="dialog" class="st-acts">
+    <button class="st-btn">Keep album</button>
+    <button class="st-btn is-bad">Delete album</button>
+  </form>
+</dialog>

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: arrow keys move between tiles. Each picture has alt text that says what it shows.
 - **Safety**: remove location data from a photo before I show it to other people. Ask me before I publish photos of other people.
 - **Common mistake**: loading full-size originals for a phone screen, which makes the page slow.
+
+Exact code: [design/code/photo-grid.html](../design/code/photo-grid.html).

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the pill slides with the spring. The page change is a short fade, not a full slide.
 - **Keyboard and screen reader**: items are real buttons or links in a nav region. Each says the place and whether it is chosen.
 - **Common mistake**: a bar that covers the big action or the last row of a list. Check the bottom of each screen at 320 px wide.
+
+Exact code: [design/code/bottom-bar.html](../design/code/bottom-bar.html).

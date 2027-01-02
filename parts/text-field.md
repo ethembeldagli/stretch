@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the label never moves. An error slides in with ease out over 600 ms. Reduced motion shows it at once.
 - **Keyboard and screen reader**: use a real input. Tie label, help and error to it.
 - **Common mistake**: placeholder text used as the label. It vanishes once people type.
+
+Exact code: [design/code/text-field.html](../design/code/text-field.html).

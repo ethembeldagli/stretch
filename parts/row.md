@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: on hover or focus the title grows from width 100 to 116, so leave room. One highlight glides between rows with the spring.
 - **Keyboard and screen reader**: up and down move the focus, and Enter opens. Read the value with the title, such as Notifications, on.
 - **Common mistake**: several controls in one row, or a row under 88 px.
+
+Exact code: [design/code/row.html](../design/code/row.html).

@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: results fade in over 600 ms. The list does not jump while typing. Reduced motion shows results at once.
 - **Keyboard and screen reader**: Enter searches, the down arrow enters the results, and Escape clears. Announce the result count once, not on every key.
 - **Common mistake**: searching on every key press with no pause, so the list flickers.
+
+Exact code: [design/code/search-box.html](../design/code/search-box.html).

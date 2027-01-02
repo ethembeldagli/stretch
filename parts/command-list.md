@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the highlight glides with the spring, and filtering fades rows in. Reduced motion changes at once.
 - **Keyboard and screen reader**: type to filter, arrows move, Enter runs, Escape closes. Announce a listbox with its result count.
 - **Common mistake**: listing commands that can't run right now.
+
+Exact code: [design/code/command-list.html](../design/code/command-list.html).

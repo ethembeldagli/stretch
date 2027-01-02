@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the height grows with the spring, and the scroll position stays put. Reduced motion changes at once.
 - **Keyboard and screen reader**: Enter makes a new line unless I tell you Enter sends. Read the label, error and any limit.
 - **Common mistake**: a field that grows and pushes the Save or Send button off screen.
+
+Exact code: [design/code/text-area.html](../design/code/text-area.html).

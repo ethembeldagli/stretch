@@ -1,0 +1,16 @@
+<style>
+button.st-row{width:100%;border:0;background:none;text-align:start;cursor:pointer}
+.st-row.is-on{background:var(--raise)}
+</style>
+<label class="st-field">Command
+  <input type="search" placeholder="Type a command" aria-controls="list">
+</label>
+<div class="st-rows" id="list">
+  <button class="st-row is-on" type="button"><div><h3 class="st-title">New note</h3><p>Ctrl N</p></div></button>
+  <button class="st-row" type="button"><div><h3 class="st-title">Export</h3><p>Ctrl E</p></div></button>
+  <button class="st-row" type="button" disabled><div><h3 class="st-title">Share</h3><p>Needs a connection</p></div></button>
+</div>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  init();
+</script>

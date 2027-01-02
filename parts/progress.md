@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Honesty**: never show 100 percent until the work is really done. Say what is still happening.
 - **Safety**: for a payment or a file being deleted, say clearly whether it can be stopped, and how.
 - **Common mistake**: a bar that loops forever with no way to cancel or retry.
+
+Exact code: [design/code/progress.html](../design/code/progress.html).

@@ -1,0 +1,19 @@
+<style>
+.tree summary,.tree a{display:flex;align-items:center;gap:var(--s3);min-height:5.5rem;padding:0 var(--s4);border-radius:var(--r-card);color:var(--text);text-decoration:none;cursor:pointer;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree :is(summary,a):hover,.tree [aria-current]{background:var(--raise)}
+.tree summary svg{transition:rotate var(--move) var(--spring)}
+.tree [open]>summary svg{rotate:90deg}
+.tree ul{padding-left:var(--s5)}
+</style>
+<nav class="tree" aria-label="Files">
+  <details open>
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="st-title">Documents</span></summary>
+    <ul class="kids">
+      <li><a href="#" aria-current="page"><span class="st-title">Letter.txt</span></a></li>
+      <li><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="st-title">Taxes</span></summary>
+        <ul class="kids"><li><a href="#"><span class="st-title">2026.pdf</span></a></li></ul>
+      </details></li>
+    </ul>
+  </details>
+</nav>

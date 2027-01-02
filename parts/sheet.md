@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: it rises with the spring over 500 ms. Dragging down follows the finger, then closes or springs back. Reduced motion shows it at once.
 - **Keyboard and screen reader**: focus moves in, Tab stays inside, and Escape closes. Give it a title.
 - **Common mistake**: closing only by swiping. Always add a close button, because people who can't swipe get stuck.
+
+Exact code: [design/code/sheet.html](../design/code/sheet.html).

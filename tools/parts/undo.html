@@ -1,0 +1,5 @@
+<style>
+.st-toast{display:flex;align-items:center;gap:var(--s4);width:max-content;padding-block:var(--s2)}
+</style>
+<div class="st-toast" role="status">Message archived <button type="button" class="st-btn" id="u">Undo</button></div>
+<script>u.onclick = () => u.parentElement.textContent = "Message restored";</script>

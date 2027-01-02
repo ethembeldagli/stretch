@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Screen reader**: mark the area as busy while it loads, then announce the result once.
 - **Keep what is there**: when a new page of data loads, keep the old items on screen until the new ones are ready.
 - **Common mistake**: a spinner that never stops when the network drops. Every loading state needs an error path.
+
+Exact code: [design/code/loading.html](../design/code/loading.html).

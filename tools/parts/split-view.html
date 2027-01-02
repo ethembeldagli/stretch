@@ -1,0 +1,24 @@
+<style>
+.split-box{container-type:inline-size}
+.split{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:var(--s4)}
+.back{display:none}
+@container (max-width:40rem){.split{grid-template-columns:minmax(0,1fr)}.back{display:inline-flex}.split:not(.is-open) .detail,.split.is-open .list{display:none}}
+</style>
+<div class="split-box">
+  <div class="split" id="s">
+    <div class="list">
+<div class="st-rows">
+  <a class="st-row" href="#d" aria-current="true"><div><h3 class="st-title">Trip plan</h3><p>Today</p></div></a>
+  <a class="st-row" href="#d"><div><h3 class="st-title">Budget</h3><p>Monday</p></div></a>
+</div>
+    </div>
+    <article class="detail st-card" id="d">
+      <button type="button" class="st-btn back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> Notes</button>
+      <h2 class="st-title">Trip plan</h2>
+      <p class="st-soft">Train at nine, then the ferry.</p>
+    </article>
+  </div>
+</div>
+<script>
+  s.onclick = (e) => { if (e.target.closest(".list a")) s.classList.add("is-open"); if (e.target.closest(".back")) s.classList.remove("is-open"); };
+</script>

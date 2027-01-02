@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: when the buttons change the value, the old number slides out and the new one slides in. Reduced motion changes at once.
 - **Keyboard and screen reader**: typing fills the number, arrows step it, and Enter confirms. Announce the minimum, maximum and unit.
 - **Common mistake**: checking the range only after Save. If the number is money, show the total before anything is charged.
+
+Exact code: [design/code/number-field.html](../design/code/number-field.html).

@@ -1,0 +1,13 @@
+<div class="st-rows">
+  <div class="st-row is-wrap" draggable="true"><div><h3 class="st-title">Flour</h3><p>Aisle 3</p></div><div class="st-pair"><button type="button" class="st-btn" data-move="-1" disabled>Up</button><button type="button" class="st-btn" data-move="1">Down</button></div></div>
+  <div class="st-row is-wrap" draggable="true"><div><h3 class="st-title">Eggs</h3><p>Aisle 1</p></div><div class="st-pair"><button type="button" class="st-btn" data-move="-1">Up</button><button type="button" class="st-btn" data-move="1">Down</button></div></div>
+  <div class="st-row is-wrap" draggable="true"><div><h3 class="st-title">Plums</h3><p>Fruit</p></div><div class="st-pair"><button type="button" class="st-btn" data-move="-1">Up</button><button type="button" class="st-btn" data-move="1" disabled>Down</button></div></div>
+</div>
+<script>
+  const list = document.querySelector(".st-rows"); let held;
+  const ends = () => [...list.children].forEach((r, i, a) => { const [u, d] = r.querySelectorAll("[data-move]"); u.disabled = !i; d.disabled = i === a.length - 1; });
+  list.onclick = (e) => { const b = e.target.closest("[data-move]"); if (!b) return; const r = b.closest(".st-row"), o = b.dataset.move < 0 ? r.previousElementSibling : r.nextElementSibling; if (b.dataset.move < 0) o.before(r); else o.after(r); ends(); b.focus(); };
+  list.ondragstart = (e) => held = e.target;
+  list.ondragover = (e) => { e.preventDefault(); const r = e.target.closest(".st-row"); if (r && r !== held) r[r.compareDocumentPosition(held) & 4 ? "before" : "after"](held); };
+  list.ondragend = ends;
+</script>

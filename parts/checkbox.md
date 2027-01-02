@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the tick fades in over 200 ms. Reduced motion changes at once.
 - **Keyboard and screen reader**: Space toggles it. Announce the label, the checked state, and mixed for the dash.
 - **Common mistake**: a box ticked for the person, especially for consent, marketing or a charge. Let people tick those themselves.
+
+Exact code: [design/code/checkbox.html](../design/code/checkbox.html).

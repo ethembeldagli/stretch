@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the chosen pill slides to the next segment with the spring. Reduced motion makes it jump.
 - **Keyboard and screen reader**: Tab enters the group, and arrow keys move and select. Announce it as a radio group.
 - **Common mistake**: labels that wrap, so the segments are uneven and the pill jumps. Keep each label to one or two words.
+
+Exact code: [design/code/segmented-control.html](../design/code/segmented-control.html).

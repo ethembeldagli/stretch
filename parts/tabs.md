@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the pill slides to the next tab with the spring. The panel slides in the direction of the change.
 - **Keyboard and screen reader**: left and right arrows move between tabs, and Tab moves into the panel. Announce the selected tab.
 - **Common mistake**: tabs that run off a phone edge and hide the choice. Use a select when they don't fit.
+
+Exact code: [design/code/tabs.html](../design/code/tabs.html).

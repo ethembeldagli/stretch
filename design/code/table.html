@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Stretch: exact code for table. Guide: parts/table.md. Made by tools/code.py, don't edit. -->
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stretch: table</title>
+<style>
+@font-face{font-family:"Google Sans Flex";src:url(../../fonts/GoogleSansFlex-Latin.woff2) format("woff2");font-weight:1 1000;font-stretch:25% 151%;font-display:swap;unicode-range:U+0-FF,U+2010-203F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Google Sans Flex";src:url(../../fonts/GoogleSansFlex-More.woff2) format("woff2");font-weight:1 1000;font-stretch:25% 151%;font-display:swap;unicode-range:U+100-2FF,U+300-36F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2190-2211,U+2213-22FF}
+:root,[data-theme=dark]{color-scheme:dark;
+  --bg:#111214;--raise:#1b1d20;--raise-hi:#25282c;--well:#08090a;--line:#33373d;--edge:#6f757f;
+  --text:#f5f6f7;--soft:#9a9fa8;
+  --accent:#3d6fff;--accent-hi:#5583ff;--accent-small:#3566f6;--accent-text:#7c9dff;--on-accent:#fff;
+  --bad:#ff6b5e;}
+[data-theme=light]{color-scheme:light;
+  --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;
+  --text:#111214;--soft:#5a606a;
+  --accent:#2f62f5;--accent-hi:#2453dc;--accent-small:#2f62f5;--accent-text:#2453dc;--on-accent:#fff;
+  --bad:#c0281c;}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;
+  --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;
+  --text:#111214;--soft:#5a606a;
+  --accent:#2f62f5;--accent-hi:#2453dc;--accent-small:#2f62f5;--accent-text:#2453dc;--on-accent:#fff;
+  --bad:#c0281c;}}
+:root{--font:"Google Sans Flex",system-ui,sans-serif;
+  --display:clamp(3rem,min(11vw,22vh),9.5rem);--heading:clamp(1.75rem,4vw,2.25rem);--title:1.375rem;--body:1rem;--small:.875rem;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4.5rem;
+  --r-card:1.625rem;--r-control:1.125rem;--r-inner:.8125rem;--pad:.3125rem; 
+  --control:3.25rem;
+  --out:cubic-bezier(.22,1,.36,1);
+  --spring:var(--out);
+  --fast:.2s;--move:.5s;--page:.75s;--step:55ms;}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.0000,0.1021,0.3280,0.5822,0.8050,0.9684,1.0674,1.1112,1.1154,1.0963,1.0674,1.0383,1.0146,0.9984,0.9894,0.9863,0.9871,0.9899,0.9934,0.9967,0.9991,1.0007,1.0015,1.0016,1.0000)}}
+.st,.st *,.st *::before,.st *::after{box-sizing:border-box}
+.st{overflow-x:clip;margin:0;background:var(--bg);color:var(--text);font:450 var(--body)/1.5 var(--font);-webkit-font-smoothing:antialiased}
+.st :where(h1,h2,h3,h4,p,ul,ol,figure,fieldset,legend){margin:0;padding:0}
+.st :where(fieldset){border:0;min-width:0}
+.st :where(ul,ol)[class]{list-style:none}
+.st :where(button,input,select,textarea){font:inherit;color:inherit}
+.st :where(a){color:var(--accent-text);text-underline-offset:.2em}
+.st :where(svg){display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+[data-input=pointer] .st :focus-visible{outline-color:transparent}
+.st :is(a,button,input,select,textarea,[tabindex]){scroll-margin:6rem}
+[data-input=pad] .st :focus,.st[data-input=pad] :focus{outline:3px solid var(--text);outline-offset:3px}
+.st :is(button,input,select,textarea):disabled,.st [aria-disabled=true]{opacity:.38;pointer-events:none}
+@media (max-width:15rem){:root{--display:2rem;--heading:1.375rem;--title:1.0625rem;--control:2.75rem;--r-card:1.25rem;--s5:1rem;--s6:1.25rem}}
+@media (min-width:120rem) and (min-height:60rem){:root{font-size:125%}}
+@media (min-width:200rem) and (min-height:100rem){:root{font-size:200%}}
+@media (prefers-reduced-motion:reduce){.st *,.st *::before,.st *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+.st-sheet{container-type:inline-size;border-radius:var(--r-card);background:var(--raise);padding:var(--s2)}
+.st-table{width:100%;border-collapse:separate;border-spacing:0;text-align:start}
+.st-table th{padding:0;font-weight:600;color:var(--soft);text-align:start;white-space:nowrap}
+.st-table th>button,.st-table th:not(:has(button)){padding:0 var(--s4)}
+.st-table th button{display:inline-flex;align-items:center;gap:var(--s2);width:100%;min-height:var(--control);border:0;border-radius:var(--r-control);background:none;color:inherit;font-weight:600;cursor:pointer;transition:background-color var(--fast),color var(--fast)}
+.st-table th button:hover,.st-table [aria-sort=ascending] button,.st-table [aria-sort=descending] button{color:var(--text)}
+.st-table th button:hover{background:var(--raise-hi)}
+.st-table th svg{opacity:0;transition:transform var(--move) var(--spring),opacity var(--fast)}
+.st-table [aria-sort=ascending] svg,.st-table [aria-sort=descending] svg{opacity:1}
+.st-table [aria-sort=ascending] svg{transform:rotate(180deg)}
+.st-table td{height:4rem;padding:var(--s2) var(--s4);transition:background-color var(--fast)}
+.st-table tbody tr:hover td{background:var(--raise-hi)}
+.st-table tr>:first-child{border-radius:var(--r-control) 0 0 var(--r-control)}
+.st-table tr>:last-child{border-radius:0 var(--r-control) var(--r-control) 0}
+[dir=rtl] .st-table tr>:first-child{border-radius:0 var(--r-control) var(--r-control) 0}
+[dir=rtl] .st-table tr>:last-child{border-radius:var(--r-control) 0 0 var(--r-control)}
+.st-table td:first-child{font-weight:620}
+.st-table .is-number{text-align:end;font-variant-numeric:tabular-nums}
+.st-table th.is-number button{flex-direction:row-reverse;justify-content:flex-start}
+@container (max-width:40rem){.st-table,.st-table tbody,.st-table tr,.st-table td{display:block}
+.st-table thead tr{display:flex;overflow-x:auto;scrollbar-width:none}
+.st-table th{flex:none}
+.st-table th:not(:has(button)){display:none}
+.st-table tbody tr{padding:var(--s3) var(--s4);border-radius:var(--r-control)}
+.st-table tbody tr+tr{margin-top:var(--s2)}
+.st-table tbody tr>*{height:auto;min-height:2rem;padding:0;border-radius:0!important;background:none!important;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);text-align:end}
+.st-table td::before{content:attr(data-label);color:var(--soft);font-weight:450;text-align:start}
+.st-table td:first-child{font-size:var(--title);justify-content:flex-start;text-align:start}
+.st-table td:first-child::before{content:none}}
+@container st-shell (max-width:48rem){[data-side]{display:none!important}}
+@media (prefers-reduced-motion:reduce){.st-table th svg{transition:none}}
+body.st{min-height:100vh;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+</style>
+<body class="st">
+<div class="st-sheet">
+  <table class="st-table">
+    <thead><tr><th data-sort="text">Name</th><th data-sort="text">Status</th><th class="is-number" data-sort="number">Total</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Name">Bakery</td><td data-label="Status">Paid</td><td class="is-number" data-label="Total" data-value="240">€240</td></tr>
+      <tr><td data-label="Name">Florist</td><td data-label="Status">Open</td><td class="is-number" data-label="Total" data-value="85">€85</td></tr>
+      <tr><td data-label="Name">Printer</td><td data-label="Status">Late</td><td class="is-number" data-label="Total" data-value="410">€410</td></tr>
+    </tbody>
+  </table>
+</div>
+<script type="module">
+  import { more } from "https://getstretch.ethembeldagli.dev/more.js";
+  more();
+</script>

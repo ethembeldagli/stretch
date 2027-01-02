@@ -65,6 +65,8 @@ For anything else, open `GUIDES.md`. It lists every guide: whole systems such as
 
 And read `controls.md` when you build something people control by keyboard, controller or remote. Read only the ones you need.
 
+For a part you build, open `design/code/<part>.html` and copy its structure and values; `design/code/screen.html` shows the parts together. For anything that isn't the web, open `design/code/values.json`. Open only what you need.
+
 They sit next to this file, and at https://raw.githubusercontent.com/ethembeldagli/stretch/main/ followed by the name in the table. If you can't open one, ask me once to paste it. If I can't, or the language isn't listed, go on with this page alone: it has every value you need.
 
 ### 2. Use Ponytail?

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: arrow keys move by day and by week. Page Up and Page Down move by month. Each day is read with its full date.
 - **Words**: label the months in full, such as "March 2027", not only numbers.
 - **Common mistake**: a grid with days that are too small to press, or a weekday row that is cut off on a narrow screen.
+
+Exact code: [design/code/calendar-grid.html](../design/code/calendar-grid.html).

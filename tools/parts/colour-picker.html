@@ -1,0 +1,9 @@
+<style>
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.swatch{width:var(--control);height:var(--control);padding:var(--pad);border:0;border-radius:var(--r-control);background:var(--well);cursor:pointer}
+</style>
+<div class="line">
+  <input class="swatch" type="color" id="c" value="#3d6fff" aria-label="Label colour">
+  <output for="c" id="o">Blue, #3d6fff</output>
+</div>
+<script>c.oninput = () => o.textContent = c.value;</script>

@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the chosen pill slides to the next choice with the spring. Results change with a short fade.
 - **Keyboard and screen reader**: each filter is a real button with its pressed state. The new result count is announced once.
 - **Common mistake**: filters that hide everything with no message and no way to clear them. Say why the list is empty.
+
+Exact code: [design/code/tag-and-filter.html](../design/code/tag-and-filter.html).

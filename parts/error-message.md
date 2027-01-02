@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Safety**: never show a password, a key, a stack trace or a personal detail in an error. Log it elsewhere.
 - **Retry**: when the cause is a connection, offer a retry button and keep what was typed.
 - **Common mistake**: "Something went wrong" with no next step.
+
+Exact code: [design/code/error-message.html](../design/code/error-message.html).

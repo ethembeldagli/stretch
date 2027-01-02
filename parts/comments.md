@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Privacy**: do not show an email address or a phone number in a comment. Hide those details from others.
 - **Keyboard and screen reader**: the reply button names the person it answers, such as "Reply to Sam".
 - **Common mistake**: a comment box that loses the text when a new comment arrives.
+
+Exact code: [design/code/comments.html](../design/code/comments.html).

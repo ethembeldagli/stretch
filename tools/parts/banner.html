@@ -1,0 +1,13 @@
+<style>
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s5);border-radius:var(--r-card);background:var(--raise)}
+.banner .st-btn{background:var(--raise-hi)}
+.banner.is-bad p{color:var(--bad)}
+</style>
+<div class="banner" role="status">
+  <p>You are offline. Changes are saved on this device.</p>
+  <button type="button" class="st-btn">Try again</button>
+</div>
+<div class="banner is-bad" role="alert">
+  <p>Payment failed. Your card was not charged.</p>
+  <button type="button" class="st-btn">Change card</button>
+</div>

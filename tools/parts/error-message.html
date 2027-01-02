@@ -1,0 +1,12 @@
+<style>
+.error{color:var(--bad)}
+.st-card .st-btn{background:var(--raise-hi)}
+</style>
+<label class="st-field">Email
+  <input type="email" value="mina@" aria-invalid="true" aria-describedby="e">
+  <small id="e">Add the part after the @, such as mail.com.</small>
+</label>
+<div class="st-card" role="alert">
+  <p class="error">Could not save. Check your connection.</p>
+  <div class="st-acts"><button type="button" class="st-btn">Try again</button></div>
+</div>

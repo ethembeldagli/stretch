@@ -1,0 +1,14 @@
+<div class="st-tabs" role="tablist" aria-label="Account">
+  <button type="button" role="tab" aria-selected="true" aria-controls="p" id="a">Profile</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="p" tabindex="-1">Billing</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="p" tabindex="-1">Security</button>
+</div>
+<div class="st-card" role="tabpanel" id="p" aria-labelledby="a">Your name and photo.</div>
+<script>
+  const tabs = [...document.querySelectorAll("[role=tab]")], pick = (t) => { for (const o of tabs) { o.ariaSelected = o === t; o.tabIndex = o === t ? 0 : -1; } t.focus(); };
+  for (const [i, t] of tabs.entries()) { t.onclick = () => pick(t); t.onkeydown = (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) pick(tabs.at((i + by) % tabs.length)); }; }
+</script>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  init();
+</script>

@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the old value slides out in the direction of the change while the new one slides in. Reduced motion changes at once.
 - **Keyboard and screen reader**: up and down arrows change the value. Announce a spin button with its value and limits.
 - **Common mistake**: ends that look tappable but do nothing, or a value that changes width and moves the row.
+
+Exact code: [design/code/stepper.html](../design/code/stepper.html).

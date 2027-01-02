@@ -1,0 +1,9 @@
+<style>
+.search{position:relative;display:block}
+.search>svg{position:absolute;left:var(--s4);top:calc((var(--control) - 1em)/2);color:var(--soft);font-size:1.25rem;pointer-events:none}
+.st-field .search input{padding-left:3rem}
+</style>
+<div class="st-field"><label for="q">Search recipes</label>
+  <span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4 4"/></svg><input id="q" type="search" placeholder="Soup, bread, cake"></span>
+</div>
+<p class="st-soft" role="status">Nothing for "xyz". Try a shorter word.</p>

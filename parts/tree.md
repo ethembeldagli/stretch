@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: children open with the spring. Keep the scroll place when a branch closes.
 - **Keyboard and screen reader**: up and down move, right opens, left closes. Use the tree role with expanded and level states.
 - **Common mistake**: a tiny arrow as the only way to open a branch. The whole row should open it, and the arrow should be at least 44 px.
+
+Exact code: [design/code/tree.html](../design/code/tree.html).

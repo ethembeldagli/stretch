@@ -1,0 +1,27 @@
+<style>
+main{width:100%;max-width:38rem;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+.top{display:flex;align-items:center;gap:var(--s3)}
+</style>
+<main>
+  <header class="top"><button type="button" class="st-btn is-icon" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 class="st-heading">Backups</h1></header>
+  <fieldset class="st-seg"><legend class="st-hide">How often</legend>
+  <label><input type="radio" name="w" checked>Daily</label>
+  <label><input type="radio" name="w">Weekly</label>
+  <label><input type="radio" name="w">Monthly</label>
+</fieldset>
+<div class="st-rows">
+  <div class="st-row"><div><h3 class="st-title">Back up photos</h3><p>1 240 files</p></div><input class="st-switch" type="checkbox" role="switch" aria-label="Back up photos" checked></div>
+  <div class="st-row is-wrap"><div><h3 class="st-title">Quality</h3><p>For videos</p></div><div class="st-step" role="group" aria-label="Quality" data-options="Low|Medium|High" data-value="High"></div></div>
+  <a class="st-row" href="#"><div><h3 class="st-title">Storage</h3><p>2.1 of 15 GB used</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+  <h2 class="st-title">Recent</h2>
+<div class="st-rows">
+  <div class="st-row"><div><h3 class="st-title">Yesterday</h3><p>48 files, done</p></div></div>
+  <div class="st-row"><div><h3 class="st-title">Monday</h3><p>12 files, done</p></div></div>
+</div>
+  <button type="button" class="st-hero"><span>Back up</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</main>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  init();
+</script>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Stretch: exact code for tooltip. Guide: parts/tooltip.md. Made by tools/code.py, don't edit. -->
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stretch: tooltip</title>
+<style>
+@font-face{font-family:"Google Sans Flex";src:url(../../fonts/GoogleSansFlex-Latin.woff2) format("woff2");font-weight:1 1000;font-stretch:25% 151%;font-display:swap;unicode-range:U+0-FF,U+2010-203F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Google Sans Flex";src:url(../../fonts/GoogleSansFlex-More.woff2) format("woff2");font-weight:1 1000;font-stretch:25% 151%;font-display:swap;unicode-range:U+100-2FF,U+300-36F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2190-2211,U+2213-22FF}
+:root,[data-theme=dark]{color-scheme:dark;
+  --bg:#111214;--raise:#1b1d20;--raise-hi:#25282c;--well:#08090a;--line:#33373d;--edge:#6f757f;
+  --text:#f5f6f7;--soft:#9a9fa8;
+  --accent:#3d6fff;--accent-hi:#5583ff;--accent-small:#3566f6;--accent-text:#7c9dff;--on-accent:#fff;
+  --bad:#ff6b5e;}
+[data-theme=light]{color-scheme:light;
+  --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;
+  --text:#111214;--soft:#5a606a;
+  --accent:#2f62f5;--accent-hi:#2453dc;--accent-small:#2f62f5;--accent-text:#2453dc;--on-accent:#fff;
+  --bad:#c0281c;}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;
+  --bg:#f3f4f6;--raise:#fff;--raise-hi:#e9ebef;--well:#e2e5ea;--line:#cdd2d9;--edge:#7b818b;
+  --text:#111214;--soft:#5a606a;
+  --accent:#2f62f5;--accent-hi:#2453dc;--accent-small:#2f62f5;--accent-text:#2453dc;--on-accent:#fff;
+  --bad:#c0281c;}}
+:root{--font:"Google Sans Flex",system-ui,sans-serif;
+  --display:clamp(3rem,min(11vw,22vh),9.5rem);--heading:clamp(1.75rem,4vw,2.25rem);--title:1.375rem;--body:1rem;--small:.875rem;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4.5rem;
+  --r-card:1.625rem;--r-control:1.125rem;--r-inner:.8125rem;--pad:.3125rem; 
+  --control:3.25rem;
+  --out:cubic-bezier(.22,1,.36,1);
+  --spring:var(--out);
+  --fast:.2s;--move:.5s;--page:.75s;--step:55ms;}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.0000,0.1021,0.3280,0.5822,0.8050,0.9684,1.0674,1.1112,1.1154,1.0963,1.0674,1.0383,1.0146,0.9984,0.9894,0.9863,0.9871,0.9899,0.9934,0.9967,0.9991,1.0007,1.0015,1.0016,1.0000)}}
+.st,.st *,.st *::before,.st *::after{box-sizing:border-box}
+.st{overflow-x:clip;margin:0;background:var(--bg);color:var(--text);font:450 var(--body)/1.5 var(--font);-webkit-font-smoothing:antialiased}
+.st :where(h1,h2,h3,h4,p,ul,ol,figure,fieldset,legend){margin:0;padding:0}
+.st :where(fieldset){border:0;min-width:0}
+.st :where(ul,ol)[class]{list-style:none}
+.st :where(button,input,select,textarea){font:inherit;color:inherit}
+.st :where(a){color:var(--accent-text);text-underline-offset:.2em}
+.st :where(svg){display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+[data-input=pointer] .st :focus-visible{outline-color:transparent}
+.st :is(a,button,input,select,textarea,[tabindex]){scroll-margin:6rem}
+[data-input=pad] .st :focus,.st[data-input=pad] :focus{outline:3px solid var(--text);outline-offset:3px}
+.st-btn{border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);transition:scale .45s var(--spring),background-color var(--fast)}
+.st-btn{min-height:var(--control);padding:0 1.375rem;border-radius:var(--r-control);background:var(--raise);color:var(--text)!important;font-weight:600}
+.st-btn:hover{background:var(--raise-hi)}
+.st-btn.is-icon{width:var(--control);padding:0;font-size:1.25rem}
+.st :is(.st-btn,.st-hero,.st-card.is-press):active{scale:.965;transition-duration:.12s,var(--fast)}
+.st :is(button,input,select,textarea):disabled,.st [aria-disabled=true]{opacity:.38;pointer-events:none}
+@media (max-width:15rem){:root{--display:2rem;--heading:1.375rem;--title:1.0625rem;--control:2.75rem;--r-card:1.25rem;--s5:1rem;--s6:1.25rem}}
+@media (min-width:120rem) and (min-height:60rem){:root{font-size:125%}}
+@media (min-width:200rem) and (min-height:100rem){:root{font-size:200%}}
+@media (prefers-reduced-motion:reduce){.st *,.st *::before,.st *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@container st-shell (max-width:48rem){[data-side]{display:none!important}}
+body.st{min-height:100vh;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.tip{position:relative;display:inline-block;align-self:flex-start;margin-top:var(--s2)}
+.tip [role=tooltip]{position:absolute;left:calc(100% + var(--s2));top:50%;translate:0 -50%;width:max-content;max-width:12rem;padding:var(--s2) var(--s3);border-radius:var(--r-inner);background:var(--raise-hi);font-size:var(--small);visibility:hidden;opacity:0;transition:opacity var(--fast),visibility var(--fast)}
+.tip:is(:hover,:focus-within):not(.is-off) [role=tooltip]{visibility:visible;opacity:1}
+</style>
+<body class="st">
+<span class="tip">
+  <button type="button" class="st-btn is-icon" aria-label="More" aria-describedby="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+  <span role="tooltip" id="t">Rename, move or delete</span>
+</span>
+<script>
+  const tip = document.querySelector(".tip");
+  addEventListener("keydown", (e) => { if (e.key === "Escape") tip.classList.add("is-off"); });
+  tip.onpointerleave = tip.onfocusout = () => tip.classList.remove("is-off");
+</script>

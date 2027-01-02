@@ -1,6 +1,6 @@
 """Puts design/ into PROMPT.md, lists every guide in GUIDES.md, and checks for values that went stale.
 Run it after any change: python3 tools/build.py"""
-import glob, re, sys
+import glob, re, runpy, sys
 
 NAMES = {'uses': 'What you are making', 'systems': 'Whole systems', 'themes': 'Programs with their own themes',
          'languages': 'Languages and toolkits', 'parts': 'Single parts', 'games': 'Games', 'devices': 'Devices with a screen',
@@ -42,7 +42,10 @@ for folder, name in NAMES.items():
     out.append('')
 write('GUIDES.md', '\n'.join(out))
 
-# 3. the code must agree with design/colours.md
+# 3. the exact code in design/code/
+runpy.run_path('tools/code.py')
+
+# 4. the code must agree with design/colours.md
 long = lambda c: '#' + ''.join(x * 2 for x in c[1:]) if len(c) == 4 else c
 for theme, block in re.findall(r'color-scheme:(dark|light);([^}]*)\}', read('stretch.css')):
     for key, value in re.findall(r'--([\w-]+):(#\w+)', block):

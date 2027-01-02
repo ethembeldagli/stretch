@@ -1,0 +1,19 @@
+<style>
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track>*{scroll-snap-align:start;min-height:10rem}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+</style>
+<section aria-roledescription="carousel" aria-label="Recipes">
+  <ul class="track" id="track" tabindex="0">
+    <li class="st-card"><h3 class="st-title">Lentil soup</h3><p class="st-soft">1 of 3</p></li>
+    <li class="st-card"><h3 class="st-title">Flat bread</h3><p class="st-soft">2 of 3</p></li>
+    <li class="st-card"><h3 class="st-title">Plum cake</h3><p class="st-soft">3 of 3</p></li>
+  </ul>
+  <div class="line">
+  <button type="button" class="st-btn is-icon" aria-label="Previous" data-by="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="st-btn is-icon" aria-label="Next" data-by="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</section>
+<script>
+  for (const b of document.querySelectorAll("[data-by]")) b.onclick = () => track.scrollBy({ left: b.dataset.by * track.firstElementChild.offsetWidth, behavior: "smooth" });
+</script>

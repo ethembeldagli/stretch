@@ -108,6 +108,16 @@ The website at [getstretch.ethembeldagli.dev](https://getstretch.ethembeldagli.d
 | Sidebar | `<div class="st-shell"><div><nav class="st-side">links</nav><main></main></div></div>`. On a phone it becomes a bar at the bottom. `<button data-side>` hides it |
 | Two buttons together | `st-pair` around them |
 
+
+### Sound
+`sound.js` adds soft sounds and a light touch on phones to everything above, without audio files. They are off until someone turns them on.
+```js
+import { sounds, play } from './sound.js';
+sounds();                                    // what the person chose last time
+mySwitch.onchange = () => sounds(mySwitch.checked);
+play('done');                                // when something worked
+```
+
 ## Any shape
 
 Everything adapts from a 320 px phone, and even a watch, to an ultrawide or a TV. When the window changes size or ratio, parts glide to their new place instead of jumping. Rows and dialog buttons do this on their own; add `st-flow` to your own layouts. It switches off when someone asks their system for less motion.
@@ -140,7 +150,7 @@ Stretch is small: under 10 KB of code when compressed, and a 104 KB font. When f
 
 ## Change it
 
-The design lives in one place, [design/](design/README.md). Every guide links there, so a new colour or animation only needs changing once. Then run `python3 tools/build.py`, which writes `PROMPT.md` and `GUIDES.md` again.
+The design lives in one place, [design/](design/README.md). Every guide links there, so a new colour or animation only needs changing once. Then run `python3 tools/build.py`, which writes `PROMPT.md` and `GUIDES.md` again. Exact code for every part is in [design/code/](design/code/).
 
 - **Theme**: follows the system. Force one with `data-theme="dark"` or `data-theme="light"` on `<html>`.
 - **Accent**: `accent('#0f9d6b', 'dark')` from `stretch.js` works out the matching shades and keeps the text readable. Call it again with `'light'` when the theme changes.

@@ -1,0 +1,18 @@
+<style>
+.keys li{display:flex;justify-content:space-between;gap:var(--s4);min-height:2.75rem;align-items:center}
+.keys kbd{font:inherit;color:var(--soft)}
+</style>
+<!-- opens with ?, closes with Esc -->
+<dialog class="st-dialog" id="help" aria-labelledby="t">
+  <h2 class="st-title" id="t">Keyboard shortcuts</h2>
+  <ul class="keys">
+    <li>Search <kbd>Ctrl K</kbd></li>
+    <li>New note <kbd>N</kbd></li>
+    <li>Close <kbd>Esc</kbd></li>
+  </ul>
+  <form method="dialog" class="st-acts"><button class="st-btn">Close</button></form>
+</dialog>
+<button type="button" class="st-btn" onclick="help.showModal()">Shortcuts</button>
+<script>
+  addEventListener("keydown", (e) => { if (e.key === "?" && !e.target.matches("input,textarea,select") && !help.open) help.showModal(); });
+</script>

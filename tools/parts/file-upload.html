@@ -1,0 +1,23 @@
+<style>
+.drop{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);justify-items:start;border-radius:var(--r-card);background:var(--raise);padding:var(--s5);box-shadow:inset 0 0 0 1px var(--edge)}
+.drop.is-over{box-shadow:inset 0 0 0 3px var(--accent-text)}
+.drop input{width:100%;min-width:0}
+.files .st-progress{width:8rem}
+.error{color:var(--bad)!important}
+</style>
+<label class="drop">
+  <span class="st-title">Add photos</span>
+  <span class="st-soft">Drop them here, or choose. Up to 10 MB each.</span>
+  <input type="file" multiple accept="image/*">
+</label>
+<div class="files">
+<div class="st-rows">
+  <div class="st-row"><div><h3 class="st-title">beach.jpg</h3><p>Uploading, 60%</p></div><div class="st-progress" role="progressbar" aria-label="beach.jpg" aria-valuenow="60"><i style="--p:.6"></i></div></div>
+  <div class="st-row"><div><h3 class="st-title">hill.jpg</h3><p>Done</p></div></div>
+  <div class="st-row"><div><h3 class="st-title">film.mov</h3><p class="error">Too large. Choose a file under 10 MB.</p></div></div>
+</div>
+</div>
+<script>
+  const drop = document.querySelector(".drop");
+  for (const t of ["dragover", "dragleave", "drop"]) drop.addEventListener(t, (e) => { drop.classList.toggle("is-over", t === "dragover"); if (t === "dragover") e.preventDefault(); });
+</script>

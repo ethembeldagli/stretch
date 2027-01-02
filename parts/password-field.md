@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: showing or hiding the text changes at once. Reduced motion has no movement.
 - **Keyboard and screen reader**: a real password input that allows paste and password managers. The toggle says Show password or Hide password.
 - **Safety**: never put a real password in chat, a link, a log or a screenshot. Common mistake: blocking paste.
+
+Exact code: [design/code/password-field.html](../design/code/password-field.html).

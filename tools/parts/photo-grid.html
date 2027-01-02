@@ -1,0 +1,16 @@
+<style>
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:var(--s2)}
+.photos button{display:grid;place-items:center;aspect-ratio:1;padding:var(--s3);border:0;border-radius:var(--r-card);background:var(--raise);color:var(--soft);overflow:hidden;cursor:pointer}
+.photos img{width:100%;height:100%;object-fit:cover}
+</style>
+<!-- put <img src="..." alt="what it shows" loading="lazy"> inside each tile -->
+<div class="photos st-flow">
+  <button type="button">Harbour at dawn</button>
+  <button type="button">Old stairs</button>
+  <button type="button">Market stall</button>
+  <button type="button">Snow on pines</button>
+</div>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  init();
+</script>

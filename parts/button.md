@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: colour changes take 200 ms, and press uses the spring.
 - **Keyboard and screen reader**: use a real button. Enter and Space press it. The label says what it does, such as Save changes, not Submit.
 - **Common mistake**: a destructive button styled like Save, or a target under 44 px.
+
+Exact code: [design/code/button.html](../design/code/button.html).

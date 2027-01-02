@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Motion**: the list opens from the field with the spring, and the highlight glides to the chosen row. Reduced motion shows it at once.
 - **Keyboard and screen reader**: Enter or Space opens, arrows move, Enter chooses, and Escape closes and returns focus. Read label and value.
 - **Common mistake**: a closed field that hides the value, such as a price the person must check.
+
+Exact code: [design/code/select.html](../design/code/select.html).

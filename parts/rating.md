@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: each choice is a button or a radio in a group, labelled with its value.
 - **Pressure**: do not ask people to rate again after they said no, and do not reward a rating.
 - **Common mistake**: a rating where only the highlighted star shows its meaning and no words say the score.
+
+Exact code: [design/code/rating.html](../design/code/rating.html).

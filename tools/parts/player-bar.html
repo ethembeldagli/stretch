@@ -1,0 +1,18 @@
+<style>
+.player{display:grid;gap:var(--s2)}
+.player .line{justify-content:center}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+</style>
+<div class="st-card player" role="region" aria-label="Player">
+  <div><h3 class="st-title">Slow river</h3><p class="st-soft">The Lanterns</p></div>
+  <input class="st-slider" type="range" value="30" aria-label="Position">
+  <div class="line">
+  <button type="button" class="st-btn is-icon" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-9 7 9 7zM6 5v14"/></svg></button>
+  <button type="button" class="st-btn is-icon is-main" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+  <button type="button" class="st-btn is-icon" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+</div>
+</div>
+<script type="module">
+  import { init } from "https://getstretch.ethembeldagli.dev/stretch.js";
+  init();
+</script>

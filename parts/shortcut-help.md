@@ -9,3 +9,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Keyboard and screen reader**: the list reads as a table of key and action. Escape closes it and returns focus to where it was.
 - **Conflicts**: never take over the keys a screen reader or the system uses. Check before you assign a key.
 - **Common mistake**: a shortcut that works only with a mouse hover, or a list that is not shown to people who use a screen reader.
+
+Exact code: [design/code/shortcut-help.html](../design/code/shortcut-help.html).

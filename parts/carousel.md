@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **Reduced motion**: the slide changes at once, with no sliding.
 - **Dots**: if you use dots, make each one a button with a label, and keep the chosen one in accent-text.
 - **Common mistake**: a slide that is half hidden with no sign that more slides exist. Show the edge of the next card so people know to move.
+
+Exact code: [design/code/carousel.html](../design/code/carousel.html).

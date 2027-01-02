@@ -10,3 +10,5 @@ The design is in [design/](../design/README.md): [colours](../design/colours.md)
 - **States**: show a loading row at the end and an error with a retry button. Say when the list has no more items.
 - **Screen reader**: announce a new page once, for example "20 more loaded", not on every item.
 - **Common mistake**: an endless list that pulls focus back to the top, or a footer that can never be reached.
+
+Exact code: [design/code/pages-and-endless-lists.html](../design/code/pages-and-endless-lists.html).
